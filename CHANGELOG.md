@@ -2,6 +2,11 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.3.1 — 2026-12-01
+- Limite *US-situs* de `US$ 60.000` também nos satélites (excedente em ações não americanas ou UCITS); `CT24` ampliado.
+- Etapa 2 cita Pesos Intraclasse e Escopo do Teto; Etapa 3 limita cada ativo ao próprio déficit e passa o saldo ao 6º da fila; `CT38` ampliado.
+- Suíte renomeada para "Validação Cega (Execução Manual)"; README do Bloco C reorganizado.
+
 ## 2.3.0 — 2026-12-01
 - Escopo do teto de `7%`: vale só para ações, FIIs e crédito privado sem FGC por emissor; ETFs amplos, Tesouro Direto, Reserva de Valor e depósitos com FGC ficam fora (limitados pela meta da classe ou pelo teto do FGC).
 - Pesos intraclasse determinísticos para FIIs, Exterior (*Core* e satélites), Renda Fixa e Reserva de Valor.

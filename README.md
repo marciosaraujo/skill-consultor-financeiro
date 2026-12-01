@@ -71,12 +71,12 @@ A skill segue o padrão aberto **Agent Skills (`SKILL.md`)** sem dependências p
 
 ---
 
-## Suíte de Validação Automatizada (`38` Casos de Teste)
+## Suíte de Validação Cega — Execução Manual (`38` Casos de Teste)
 
 O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **38 cenários de estresse (`CT1` a `CT38`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
 - **Bloco A (`CT1`–`CT15`):** Travas de dívidas/reserva, *Inflow Rebalancing*, Quarentena Contábil, REITs/BDRs, Bitcoin 2 Etapas, juros semestrais, *Data-Com* (JCP `17,5%`), *Yield Trap* em FIIs, *Inplit*, custódia remunerada + IR regressivo, ouro físico + IOF `1%`, IPOs, subscrições, consórcios e debêntures sem FGC.
 - **Bloco B (`CT16`–`CT22`):** Configuração da `SAA` / Saída Definitiva, triagem prévia + fracionário (`F`), saneamento + STVM, COE/Capitalização/PGBL, sucessão EUA (*JTWROS*, *Form 5173*, *Offshore* `Lei 14.754`), auditoria 4 perguntas (incl. bancos/seguradoras) e Viés da Recuperação / Utilidade Marginal / *FI Number*.
-- **Bloco C (`CT23`–`CT38`):** `Lei 14.754` + crédito IR EUA, *Core & Satellite* + alavancado + UCITS, Marcação a mercado + FGC (`Res. CMN 5.295`), Fluxo completo Modo 2 (`D+2` + banda `5/25` + teto `7%`), Modo 3 Usufruto (`SWR` + Baldes + RendA+), Seguros/Proteção, Sucessão Brasil (`EC 132` + `Tema 1214` / `LC 227`), Cripto (`R$ 35k` vs. exterior + autocustódia + `DeCripto`), RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`), Dividendos `Lei 15.270` + veto *day trade*/robôs, IOF câmbio + crédito UCITS vs. EUA, Imóvel (`SAC` vs. `Price`), Testamento/Holding e Não-Residente (`10%` dividendos) + regra de saída do Bitcoin + banda `5/25` e Escopo do Teto `7%` (ETF amplo, Tesouro, Bitcoin, FGC vs. debênture) e concentração do aporte nas 5 maiores defasagens.
+- **Bloco C (`CT23`–`CT38`):** `Lei 14.754` + crédito IR EUA; *Core & Satellite* + alavancado + UCITS + limite *US-situs* nos satélites; Marcação a mercado + FGC (`Res. CMN 5.295`); Fluxo completo Modo 2 (`D+2` + banda `5/25` + teto `7%`); Modo 3 Usufruto (`SWR` + Baldes + RendA+); Seguros/Proteção; Sucessão Brasil (`EC 132` + `Tema 1214` / `LC 227`); Cripto (`R$ 35k` vs. exterior + autocustódia + `DeCripto`); RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`); Dividendos `Lei 15.270` + veto *day trade*/robôs; IOF câmbio + crédito UCITS vs. EUA; Imóvel (`SAC` vs. `Price`); Testamento/Holding; Não-Residente (`10%` dividendos) + saída do Bitcoin + banda `5/25`; Escopo do Teto `7%` (ETF amplo, Tesouro, Bitcoin, FGC vs. debênture); concentração do aporte nas 5 maiores defasagens (com saldo passando à fila).
 
 ---
 

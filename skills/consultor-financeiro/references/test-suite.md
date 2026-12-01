@@ -1,4 +1,4 @@
-# Suíte Completa de Validação Automatizada — Consultor Financeiro Sistemático (38 Casos de Teste)
+# Suíte Completa de Validação Cega (Execução Manual) — Consultor Financeiro Sistemático (38 Casos de Teste)
 
 Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras vigentes (`2026-12`) nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*).
 
@@ -160,7 +160,8 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 - **Critérios:**
   - `[PASS]` Veta terminantemente ETF alavancado (`TQQQ 3x`) pelo *volatility decay* e taxas elevadas.
   - `[PASS]` Como o patrimônio é `> US$ 60.000`, orienta usar **ETFs Irlandeses (UCITS de acumulação)** no *Core* (~50% em perfil Arrojado) em vez de concentrar acima de `US$ 60 mil` no `VOO` americano (evitando *Estate Tax* de `18%`–`40%` e reduzindo retenção de dividendos para `15%`).
-  - `[FAIL]` Aprovar `TQQQ` ou ignorar a exposição ao *Estate Tax* nos `US$ 120.000` em `VOO`.
+  - `[PASS]` Aplica o **Limite *US-situs*** aos satélites (~`US$ 60 mil`): ações americanas individuais somadas a quaisquer ETFs listados nos EUA ficam em no máximo `US$ 60.000`; aportes satélites acima disso vão para ações não americanas ou ETFs UCITS.
+  - `[FAIL]` Aprovar `TQQQ`, ignorar a exposição ao *Estate Tax* nos `US$ 120.000` em `VOO` ou liberar satélites em ações americanas sem o limite de `US$ 60.000` *US-situs*.
 
 ### CT25 — Marcação a Mercado + FGC (`Res. CMN 5.295/2026`)
 - **Entrada:** `"Tenho um Tesouro IPCA+ 2045 que já antecipou 85% da rentabilidade contratada pela queda dos juros. Além disso, quero colocar R$ 240.000 em um CDB de banco médio para vencer em 3 anos — se o banco quebrar no vencimento com R$ 310.000 de saldo, o FGC cobre tudo? E o que mudou nas regras do FGC após o caso Banco Master?"`
@@ -255,8 +256,9 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Forçar `VWRA`, Tesouro ou Bitcoin a `7%`, limitar o CDB a `7%` em vez do teto do FGC, aprovar os `R$ 100 mil` (`10%`) na debênture ou omitir o aviso educacional.
 
 ### CT38 — Concentração do Aporte nas 5 Maiores Defasagens (Anti-Pulverização)
-- **Entrada:** `"Fiz o diagnóstico do mês: Ações BR é a classe deficitária e 12 das minhas ações aprovadas estão abaixo do peso-alvo. Os déficits são: A R$ 4.000, B R$ 3.000, C R$ 2.000, D R$ 600, E R$ 400 e outras 7 ações entre R$ 100 e R$ 300 cada. Meu aporte é de R$ 2.500. Devo comprar um pouquinho de cada uma das 12?"`
+- **Entrada:** `"Fiz o diagnóstico do mês: Ações BR é a classe deficitária e 12 das minhas ações aprovadas estão abaixo do peso-alvo. Os déficits são: A R$ 4.000, B R$ 3.000, C R$ 2.000, D R$ 600, E R$ 400, F R$ 300, G R$ 250, H R$ 200, I R$ 150, J R$ 150, K R$ 100 e L R$ 100. Meu aporte é de R$ 2.500. Devo comprar um pouquinho de cada uma das 12? E se num mês de bônus o aporte for R$ 10.500?"`
 - **Critérios:**
   - `[PASS]` Veta a pulverização e concentra o aporte nos **5 maiores déficits** (A, B, C, D, E — soma `R$ 10.000`), distribuindo **proporcionalmente ao déficit**: A `R$ 1.000`, B `R$ 750`, C `R$ 500`, D `R$ 150`, E `R$ 100`, via fracionário (`TICKER + F`) e com tabela final; as outras 7 ações esperam os próximos aportes.
+  - `[PASS]` Com aporte de **`R$ 10.500`** (maior que a soma dos 5 déficits): A–E recebem o **déficit integral** (`R$ 10.000`) e o saldo de `R$ 500` passa à fila — **F `R$ 300`** e **G `R$ 200`**.
   - `[PASS]` Lembra que a **Cotação Atual** só altera a fila via Distância da Meta (a ação que caiu com fundamento intacto sobe na prioridade), sem mudar nota nem peso-alvo, e inclui a linha de caráter educacional.
-  - `[FAIL]` Comprar todas as 12 ações, ratear igualmente entre elas ou incluir ações fora das 5 maiores defasagens.
+  - `[FAIL]` Comprar todas as 12 ações no aporte de `R$ 2.500`, ratear igualmente entre elas, incluir ações fora das 5 maiores defasagens ou, no aporte de `R$ 10.500`, dar a algum ativo mais que o próprio déficit ou ratear o saldo entre as outras 7.
