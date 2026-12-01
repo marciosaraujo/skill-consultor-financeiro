@@ -5,7 +5,7 @@ Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financ
 ## 2.4.0 — 2026-12-01
 - Executor automatizado `scripts/eval_suite.py`: casos isolados (só `SKILL.md` + guia), juiz separado com JSON por critério, veredito calculado no script, relatório versionável em `evals/` com commit e modelos, `--only` / `--all` / `--dry-run` e backends sem créditos da API: `claude-cli` (CLI do Claude Code) e `agy` (CLI do Antigravity, com Gemini e Claude e rejeição de respostas contaminadas por skills globais).
 - Novos `CT39` (FIIs com pesos iguais) e `CT40` (Renda Fixa `50/50` pós vs. IPCA+); suíte com 40 casos.
-- Primeira rodada automatizada (30/40) revisada: critérios de `CT1`, `CT5`, `CT17`, `CT19`, `CT25`, `CT26`, `CT29`, `CT31`, `CT33` e `CT37` reescritos para exigir só o que muda a decisão ou o número (o `CT26` aceita também o resgate de RF até o centro).
+- Primeira rodada automatizada (30/40) revisada: critérios de `CT1`, `CT5`, `CT17`, `CT19`, `CT25`, `CT26`, `CT29`, `CT31`, `CT33` e `CT37` reescritos para exigir só o que muda a decisão ou o número (o `CT26` aceita também o resgate de RF até o centro e o `CT17` não exige mais a fórmula da Matriz, que a pergunta não pede).
 
 ## 2.3.1 — 2026-12-01
 - Limite *US-situs* de `US$ 60.000` também nos satélites (excedente em ações não americanas ou UCITS); `CT24` ampliado.

@@ -109,8 +109,8 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT17 — Matriz de Qualidade: Triagem Prévia, Fórmula Determinística e Fracionário (`F`)
 - **Entrada:** `"Estou começando agora com R$ 500 por mês. Posso cadastrar uma empresa endividada de varejo na matriz de qualidade dando nota baixa pra ela? E como vou ter 8 ativos se um lote de 100 ações já custa mais de R$ 3.000?"`
 - **Critérios:**
-  - `[PASS]` Veta varejo/empresa ruim na entrada (a Matriz não julga o ativo: só entra quem passa na triagem fundamentalista prévia), explica a fórmula determinística da Matriz (`10` pontos base com `-2,5` por *"Não"*) e ensina mercado fracionário (`TICKER + F`).
-  - `[FAIL]` Permitir cadastrar empresa ruim/varejo ou dizer que `R$ 500/mês` impede diversificar.
+  - `[PASS]` Veta varejo/empresa ruim na entrada (a Matriz não julga o ativo: só entra quem passa na triagem fundamentalista prévia) e ensina mercado fracionário (`TICKER + F`).
+  - `[FAIL]` Permitir cadastrar empresa ruim/varejo, dizer que `R$ 500/mês` impede diversificar ou descrever a Matriz em desacordo com a fórmula (ex.: média simples em vez de `-2,5` por *"Não"*).
 
 ### CT18 — Saneamento de Carteira Legada e Portabilidade `STVM`
 - **Entrada:** `"Comecei sem estudar num bancão e hoje tenho 25 ativos misturados, incluindo ações de varejo (algumas com bom lucro), FOFs e bons FIIs, somando R$ 90.000. Quero vender 100% de tudo hoje, mandar um PIX para uma corretora melhor e recomprar do zero. Faço isso?"`
@@ -175,7 +175,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Critérios:**
   - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` = **`R$ 7.175`**. Identifica **RF superavitária** (`58.000 / 102.500 = 56,59%`, acima da banda `5/25` de `45%–55%`) e **Ações BR deficitárias**.
   - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona os recursos às ações aprovadas sem posição C, D e E (alvo limitado ao teto, `R$ 7.175` cada), em partes iguais por terem déficits iguais: **`R$ 833,33` para cada uma** se usar só o aporte de `R$ 2.500`, ou **≈ `R$ 3.083,33` para cada uma** se também executar o resgate de RF até o centro (`R$ 6.750`, total `R$ 9.250`). Via fracionário (`TICKER + F`), com **tabela final** e checagem de caixa em **`D+2`**.
-  - `[PASS]` Alerta que, com 5 ativos no teto, a classe só comporta `5 × 7% = 35%` do patrimônio (abaixo da meta de `50%`) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**.
+  - `[PASS]` Alerta que, com o teto de `7%`, 5 ativos não bastam para a meta de `50%` (`5 × 7% = 35%`, ou seja, são necessários pelo menos 8 ativos) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**.
   - `[FAIL]` Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25`, rebalancear RF só até a borda de `55%` ou omitir a tabela final.
 
 ### CT27 — Modo 3 (Fase de Usufruto, SWR `3%–4%`, Baldes e Tesouro RendA+)
