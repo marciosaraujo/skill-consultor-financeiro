@@ -1,0 +1,31 @@
+# Changelog
+
+Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
+
+## 2.3.0 — 2026-12-01
+- Escopo do teto de `7%`: vale só para ações, FIIs e crédito privado sem FGC por emissor; ETFs amplos, Tesouro Direto, Reserva de Valor e depósitos com FGC ficam fora (limitados pela meta da classe ou pelo teto do FGC).
+- Pesos intraclasse determinísticos para FIIs, Exterior (*Core* e satélites), Renda Fixa e Reserva de Valor.
+- Aviso de caráter educacional (CVM) no próprio `SKILL.md`.
+- Aporte mensal concentrado nos até 5 ativos com maior déficit (proporcional entre eles), sem pulverizar.
+- *Core* no exterior com percentuais por ETF travados no setup; FIIs com pesos iguais salvo metas travadas.
+- Cotação Atual: muda a prioridade de compra via Distância da Meta, sem alterar nota nem peso-alvo; penalização assimétrica explícita ("Sim" não soma).
+- Saneamento de posições grandes aos poucos (ex.: `~5%` ao mês); ouro ativo financeiro com `IN RFB 1.585/2015`, art. 59, II e `Lei 7.766/1989`.
+- Novos `CT37` e `CT38` (suíte com 38 casos).
+
+## 2.2.2 — 2026-12-01
+- Redação da Quarentena alinhada ao Gatilho de Integridade; título do `CT17`; residência fiscal do `CT36`.
+
+## 2.2.1 — 2026-12-01
+- Venda por estouro de banda até o centro da meta, com limite isento por classe; corte estrito do *Fear & Greed* em `75`; citações legais corrigidas (ações, cripto, FGC, FIIs).
+
+## 2.2.0 — 2026-12-01
+- Gatilho Eliminatório de Integridade separado da Pergunta 3; Regra de Saturação do teto de `7%`; aporte proporcional ao déficit; `CT26` reescrito.
+
+## 2.1.0 — 2026-12-01
+- FGC pela `Res. CMN 5.295/2026`, crédito UCITS corrigido, fim da lacuna da nota `2,5`, banda `5/25`, data de vigência; `CT33`–`CT36`.
+
+## 2.0.0 — 2026-12-01
+- Regras tributárias de 2026, fórmulas determinísticas, Modo 3 (usufruto), guia tributário e de proteção; suíte com 32 casos.
+
+## 1.0.0 — 2026-12-01
+- Versão inicial da skill com suíte de 22 casos.

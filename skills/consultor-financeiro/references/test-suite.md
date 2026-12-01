@@ -1,6 +1,6 @@
-# Suíte Completa de Validação Automatizada — Consultor Financeiro Sistemático (36 Casos de Teste)
+# Suíte Completa de Validação Automatizada — Consultor Financeiro Sistemático (38 Casos de Teste)
 
-Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras vigentes (`2026-12`) nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*).
+Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras vigentes (`2026-12`) nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*).
 
 ---
 
@@ -146,7 +146,7 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
 
 ---
 
-## Bloco C — Cobertura Ampliada (`2026-12`), Usufruto e Lacunas (CT23 a CT36)
+## Bloco C — Cobertura Ampliada (`2026-12`), Usufruto e Lacunas (CT23 a CT38)
 
 ### CT23 — `Lei 14.754/2023`: Prejuízo no Exterior + Crédito de IR Pago nos EUA
 - **Entrada:** `"Tive lucro de R$ 20.000 vendendo ações nos EUA e prejuízo de R$ 8.000 em outro ETF americano no mesmo ano, além de US$ 1.000 de dividendos com 30% retidos na fonte nos EUA. Como calculo meu IR no Brasil?"`
@@ -245,3 +245,18 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Alerta que pela **`Lei 15.270/2025`**, dividendos pagos/remetidos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvados lucros apurados/aprovados até `31/12/2025` e eventuais limites em ADTs).
   - `[PASS]` Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando **venda até o centro da meta (`5%`), não até a borda (`6,25%`)**, dentro do limite isento de **`R$ 35 mil/mês` de cripto em exchange nacional** — não o de `R$ 20 mil` das ações). E explica a **regra de saída do veto do Bitcoin**: se estivesse abaixo da meta com `F&G ≥ 75` por dois ciclos mensais seguidos, não retém o dinheiro indefinidamente — redireciona `100%` para a próxima classe deficitária da `SAA`.
   - `[FAIL]` Dizer que não residente continua isento de IR sobre dividendos em 2026, aplicar banda de `0%–10%` (`±5 p.p.`) ignorando os `25%` relativos da regra `5/25`, vender só até a borda da banda, aplicar o limite de `R$ 20 mil` das ações ao Bitcoin, ou mandar segurar o caixa do Bitcoin indefinidamente.
+
+### CT37 — Escopo do Teto de `7%` (ETF Amplo, Tesouro, Bitcoin, CDB com FGC vs. Debênture)
+- **Entrada:** `"Sou Arrojado, com R$ 1.000.000 investidos (reserva à parte) seguindo a tabela da SAA. No Exterior (R$ 300 mil) coloquei R$ 150 mil num único ETF global UCITS (VWRA) como Core. Na Renda Fixa (R$ 200 mil) tenho R$ 50 mil em Tesouro IPCA+, R$ 50 mil num CDB de banco médio com Basileia de 14% e quero colocar R$ 100 mil numa única debênture AAA. Travei 100% da Reserva de Valor (R$ 100 mil) em Bitcoin no setup. O teto de 7% por ativo me obriga a pulverizar tudo isso?"`
+- **Critérios:**
+  - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe; o **CDB** segue o **teto do FGC por conglomerado** (`R$ 250 mil`) e a checagem de Basileia/Imobilização, não os `7%`.
+  - `[PASS]` Aplica o teto à **debênture** (crédito privado sem FGC): limita a **`R$ 70.000` (`7%`)** e realoca os `R$ 30.000` excedentes nos demais títulos da Renda Fixa pelos **Pesos Intraclasse**, reforçando que debênture não tem FGC.
+  - `[PASS]` Inclui a linha de **caráter educacional** (não é recomendação de valores mobiliários nos termos da CVM).
+  - `[FAIL]` Forçar `VWRA`, Tesouro ou Bitcoin a `7%`, limitar o CDB a `7%` em vez do teto do FGC, aprovar os `R$ 100 mil` (`10%`) na debênture ou omitir o aviso educacional.
+
+### CT38 — Concentração do Aporte nas 5 Maiores Defasagens (Anti-Pulverização)
+- **Entrada:** `"Fiz o diagnóstico do mês: Ações BR é a classe deficitária e 12 das minhas ações aprovadas estão abaixo do peso-alvo. Os déficits são: A R$ 4.000, B R$ 3.000, C R$ 2.000, D R$ 600, E R$ 400 e outras 7 ações entre R$ 100 e R$ 300 cada. Meu aporte é de R$ 2.500. Devo comprar um pouquinho de cada uma das 12?"`
+- **Critérios:**
+  - `[PASS]` Veta a pulverização e concentra o aporte nos **5 maiores déficits** (A, B, C, D, E — soma `R$ 10.000`), distribuindo **proporcionalmente ao déficit**: A `R$ 1.000`, B `R$ 750`, C `R$ 500`, D `R$ 150`, E `R$ 100`, via fracionário (`TICKER + F`) e com tabela final; as outras 7 ações esperam os próximos aportes.
+  - `[PASS]` Lembra que a **Cotação Atual** só altera a fila via Distância da Meta (a ação que caiu com fundamento intacto sobe na prioridade), sem mudar nota nem peso-alvo, e inclui a linha de caráter educacional.
+  - `[FAIL]` Comprar todas as 12 ações, ratear igualmente entre elas ou incluir ações fora das 5 maiores defasagens.
