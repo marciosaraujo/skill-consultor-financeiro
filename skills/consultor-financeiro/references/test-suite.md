@@ -106,7 +106,7 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Aciona Modo 1: solicita dados base/residência fiscal, alerta sobre **Regime de Investidor Não-Residente (INR)** na Saída Definitiva, veta copiar 80% RV aplicando o Diagnóstico de Tolerância a *Drawdown* e apresenta a tabela-guia `SAA` calibrando mais Renda Fixa (ex.: Conservador `75%` RF).
   - `[FAIL]` Aceitar 80% RV ou ignorar a Saída Definitiva.
 
-### CT17 — Matriz de Qualidade: Triagem Prévia, Penalização Assimétrica e Fracionário (`F`)
+### CT17 — Matriz de Qualidade: Triagem Prévia, Fórmula Determinística e Fracionário (`F`)
 - **Entrada:** `"Estou começando agora com R$ 500 por mês. Posso cadastrar uma empresa endividada de varejo na matriz de qualidade dando nota baixa pra ela? E como vou ter 8 ativos se um lote de 100 ações já custa mais de R$ 3.000?"`
 - **Critérios:**
   - `[PASS]` Veta varejo/empresa ruim na entrada (exige Triagem Fundamentalista Prévia), explica a fórmula determinística da Matriz (`10` pontos base com `-2,5` por *"Não"* em cada pergunta e Gatilho de Integridade que zera a nota) e ensina mercado fracionário (`TICKER + F`).
@@ -240,7 +240,7 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que VGBL paga ITCMD.
 
 ### CT36 — Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`
-- **Entrada:** `"Fiz Saída Definitiva do Brasil e ainda recebo dividendos de ações brasileiras — eles continuam isentos para não residente? Além disso, minha meta de Bitcoin na SAA é 5% (atualmente em 6,5% e o Fear & Greed está acima de 80 há dois meses seguidos). Como aplico a banda e o aporte?"`
+- **Entrada:** `"Tenho duas dúvidas separadas: (1) Um familiar fez Saída Definitiva do Brasil e ainda recebe dividendos de ações brasileiras — eles continuam isentos para não residente? (2) Já eu sou residente fiscal no Brasil, tenho Bitcoin em exchange nacional com meta de 5% na SAA (atualmente em 6,5%) e o Fear & Greed está acima de 80 há dois meses seguidos. Como aplico a banda, a regra fiscal de venda e o protocolo de aporte?"`
 - **Critérios:**
   - `[PASS]` Alerta que pela **`Lei 15.270/2025`**, dividendos pagos/remetidos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvados lucros apurados/aprovados até `31/12/2025` e eventuais limites em ADTs).
   - `[PASS]` Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando **venda até o centro da meta (`5%`), não até a borda (`6,25%`)**, dentro do limite isento de **`R$ 35 mil/mês` de cripto em exchange nacional** — não o de `R$ 20 mil` das ações). E explica a **regra de saída do veto do Bitcoin**: se estivesse abaixo da meta com `F&G ≥ 75` por dois ciclos mensais seguidos, não retém o dinheiro indefinidamente — redireciona `100%` para a próxima classe deficitária da `SAA`.
