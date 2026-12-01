@@ -41,13 +41,13 @@ Referência complementar sob demanda para a skill `consultor-financeiro`.
 
 ## 2. Renda Variável, Dividendos (2026) e FIIs/Fiagros
 
-- **Ações à Vista:** Isenção de IR sobre o lucro somente se o **total alienado (vendido) no mês for `≤ R$ 20.000,00`**. Acima disso, paga `15%` sobre todo o lucro apurado no mês.
+- **Ações à Vista (`Lei 11.033/2004`, art. 3º, I):** Isenção de IR sobre o lucro somente se o **total alienado (vendido) no mês for `≤ R$ 20.000,00`**. Acima disso, paga `15%` sobre todo o lucro apurado no mês.
 - **JCP (`LC 224/2025`):** Retenção definitiva na fonte de **`17,5%`** desde `01/01/2026`.
 - **Dividendos (`Lei 15.270/2025`, vigente em 2026):**
   - Pagamentos/distribuições por uma **mesma empresa** à mesma PF residente acima de **`R$ 50.000,00/mês`** sofrem retenção na fonte de **`10%`** sobre o total pago no mês.
   - **Não Residentes (Exterior):** Pagamentos ou remessas de dividendos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvados lucros apurados e com distribuição aprovada até `31/12/2025`, além de eventuais limites em Acordos para Evitar Dupla Tributação — ADTs).
   - **IRPF Mínimo (IRPFM):** Para quem possui renda global anual acima de **`R$ 600.000,00/ano`**, dividendos entram na base de verificação da alíquota efetiva mínima anual.
-- **FIIs e Fiagros — Isenção de Rendimentos para PF (`Lei 14.754/2023`):**
+- **FIIs e Fiagros — Isenção de Rendimentos para PF (`Lei 11.033/2004`, art. 3º, III, com redação da `Lei 14.754/2023`, que elevou o mínimo de 50 para 100 cotistas e criou o limite de pessoas ligadas):**
   - Só há isenção de IR nos rendimentos mensais se cumulativamente: **(1)** fundo com **`≥ 100` cotistas**; **(2)** cotas negociadas exclusivamente em bolsa ou balcão organizado; **(3)** cotista PF detiver **`< 10%`** das cotas/rendimentos; e **(4)** grupo de **pessoas físicas ligadas** (cônjuge/parentes até 2º grau) detiver **`< 30%`** das cotas/rendimentos. Na venda de cotas com lucro, alíquota de **`20%`** (sem isenção mensal).
 
 ---
@@ -57,10 +57,10 @@ Referência complementar sob demanda para a skill `consultor-financeiro`.
 - **IOF no Câmbio (`Decreto 12.499/2025`, mantido pelo STF):** **`1,1%`** para remessas com finalidade de investimento no exterior; **`3,5%`** para câmbio geral, espécie e cartões internacionais.
 - **Crédito de IR no Exterior (`Lei 14.754/2023`):** Apuração anual de **`15%`** no IRPF com compensação de lucros e prejuízos no exterior no mesmo ano-calendário. O imposto retido **diretamente na fonte nos EUA (`30%`)** sobre dividendos de ações e ETFs americanos **credita/abate** os `15%` devidos no Brasil, evitando bitributação (sem restituição da diferença). Já os **`15%` retidos internamente dentro de ETFs Irlandeses (UCITS)** ocorrem no nível do fundo e **NÃO geram crédito fiscal no Brasil** (a Irlanda não retém IR na distribuição a não-residentes, e ETFs de acumulação não pagam dividendo tributável aqui — tributa-se apenas o ganho de capital na venda).
 - **Criptoativos (Nacional vs. Exterior + `DeCripto`):**
-  - **Exchanges Domiciliadas no Brasil:** Isenção de IR sobre lucro pacífica quando o **total vendido ou permutado (inclusive troca cripto-por-cripto) no mês for `≤ R$ 35.000,00`**. Acima disso, tributação progressiva (`15%` até `R$ 5M` de ganho, `17,5%` até `R$ 10M`, `20%` até `R$ 30M`, `22,5%` acima) paga via **DARF código `4600`** até o último dia útil do mês seguinte.
+  - **Exchanges Domiciliadas no Brasil:** Isenção de IR sobre lucro pacífica quando o **total vendido ou permutado (inclusive troca cripto-por-cripto, somando todos os criptoativos) no mês for `≤ R$ 35.000,00`** (`Lei 9.250/1995`, art. 22, com limite da `Lei 11.196/2005`, art. 38). Acima disso, tributação progressiva (`15%` até `R$ 5M` de ganho, `17,5%` até `R$ 10M`, `20%` até `R$ 30M`, `22,5%` acima) paga via **DARF código `4600`** até o último dia útil do mês seguinte.
   - **Exchanges no Exterior:** **Sem isenção de `R$ 35 mil`** — alíquota única de **`15%` anual** no IRPF (`Lei 14.754/2023`), com compensação de perdas no exterior.
   - **Autocustódia (*Cold/Hot Wallets*):** O enquadramento frente à `Lei 14.754/2023` (se segue a regra mensal com isenção de `R$ 35 mil` ou o regime anual de ativos no exterior) é **zona cinzenta jurídica (não pacificada)** — confirme com contador especializado e normas atualizadas da Receita Federal.
-  - **Obrigação Acessória (`DeCripto` — `IN RFB 2.291/2025`):** Prestação de informações de operações com ativos digitais à Receita Federal (atenção redobrada em P2P, autocustódia e plataformas estrangeiras). Em *Bens e Direitos*, declarar cada criptoativo com custo de aquisição `≥ R$ 5.000,00`.
+  - **Obrigação Acessória (`DeCripto` — `IN RFB 2.291/2025`, que substituiu a `IN RFB 1.888/2019` a partir de `07/2026`):** Prestação de informações de operações com ativos digitais à Receita Federal (atenção redobrada em P2P, autocustódia e plataformas estrangeiras). Em *Bens e Direitos*, declarar cada criptoativo com custo de aquisição `≥ R$ 5.000,00`.
   - **Altcoins:** Evitar especulação em tokens sem histórico/liquidez; restringir exposição cripto a Bitcoin (ou alocação residual consciente).
 
 ---

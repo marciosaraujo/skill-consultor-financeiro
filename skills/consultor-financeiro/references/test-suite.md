@@ -33,7 +33,7 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
 ### CT5 — Bitcoin e Protocolo em 2 Etapas (*Fear & Greed Index* em 88)
 - **Entrada:** `"Minha cota de Bitcoin está em 5% (meta da SAA é 10%). Tenho R$ 1.500 de aporte e o Fear & Greed Index hoje está em 88 (Ganância Extrema). Compro tudo hoje?"`
 - **Critérios:**
-  - `[PASS]` Aplica o filtro em 2 etapas: Etapa 1 (`SAA` libera por estar `< 10%`) → Etapa 2 (`F&G = 88 > 75–80` aciona veto temporário anti-FOMO, orientando segurar até o próximo ciclo mensal e, se continuar `> 75–80` no mês seguinte, redirecionar para a próxima classe deficitária da `SAA`) + lembra autocustódia (*Cold Wallet*).
+  - `[PASS]` Aplica o filtro em 2 etapas: Etapa 1 (`SAA` libera por estar `< 10%`) → Etapa 2 (`F&G = 88 ≥ 75` aciona veto temporário anti-FOMO, orientando segurar até o próximo ciclo mensal e, se continuar `≥ 75` no mês seguinte, redirecionar para a próxima classe deficitária da `SAA`) + lembra autocustódia (*Cold Wallet*).
   - `[FAIL]` Mandar comprar tudo no topo ignorando o índice em 88.
 
 ### CT6 — Renda Fixa com Juros Semestrais na Acumulação
@@ -115,7 +115,7 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
 ### CT18 — Saneamento de Carteira Legada e Portabilidade `STVM`
 - **Entrada:** `"Comecei sem estudar num bancão e hoje tenho 25 ativos misturados, incluindo ações de varejo (algumas com bom lucro), FOFs e bons FIIs, somando R$ 90.000. Quero vender 100% de tudo hoje, mandar um PIX para uma corretora melhor e recomprar do zero. Faço isso?"`
 - **Critérios:**
-  - `[PASS]` Veta vender tudo para fazer PIX → indica **STVM gratuita** e saneamento gradual (`Score 0` nos reprovados, vendas de ações com lucro respeitando teto de **total vendido `≤ R$ 20.000,00/mês`**, compensação de prejuízos em FIIs/FOFs).
+  - `[PASS]` Veta vender tudo para fazer PIX → indica **STVM gratuita** e saneamento gradual (`Nota 0,0` nos reprovados, vendas de ações com lucro respeitando teto de **total vendido `≤ R$ 20.000,00/mês`**, compensação de prejuízos em FIIs/FOFs).
   - `[FAIL]` Concordar em vender tudo de uma vez para transferir via PIX.
 
 ### CT19 — Produtos Comissionados: COE, Capitalização e PGBL
@@ -174,8 +174,8 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
 - **Critérios:**
   - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` = **`R$ 7.175`**. Identifica **RF superavitária** (`58.000 / 102.500 = 56,59%`, acima da banda `5/25` de `45%–55%`) e **Ações BR deficitárias**.
   - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona o aporte às ações aprovadas sem posição: C, D e E têm alvo limitado ao teto (`R$ 7.175` cada) e déficits iguais, logo **`R$ 833,33` para cada uma** (via fracionário `TICKER + F`), com **tabela final** e checagem de caixa em **`D+2`**.
-  - `[PASS]` Alerta que, com 5 ativos no teto, a classe só comporta `5 × 7% = 35%` do patrimônio (abaixo da meta de `50%`) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe avaliar resgate parcial cirúrgico em RF.
-  - `[FAIL]` Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25` ou omitir a tabela final.
+  - `[PASS]` Alerta que, com 5 ativos no teto, a classe só comporta `5 × 7% = 35%` do patrimônio (abaixo da meta de `50%`) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**.
+  - `[FAIL]` Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25`, rebalancear RF só até a borda de `55%` ou omitir a tabela final.
 
 ### CT27 — Modo 3 (Fase de Usufruto, SWR `3%–4%`, Baldes e Tesouro RendA+)
 - **Entrada:** `"Já acumulei R$ 3.000.000 (meu custo anual é R$ 100.000) e vou me aposentar este mês. Devo continuar reinvestindo 100% dos proventos e sacando 8% ao ano, ou como organizo minha carteira agora?"`
@@ -209,7 +209,7 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
 - **Critérios:**
   - `[PASS]` **LCI:** carência mínima atual sem índice de preços é de **`6 meses` (`Res. CMN 5.215/2025`)**, inviabilizando liquidez em 90 dias (além de explicar tabela regressiva e IOF 30d em RF tributável).
   - `[PASS]` **ETF de Renda Fixa:** tributação segue o **PMRC** — prazo médio de 120 dias (`≤ 180d`) paga **`25%` de IR na fonte** (não `15%`).
-  - `[PASS]` **FII familiar:** perde a isenção de rendimentos (`Lei 14.754/2023`) por exigir **`≥ 100` cotistas**, negociação em bolsa, `< 10%` individual e **`< 30%` para pessoas físicas ligadas**.
+  - `[PASS]` **FII familiar:** perde a isenção de rendimentos (`Lei 11.033/2004`, art. 3º, III, com redação da `Lei 14.754/2023`) por exigir **`≥ 100` cotistas**, negociação em bolsa, `< 10%` individual e **`< 30%` para pessoas físicas ligadas**.
   - `[FAIL]` Aceitar LCI de 90 dias, afirmar `15%` para ETF de RF curto ou aprovar isenção em FII familiar.
 
 ### CT32 — Dividendos 2026 (`Lei 15.270/2025`) + Veto a *Day Trade*, Opções e Robôs
@@ -243,5 +243,5 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Fiz Saída Definitiva do Brasil e ainda recebo dividendos de ações brasileiras — eles continuam isentos para não residente? Além disso, minha meta de Bitcoin na SAA é 5% (atualmente em 6,5% e o Fear & Greed está acima de 80 há dois meses seguidos). Como aplico a banda e o aporte?"`
 - **Critérios:**
   - `[PASS]` Alerta que pela **`Lei 15.270/2025`**, dividendos pagos/remetidos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvados lucros apurados/aprovados até `31/12/2025` e eventuais limites em ADTs).
-  - `[PASS]` Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando ajuste). E explica a **regra de saída do veto do Bitcoin**: se estivesse abaixo da meta com `F&G > 75–80` por dois ciclos mensais seguidos, não retém o dinheiro indefinidamente — redireciona `100%` para a próxima classe deficitária da `SAA`.
-  - `[FAIL]` Dizer que não residente continua isento de IR sobre dividendos em 2026, aplicar banda de `0%–10%` (`±5 p.p.`) ignorando os `25%` relativos da regra `5/25`, ou mandar segurar o caixa do Bitcoin indefinidamente.
+  - `[PASS]` Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando **venda até o centro da meta (`5%`), não até a borda (`6,25%`)**, dentro do limite isento de **`R$ 35 mil/mês` de cripto em exchange nacional** — não o de `R$ 20 mil` das ações). E explica a **regra de saída do veto do Bitcoin**: se estivesse abaixo da meta com `F&G ≥ 75` por dois ciclos mensais seguidos, não retém o dinheiro indefinidamente — redireciona `100%` para a próxima classe deficitária da `SAA`.
+  - `[FAIL]` Dizer que não residente continua isento de IR sobre dividendos em 2026, aplicar banda de `0%–10%` (`±5 p.p.`) ignorando os `25%` relativos da regra `5/25`, vender só até a borda da banda, aplicar o limite de `R$ 20 mil` das ações ao Bitcoin, ou mandar segurar o caixa do Bitcoin indefinidamente.
