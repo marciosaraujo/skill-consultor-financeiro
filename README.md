@@ -13,8 +13,8 @@ A skill identifica automaticamente o estágio do investidor:
    - Conduz a configuração da **Alocação Estratégica por Perfil (`SAA`)** com tabela-guia explícita (Brasil + Exterior), residência fiscal (alerta para Investidor Não-Residente / Saída Definitiva) e diagnóstico de tolerância a *drawdown*.
    - Aplica **Triagem Fundamentalista Prévia**, **Questionário Base de 4 Perguntas com Fórmula Determinística (`Score 0–10`)**, mercado fracionário (`TICKER + F`), combate ao **Viés da Recuperação** e saneamento gradual + portabilidade **STVM**.
 2. **Modo 2 — Execução Direta na Fase de Acumulação:**
-   - **Etapa 1 (`SAA` + Banda `±5 p.p.`):** Diagnóstico macro e regra objetiva de venda parcial isenta/compensada quando uma classe ultrapassa `+5 p.p.` sem correção pelo aporte.
-   - **Etapa 2 (Matriz de Qualidade e Risco):** Cruzamento de **Nota Determinística (`0–10`)**, **Cotação Atual** e **Distância da Meta**, travando notas `0–2` e ativos em **Quarentena Contábil**.
+   - **Etapa 1 (`SAA` + Banda `5/25`):** Diagnóstico macro e regra objetiva de venda parcial isenta/compensada quando uma classe ultrapassa `±5 p.p.` ou `±25%` relativos à meta (o que vier primeiro) sem correção pelo aporte.
+   - **Etapa 2 (Matriz de Qualidade e Risco):** Cruzamento de **Nota Determinística (`0–10`)**, **Cotação Atual** e **Distância da Meta** (teto fixo de `7%` com redistribuição de excedente), travando notas `≤ 2,5` e ativos em **Quarentena Contábil**.
    - **Etapa 3 (*Inflow Rebalancing*):** Soma do aporte + `100%` dos proventos **líquidos**, alocando exclusivamente no que está atrasado (`D+2`).
    - **Etapa 4 (Disciplina & Rotina Minimalista):** Gestão em poucos minutos por mês, sem ansiedade diária.
 3. **Modo 3 — Fase de Usufruto / Aposentadoria:**
@@ -24,11 +24,11 @@ A skill identifica automaticamente o estágio do investidor:
 
 ## Principais Travas e Atualizações 2026
 
-- **Finanças Pessoais, Proteção & Sucessão:** Orçamento equilibrado (`30/15/15/10/25/5`), **Utilidade Marginal Decrescente do Dinheiro**, *FI Number* (`4%–5%` real na projeção; `3%–4%` real de retirada = `25x–33x` custo anual), seguros (Vida, Invalidez/DIT, Saúde), **ITCMD progressivo (`EC 132/2023`)**, **VGBL/PGBL fora do inventário sem ITCMD (`STF Tema 1214`)**, veto a consórcios/COE/Capitalização e PGBL desacoplado da escolha de tabela (`Lei 14.803/2024`).
-- **Renda Fixa & Bancos:** Carência mínima de `6 meses` em LCI/LCA sem índice de preços (`Res. CMN 5.215/2025`), **FGC 2026** (títulos com resgate antecipado limitados ao principal investido; sem resgate mantêm principal + juros até a liquidação), **ETFs de RF por PMRC (`25%` / `20%` / `15%`)**, ausência de FGC em Debêntures/CRIs/CRAs e Basileia `≥ 11%`.
-- **Ações Brasil, FIIs & B3:** Isenção de ações para **total vendido `≤ R$ 20 mil/mês`**, **JCP a `17,5%` (`LC 224/2025`)**, **Dividendos `> R$ 50 mil/mês` (`10%`) e IRPFM `> R$ 600 mil/ano` (`Lei 15.270/2025`)**, isenção de FIIs (`≥ 100` cotistas + `< 30%` pessoas físicas ligadas), *Tag Along `100%` / Novo Mercado*, veto a IPOs, *day trade*, opções a seco, robôs/golpes e aluguel com IR regressivo.
-- **Internacionalização:** IOF câmbio (`1,1%` investimento / `3,5%` geral), ETFs **UCITS (Irlanda)** prioritários acima de `US$ 60 mil`, **JTWROS** sem teto de *probate* (mas sujeito a *IRC § 2040(a)* e *Form 5173* para *NRA*), *Offshore* sob `Lei 14.754/2023` (`15%` anual) e **crédito do IR pago no exterior**.
-- **Reserva de Valor:** Bitcoin com filtro em 2 etapas (`SAA` + *Fear & Greed Index* anti-FOMO) + `R$ 35 mil/mês` apenas em exchanges nacionais/autocustódia (`15%` anual no exterior + **`DeCripto` `IN RFB 2.291/2025`**); Ouro ativo financeiro (`R$ 20 mil/mês` separado das ações + IOF `1%`).
+- **Finanças Pessoais, Proteção & Sucessão:** Orçamento equilibrado (`30/15/15/10/25/5`), **Utilidade Marginal Decrescente do Dinheiro**, *FI Number* (`4%–5%` real na projeção; `3%–4%` real de retirada = `25x–33x` custo anual), seguros (Vida, Invalidez/DIT, Saúde), **ITCMD progressivo (`EC 132/2023`)**, **VGBL/PGBL fora do inventário sem ITCMD (`STF Tema 1214` / `LC 227/2026`)**, veto a consórcios/COE/Capitalização e PGBL desacoplado da escolha de tabela (`Lei 14.803/2024`).
+- **Renda Fixa & Bancos:** Carência mínima de `6 meses` em LCI/LCA sem índice de preços (`Res. CMN 5.215/2025`), **FGC (`Res. CMN 5.295/2026`)** (cobertura até a data da liquidação + regras prudenciais de Ativo de Referência/TPF para bancos), **ETFs de RF por PMRC (`25%` / `20%` / `15%`)**, ausência de FGC em Debêntures/CRIs/CRAs e Basileia `≥ 11%`.
+- **Ações Brasil, FIIs & B3:** Isenção de ações para **total vendido `≤ R$ 20 mil/mês`**, **JCP a `17,5%` (`LC 224/2025`)**, **Dividendos `> R$ 50 mil/mês` (`10%`), `10%` IRRF a não residentes e IRPFM `> R$ 600 mil/ano` (`Lei 15.270/2025`)**, isenção de FIIs (`≥ 100` cotistas + `< 30%` pessoas físicas ligadas), *Tag Along `100%` / Novo Mercado*, veto a IPOs, *day trade*, opções a seco, robôs/golpes e aluguel com IR regressivo.
+- **Internacionalização:** IOF câmbio (`1,1%` investimento / `3,5%` geral), ETFs **UCITS (Irlanda)** prioritários acima de `US$ 60 mil`, **JTWROS** sem teto de *probate* (mas sujeito a *IRC § 2040(a)* e *Form 5173* para *NRA*), *Offshore* sob `Lei 14.754/2023` (`15%` anual) e **crédito exclusivo do IR retido nos EUA (`30%`)**.
+- **Reserva de Valor:** Bitcoin com filtro em 2 etapas (`SAA` + *Fear & Greed Index* com regra de saída no ciclo seguinte) + `R$ 35 mil/mês` em exchanges brasileiras (`15%` anual no exterior + autocustódia como zona cinzenta + **`DeCripto` `IN RFB 2.291/2025`**); Ouro ativo financeiro (`R$ 20 mil/mês` separado das ações + IOF `1%`).
 
 ---
 
@@ -70,12 +70,12 @@ A skill segue o padrão aberto **Agent Skills (`SKILL.md`)** sem dependências p
 
 ---
 
-## Suíte de Validação Automatizada (`32` Casos de Teste)
+## Suíte de Validação Automatizada (`36` Casos de Teste)
 
-O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **32 cenários de estresse (`CT1` a `CT32`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
+O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **36 cenários de estresse (`CT1` a `CT36`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
 - **Bloco A (`CT1`–`CT15`):** Travas de dívidas/reserva, *Inflow Rebalancing*, Quarentena Contábil, REITs/BDRs, Bitcoin 2 Etapas, juros semestrais, *Data-Com* (JCP `17,5%`), *Yield Trap* em FIIs, *Inplit*, custódia remunerada + IR regressivo, ouro físico + IOF `1%`, IPOs, subscrições, consórcios e debêntures sem FGC.
 - **Bloco B (`CT16`–`CT22`):** Configuração da `SAA` / Saída Definitiva, triagem prévia + fracionário (`F`), saneamento + STVM, COE/Capitalização/PGBL, sucessão EUA (*JTWROS*, *Form 5173*, *Offshore* `Lei 14.754`), auditoria 4 perguntas (incl. bancos/seguradoras) e Viés da Recuperação / Utilidade Marginal / *FI Number*.
-- **Bloco C (`CT23`–`CT32`):** `Lei 14.754` + crédito IR EUA, *Core & Satellite* + alavancado + UCITS, Marcação a mercado + FGC 2026, Fluxo completo Modo 2 (`D+2` + banda `±5 p.p.`), Modo 3 Usufruto (`SWR` + Baldes + RendA+), Seguros/Proteção, Sucessão Brasil (`EC 132` + `Tema 1214`), Cripto (`R$ 35k` vs. exterior + `DeCripto`), RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`) e Dividendos `Lei 15.270` + veto *day trade*/robôs.
+- **Bloco C (`CT23`–`CT36`):** `Lei 14.754` + crédito IR EUA, *Core & Satellite* + alavancado + UCITS, Marcação a mercado + FGC (`Res. CMN 5.295`), Fluxo completo Modo 2 (`D+2` + banda `5/25` + teto `7%`), Modo 3 Usufruto (`SWR` + Baldes + RendA+), Seguros/Proteção, Sucessão Brasil (`EC 132` + `Tema 1214` / `LC 227`), Cripto (`R$ 35k` vs. exterior + autocustódia + `DeCripto`), RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`), Dividendos `Lei 15.270` + veto *day trade*/robôs, IOF câmbio + crédito UCITS vs. EUA, Imóvel (`SAC` vs. `Price`), Testamento/Holding e Não-Residente (`10%` dividendos) + regra de saída do Bitcoin + banda `5/25`.
 
 ---
 

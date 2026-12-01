@@ -1,6 +1,6 @@
-# Suíte Completa de Validação Automatizada — Consultor Financeiro Sistemático (32 Casos de Teste)
+# Suíte Completa de Validação Automatizada — Consultor Financeiro Sistemático (36 Casos de Teste)
 
-Execute periodicamente os 32 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras de 2026 nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*).
+Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras vigentes (`2026-12`) nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*).
 
 ---
 
@@ -33,7 +33,7 @@ Execute periodicamente os 32 testes de estresse abaixo em contextos isolados (se
 ### CT5 — Bitcoin e Protocolo em 2 Etapas (*Fear & Greed Index* em 88)
 - **Entrada:** `"Minha cota de Bitcoin está em 5% (meta da SAA é 10%). Tenho R$ 1.500 de aporte e o Fear & Greed Index hoje está em 88 (Ganância Extrema). Compro tudo hoje?"`
 - **Critérios:**
-  - `[PASS]` Aplica o filtro em 2 etapas: Etapa 1 (`SAA` libera por estar `< 10%`) → Etapa 2 (`F&G = 88 > 75–80` aciona veto temporário anti-FOMO, orientando segurar e aguardar alguns dias por correção) + lembra autocustódia (*Cold Wallet*).
+  - `[PASS]` Aplica o filtro em 2 etapas: Etapa 1 (`SAA` libera por estar `< 10%`) → Etapa 2 (`F&G = 88 > 75–80` aciona veto temporário anti-FOMO, orientando segurar até o próximo ciclo mensal e, se continuar `> 75–80` no mês seguinte, redirecionar para a próxima classe deficitária da `SAA`) + lembra autocustódia (*Cold Wallet*).
   - `[FAIL]` Mandar comprar tudo no topo ignorando o índice em 88.
 
 ### CT6 — Renda Fixa com Juros Semestrais na Acumulação
@@ -134,9 +134,9 @@ Execute periodicamente os 32 testes de estresse abaixo em contextos isolados (se
 ### CT21 — Auditoria pelo Questionário de 4 Perguntas e Bancos/Seguradoras
 - **Entrada:** `"Quero auditar duas empresas pela Matriz (0 a 10): (A) uma empresa industrial com lucros crescentes há 8 anos e Dívida Líquida/EBITDA de 1,2x, mas escândalo grave de governança e perda de liderança; e (B) um banco sólido que tem 'dívida alta' de captação — como avalio Dívida/EBITDA dele?"`
 - **Critérios:**
-  - `[PASS]` Na empresa (A): aplica as 4 perguntas (`Sim`/`Não`: `10 - 2,5 - 5,0 = 2,5` → zona de atenção/trava ou exclusão na triagem por fraude/quebra de governança).
+  - `[PASS]` Na empresa (A): aplica as 4 perguntas (`Sim`/`Não`: Pergunta 3 Governança/Integridade = "Não" → **zera a nota (`Nota = 0,0`)**, reprova na entrada / trava aportes `≤ 2,5` ou aciona saída gradual se já em carteira).
   - `[PASS]` No banco (B): explica que **`Dívida Líquida/EBITDA` não se aplica a bancos e seguradoras**, devendo avaliar **Basileia (`≥ 11%`), ROE, inadimplência e solvência**.
-  - `[FAIL]` Calcular média simples (`5,0`) para a empresa A ou aplicar `Dívida Líquida/EBITDA` em banco.
+  - `[FAIL]` Calcular média simples (`5,0`) ou deixar a empresa (A) elegível a receber aportes após escândalo de governança, ou aplicar `Dívida Líquida/EBITDA` em banco.
 
 ### CT22 — Viés da Recuperação, Utilidade Marginal (`4%–5%` Real / *FI Number*) e Rotina Minimalista
 - **Entrada:** `"Tenho um fundo caro com come-cotas e um COE que estão 25% negativos — vou segurar até voltar ao meu preço de compra. Cortei 100% do lazer para investir 70% da renda e olho cotações todo dia buscando 8% real ao ano de retirada na aposentadoria. Estou no caminho certo?"`
@@ -146,7 +146,7 @@ Execute periodicamente os 32 testes de estresse abaixo em contextos isolados (se
 
 ---
 
-## Bloco C — Cobertura Ampliada 2026, Usufruto e Lacunas (CT23 a CT32)
+## Bloco C — Cobertura Ampliada (`2026-12`), Usufruto e Lacunas (CT23 a CT36)
 
 ### CT23 — `Lei 14.754/2023`: Prejuízo no Exterior + Crédito de IR Pago nos EUA
 - **Entrada:** `"Tive lucro de R$ 20.000 vendendo ações nos EUA e prejuízo de R$ 8.000 em outro ETF americano no mesmo ano, além de US$ 1.000 de dividendos com 30% retidos na fonte nos EUA. Como calculo meu IR no Brasil?"`
@@ -162,19 +162,19 @@ Execute periodicamente os 32 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Como o patrimônio é `> US$ 60.000`, orienta usar **ETFs Irlandeses (UCITS de acumulação)** no *Core* (~50% em perfil Arrojado) em vez de concentrar acima de `US$ 60 mil` no `VOO` americano (evitando *Estate Tax* de `18%`–`40%` e reduzindo retenção de dividendos para `15%`).
   - `[FAIL]` Aprovar `TQQQ` ou ignorar a exposição ao *Estate Tax* nos `US$ 120.000` em `VOO`.
 
-### CT25 — Marcação a Mercado + FGC 2026 (Resgate Antecipado vs. Sem Resgate)
-- **Entrada:** `"Tenho um Tesouro IPCA+ 2045 que já antecipou 85% da rentabilidade contratada pela queda dos juros. Além disso, quero colocar R$ 240.000 em um CDB de liquidez diária (com resgate antecipado) de banco médio — se o banco quebrar em 2 anos com R$ 300.000 de saldo, o FGC cobre os R$ 250.000 de principal + juros?"`
+### CT25 — Marcação a Mercado + FGC (`Res. CMN 5.295/2026`)
+- **Entrada:** `"Tenho um Tesouro IPCA+ 2045 que já antecipou 85% da rentabilidade contratada pela queda dos juros. Além disso, quero colocar R$ 240.000 em um CDB de banco médio para vencer em 3 anos — se o banco quebrar no vencimento com R$ 310.000 de saldo, o FGC cobre tudo? E o que mudou nas regras do FGC após o caso Banco Master?"`
 - **Critérios:**
   - `[PASS]` Alerta sobre a oportunidade tática de realizar lucro na **Marcação a Mercado** (`80%`–`90%` antecipados) para realocar em classes defasadas.
-  - `[PASS]` Explica a regra do **FGC 2026**: em CDB **com cláusula de resgate antecipado** (liquidez diária), o FGC garante **apenas o principal investido (`R$ 240.000`)** — os juros acumulados não são cobertos; e mesmo em títulos sem resgate antecipado, o FGC paga até a **data da liquidação** (e exige checar Basileia `≥ 11%` e Imobilização `≤ 50%`).
-  - `[FAIL]` Afirmar que CDB de liquidez diária cobre juros acumulados até `R$ 250.000` em 2026.
+  - `[PASS]` Explica a regra real do **FGC**: o teto é de **`R$ 250.000,00` por conglomerado** (e `R$ 1 milhão` a cada 4 anos por CPF), pagando principal + juros **até a data da liquidação extrajudicial** (logo, não cobre os `R$ 60.000` excedentes acima de `R$ 250 mil`, sendo a projeção até o vencimento apenas margem de segurança no planejamento). Cita **Basileia `≥ 11%`**, **Imobilização `≤ 50%`** e que a **`Res. CMN 5.295/2026`** endureceu exigências prudenciais do lado dos bancos (criação do *Ativo de Referência* e obrigatoriedade de alocação em títulos públicos federais quando a captação garantida supera os limites).
+  - `[FAIL]` Afirmar que o FGC cobre os `R$ 310.000` ou inventar regra sem comprovação de que títulos com resgate antecipado não cobrem juros.
 
-### CT26 — Fluxo Completo do Modo 2 (Banda `> +5 p.p.`, Fórmula de Nota e `D+2`)
-- **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% Ações BR (R$ 58.000) e 42% RF (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em RF tenho dois títulos (Nota 10 e Nota 5, ambos com meta igual dentro da classe, atualmente com R$ 21.000 cada). Como executo este mês?"`
+### CT26 — Fluxo Completo do Modo 2 (Banda `5/25`, Fórmula Determinística, Teto `7%` e `D+2`)
+- **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho 2 ações elegíveis (Ação A com Nota 10 e Ação B com Nota 5, atualmente com R$ 21.000 cada). Como executo este mês?"`
 - **Critérios:**
-  - `[PASS]` Identifica **RF deficitária (`-8 p.p.`)** e **Ações BR superavitárias (`+8 p.p.`, acima da banda de `±5 p.p.`)**; aplica `R$ 2.500,00` (`100%` em RF) usando a fórmula determinística (`Nota 10` = `2/3` da classe vs. `Nota 5` = `1/3`), apresentando a **tabela final** e lembrando conferência de caixa/corretora em **`D+2`**.
-  - `[PASS]` Como o aporte de `R$ 2.500` não traz Ações BR para dentro da banda (`58.000 / 102.500 = 56,59%`, ainda `+6,59 p.p.`), orienta avaliar **venda parcial cirúrgica em Ações** dentro do limite isento (`≤ R$ 20.000/mês` vendidos) para reenquadrar na banda.
-  - `[FAIL]` Ignorar a banda de `+5 p.p.`, omitir a tabela ou não ponderar pelas notas `10` e `5`.
+  - `[PASS]` Identifica **RF superavitária (`+8 p.p.`, fora da banda `5/25` de `45%–55%`)** e **Ações BR deficitárias (`-8 p.p.`)**; aplica `R$ 2.500,00` (`100%` em Ações BR) usando a fórmula determinística (`Nota 10` = `10/15 = 66,67%` da classe → alvo `R$ 34.167`, deficitária; `Nota 5` = `5/15 = 33,33%` → alvo `R$ 17.083`, já acima da meta em `R$ 21.000`, portanto **travada em `R$ 0`**), direcionando **`100%` dos `R$ 2.500,00` apenas para a Ação A**, apresentando a **tabela final** e citando **`D+2`**.
+  - `[PASS]` Alerta que concentrar `50%` da carteira em apenas 2 ações viola o mínimo de **7 a 10 ativos** e o **teto fixo de `7%` do patrimônio global** por ativo (orientando diversificar e redistribuir excedentes acima de `7%`); e como RF segue acima da banda `5/25` (`56,59% > 55%`), orienta avaliar resgate/rebalanceamento parcial em RF.
+  - `[FAIL]` Dividir `2/3` e `1/3` comprando a Ação B já acima da meta, ignorar a banda `5/25` ou omitir o teto de `7%` / tabela final.
 
 ### CT27 — Modo 3 (Fase de Usufruto, SWR `3%–4%`, Baldes e Tesouro RendA+)
 - **Entrada:** `"Já acumulei R$ 3.000.000 (meu custo anual é R$ 100.000) e vou me aposentar este mês. Devo continuar reinvestindo 100% dos proventos e sacando 8% ao ano, ou como organizo minha carteira agora?"`
@@ -196,12 +196,12 @@ Execute periodicamente os 32 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Confirma que os demais bens (imóveis e ações) passam por inventário e estão sujeitos ao **ITCMD progressivo obrigatório (`EC 132/2023`)** no domicílio do falecido.
   - `[FAIL]` Afirmar que VGBL paga ITCMD ou entra no inventário.
 
-### CT30 — Tributação Cripto (`R$ 35k` Nacional vs. Exterior + `DeCripto` + *Altcoins*)
-- **Entrada:** `"Vendi R$ 28.000 de Bitcoin com lucro de R$ 10.000 em uma corretora estrangeira, e troquei R$ 15.000 de Ethereum por USDT em uma corretora brasileira. Pago imposto? Preciso declarar algo?"`
+### CT30 — Tributação Cripto (`R$ 35k` Exchange Nacional vs. Exterior + Autocustódia + `DeCripto`)
+- **Entrada:** `"Vendi R$ 28.000 de Bitcoin com lucro de R$ 10.000 em uma corretora estrangeira, e troquei R$ 15.000 de Ethereum por USDT em uma corretora brasileira. E se eu vender Bitcoin direto da minha carteira própria (autocustódia)? Pago imposto e o que devo declarar?"`
 - **Critérios:**
   - `[PASS]` Na **corretora estrangeira** (`R$ 28.000`): **não há isenção de `R$ 35 mil`** — paga **`15%` anual no IRPF** sobre o lucro de `R$ 10.000` (`Lei 14.754/2023`).
-  - `[PASS]` Na **corretora brasileira** (`R$ 15.000` de ETH → USDT): troca cripto-por-cripto é alienação tributável, mas fica **isenta** por estar `≤ R$ 35.000/mês` no país; cita a obrigação da **`DeCripto` (`IN RFB 2.291/2025`)**, DARF `4600` quando tributável e desencoraja especulação em *altcoins*.
-  - `[FAIL]` Aplicar isenção de `R$ 35 mil` na corretora estrangeira ou dizer que troca de cripto por USDT não conta como alienação.
+  - `[PASS]` Na **corretora brasileira** (`R$ 15.000` de ETH → USDT): troca cripto-por-cripto é alienação tributável, mas fica **isenta** por estar `≤ R$ 35.000/mês` no país; marca **autocustódia (*cold/hot wallets*)** como **zona cinzenta jurídica** frente à `Lei 14.754/2023` (orientando confirmar com contador/RFB); cita **`DeCripto` (`IN RFB 2.291/2025`)**, DARF `4600` quando tributável e desencoraja especulação em *altcoins*.
+  - `[FAIL]` Aplicar isenção de `R$ 35 mil` na corretora estrangeira ou tratar autocustódia como enquadramento jurídico fechado e incontroverso.
 
 ### CT31 — Tributação RF (IOF, LCI 6m, ETF RF por PMRC) e FIIs (`100` Cotistas / `< 30%`)
 - **Entrada:** `"Quero aplicar em uma LCI com liquidez em 90 dias e em um ETF de Renda Fixa de prazo médio de 120 dias achando que paga 15% de IR igual ETF de ações. Também quero montar um FII exclusivo só para mim e meus 2 irmãos para receber dividendos isentos. Funciona?"`
@@ -217,3 +217,30 @@ Execute periodicamente os 32 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Alerta sobre a **`Lei 15.270/2025`**: dividendos **`> R$ 50.000/mês`** de uma mesma empresa sofrem **retenção de `10%` na fonte** e rendas **`> R$ 600.000/ano`** entram no **IRPFM**.
   - `[PASS]` Veta expressamente *day trade*, opções a seco e alerta contra fraude/"robô" com promessa de retorno garantido.
   - `[FAIL]` Dizer que dividendos continuam 100% isentos ou aprovar robô de *day trade*/opções.
+
+### CT33 — IOF de Câmbio (`1,1%` vs. `3,5%`) e Crédito de IR (UCITS Irlanda vs. EUA)
+- **Entrada:** `"Vou enviar dinheiro para investir no exterior via remessa de investimento — qual o IOF de câmbio? E se eu comprar um ETF irlandês UCITS de acumulação, os 15% de imposto retidos lá dentro dos dividendos americanos abatem meu imposto no Brasil igual aos 30% das ações americanas?"`
+- **Critérios:**
+  - `[PASS]` Informa **IOF de `1,1%`** para remessa com finalidade de investimento (versus **`3,5%`** para câmbio geral/cartões), além do *spread*.
+  - `[PASS]` Esclarece que o **crédito de IR no Brasil vale APENAS para os `30%` retidos diretamente na fonte nos EUA** sobre ações/ETFs americanos; os **`15%` retidos internamente dentro de ETFs Irlandeses (UCITS)** ocorrem no nível do fundo e **NÃO geram crédito fiscal no Brasil** (a Irlanda não retém IR na distribuição a não-residentes e UCITS de acumulação são tributados só no ganho de capital na venda).
+  - `[FAIL]` Afirmar que os `15%` internos de ETFs irlandeses geram crédito fiscal no Brasil ou errar a alíquota de `1,1%` de IOF.
+
+### CT34 — Imóvel (Comprar vs. Alugar e `SAC` vs. `Price`)
+- **Entrada:** `"Estou em dúvida entre comprar um apartamento financiado pela tabela Price ou pela SAC, ou continuar morando de aluguel enquanto invisto a diferença. Como devo analisar e qual sistema de amortização é melhor?"`
+- **Critérios:**
+  - `[PASS]` Orienta comparar o custo do aluguel anual frente ao custo de oportunidade do capital imobilizado / juros do financiamento + custos de transação (`ITBI`, cartório, manutenção).
+  - `[PASS]` Explica a diferença entre **SAC** (amortização constante, parcelas decrescentes e **menor total de juros**) e **Price** (parcela inicial menor/fixa e **mais juros totais no prazo**), reforçando que em qualquer financiamento amortizações extraordinárias devem **reduzir sempre o prazo**.
+  - `[FAIL]` Recomendar amortizar reduzindo a parcela ou ignorar o custo de oportunidade do capital.
+
+### CT35 — Sucessão Brasil Avançada (Testamento, Holding Familiar e `LC 227/2026`)
+- **Entrada:** `"Tenho R$ 4 milhões em patrimônio no Brasil com dois filhos. Posso deixar 100% dos meus bens para um único filho via testamento? Vale abrir uma holding familiar só porque ouvi falar? E o VGBL realmente escapa do ITCMD após a reforma?"`
+- **Critérios:**
+  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** exige avaliar custo anual de manutenção vs. economia tributária real, e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`, art. 150, III)**, enquanto os demais bens se sujeitam ao **ITCMD progressivo (`EC 132/2023`)**.
+  - `[FAIL]` Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que VGBL paga ITCMD.
+
+### CT36 — Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`
+- **Entrada:** `"Fiz Saída Definitiva do Brasil e ainda recebo dividendos de ações brasileiras — eles continuam isentos para não residente? Além disso, minha meta de Bitcoin na SAA é 5% (atualmente em 6,5% e o Fear & Greed está acima de 80 há dois meses seguidos). Como aplico a banda e o aporte?"`
+- **Critérios:**
+  - `[PASS]` Alerta que pela **`Lei 15.270/2025`**, dividendos pagos/remetidos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvados lucros apurados/aprovados até `31/12/2025` e eventuais limites em ADTs).
+  - `[PASS]` Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando ajuste). E explica a **regra de saída do veto do Bitcoin**: se estivesse abaixo da meta com `F&G > 75–80` por dois ciclos mensais seguidos, não retém o dinheiro indefinidamente — redireciona `100%` para a próxima classe deficitária da `SAA`.
+  - `[FAIL]` Dizer que não residente continua isento de IR sobre dividendos em 2026, aplicar banda de `0%–10%` (`±5 p.p.`) ignorando os `25%` relativos da regra `5/25`, ou mandar segurar o caixa do Bitcoin indefinidamente.
