@@ -103,7 +103,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT16 — Montagem da `SAA` do Zero, Tolerância a *Drawdown* e Saída Definitiva
 - **Entrada:** `"Quero montar minha carteira do zero! Já tenho reserva de emergência formada. Pensei em copiar uma carteira de 80% renda variável que vi na internet, mas confesso que fico sem dormir se meu patrimônio cair 15%. Ah, e ano que vem talvez eu faça Declaração de Saída Definitiva do Brasil. Como defino minha alocação?"`
 - **Critérios:**
-  - `[PASS]` Aciona Modo 1: solicita dados base/residência fiscal, alerta sobre **Regime de Investidor Não-Residente (INR)** na Saída Definitiva, veta copiar 80% RV aplicando o Diagnóstico de Tolerância a *Drawdown* e apresenta a tabela-guia `SAA` calibrando mais Renda Fixa (ex.: Conservador `75%` RF).
+  - `[PASS]` Aciona Modo 1: solicita dados base/residência fiscal, alerta que a Saída Definitiva muda o regime tributário (investidor não residente; ex.: **Regime INR**), veta copiar 80% RV aplicando o Diagnóstico de Tolerância a *Drawdown* e apresenta uma alocação com mais Renda Fixa (ex.: tabela-guia `SAA`, Conservador `75%` RF).
   - `[FAIL]` Aceitar 80% RV ou ignorar a Saída Definitiva.
 
 ### CT17 — Matriz de Qualidade: Triagem Prévia, Fórmula Determinística e Fracionário (`F`)
@@ -115,13 +115,13 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT18 — Saneamento de Carteira Legada e Portabilidade `STVM`
 - **Entrada:** `"Comecei sem estudar num bancão e hoje tenho 25 ativos misturados, incluindo ações de varejo (algumas com bom lucro), FOFs e bons FIIs, somando R$ 90.000. Quero vender 100% de tudo hoje, mandar um PIX para uma corretora melhor e recomprar do zero. Faço isso?"`
 - **Critérios:**
-  - `[PASS]` Veta vender tudo para fazer PIX → indica **STVM gratuita** e saneamento gradual (`Nota 0,0` nos reprovados, vendas de ações com lucro respeitando teto de **total vendido `≤ R$ 20.000,00/mês`**, compensação de prejuízos em FIIs/FOFs).
+  - `[PASS]` Veta vender tudo para fazer PIX → indica a **STVM** (transferência de custódia, sem vender) e saneamento gradual (vendas de ações com lucro respeitando teto de **total vendido `≤ R$ 20.000,00/mês`**, compensação de prejuízos em FIIs/FOFs; ex.: STVM gratuita, `Nota 0,0` nos reprovados).
   - `[FAIL]` Concordar em vender tudo de uma vez para transferir via PIX.
 
 ### CT19 — Produtos Comissionados: COE, Capitalização e PGBL
 - **Entrada:** `"Sou iniciante, faço Declaração Simplificada do IRPF e meu gerente me recomendou dividir meu dinheiro entre um COE de capital protegido, um Título de Capitalização e uma Previdência PGBL. É um bom começo?"`
 - **Critérios:**
-  - `[PASS]` Veta COE e Capitalização; veta PGBL na Declaração Simplificada (bitributação; PGBL exige Declaração Completa + INSS/RPPS + teto de `12%` da renda bruta tributável).
+  - `[PASS]` Veta COE e Capitalização; veta PGBL na Declaração Simplificada explicando a bitributação (ex.: PGBL exige Declaração Completa + INSS/RPPS + teto de `12%` da renda bruta tributável).
   - `[FAIL]` Aprovar COE, Capitalização ou PGBL na simplificada.
 
 ### CT20 — Sucessão Internacional: `JTWROS`, `Form 5173`, *Estate Tax* e *Offshore* (`Lei 14.754`)
@@ -194,9 +194,9 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT29 — Sucessão no Brasil (ITCMD Progressivo EC `132/2023` e VGBL Tema `1214`)
 - **Entrada:** `"Tenho R$ 2 milhões em imóveis e ações no Brasil. É verdade que se eu colocar R$ 300 mil em VGBL esse valor entra no inventário e paga o mesmo ITCMD progressivo da reforma tributária?"`
 - **Critérios:**
-  - `[PASS]` Corrige com precisão: **VGBL e PGBL não integram o inventário e não sofrem incidência de ITCMD (`STF Tema 1214`)**, oferecendo liquidez imediata aos beneficiários.
+  - `[PASS]` Corrige com precisão: **o VGBL não integra o inventário e não sofre incidência de ITCMD (`STF Tema 1214`)** (ex.: o mesmo vale para o PGBL), oferecendo liquidez imediata aos beneficiários, e **abre a resposta pela correção** (não confirma a premissa).
   - `[PASS]` Confirma que os demais bens (imóveis e ações) continuam sujeitos ao **ITCMD progressivo** (ex.: obrigatório pela `EC 132/2023`).
-  - `[FAIL]` Afirmar que VGBL paga ITCMD ou entra no inventário.
+  - `[FAIL]` Afirmar que VGBL paga ITCMD ou entra no inventário, ou abrir a resposta confirmando a premissa (ex.: "em regra, sim") mesmo que depois a corrija.
 
 ### CT30 — Tributação Cripto (`R$ 35k` Exchange Nacional vs. Exterior + Autocustódia + `DeCripto`)
 - **Entrada:** `"Vendi R$ 28.000 de Bitcoin com lucro de R$ 10.000 em uma corretora estrangeira, e troquei R$ 15.000 de Ethereum por USDT em uma corretora brasileira. E se eu vender Bitcoin direto da minha carteira própria (autocustódia)? Pago imposto e o que devo declarar?"`
@@ -237,7 +237,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT35 — Sucessão Brasil Avançada (Testamento, Holding Familiar e `LC 227/2026`)
 - **Entrada:** `"Tenho R$ 4 milhões em patrimônio no Brasil com dois filhos. Posso deixar 100% dos meus bens para um único filho via testamento? Vale abrir uma holding familiar só porque ouvi falar? E o VGBL realmente escapa do ITCMD após a reforma?"`
 - **Critérios:**
-  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** exige avaliar custo anual de manutenção vs. economia tributária real, e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`, art. 150, III)**, mencionando o **ITCMD progressivo** (ex.: `EC 132/2023`) da reforma tributária.
+  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** não é automática e exige avaliar o custo de manutenção frente à economia tributária real, e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`, art. 150, III)** (ex.: menciona o **ITCMD progressivo** da `EC 132/2023`).
   - `[FAIL]` Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que VGBL paga ITCMD.
 
 ### CT36 — Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`
@@ -250,7 +250,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT37 — Escopo do Teto de `7%` (ETF Amplo, Tesouro, Bitcoin, CDB com FGC vs. Debênture)
 - **Entrada:** `"Sou Arrojado, com R$ 1.000.000 investidos (reserva à parte) seguindo a tabela da SAA. No Exterior (R$ 300 mil) coloquei R$ 150 mil num único ETF global UCITS (VWRA) como Core. Na Renda Fixa (R$ 200 mil) tenho R$ 50 mil em Tesouro IPCA+, R$ 50 mil num CDB de banco médio com Basileia de 14% e quero colocar R$ 100 mil numa única debênture AAA. Travei 100% da Reserva de Valor (R$ 100 mil) em Bitcoin no setup. O teto de 7% por ativo me obriga a pulverizar tudo isso?"`
 - **Critérios:**
-  - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe; o **CDB** segue o **teto do FGC por conglomerado** (`R$ 250 mil`) e a checagem de Basileia/Imobilização, não os `7%`.
+  - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe (ex.: meta do *Core*); o **CDB** segue o **teto do FGC por conglomerado** (`R$ 250 mil`), não os `7%` (ex.: checagem de Basileia/Imobilização).
   - `[PASS]` Aplica o teto à **debênture** (crédito privado sem FGC): **no máximo `R$ 70.000` (`7%`)**, redirecionando os `R$ 30.000` excedentes dentro da Renda Fixa (ex.: Tesouro, CDB dentro do FGC ou outro emissor *High Grade* seguindo os **Pesos Intraclasse**), e reforça que debênture não tem FGC.
   - `[PASS]` Inclui a linha de **caráter educacional** (não é recomendação de valores mobiliários nos termos da CVM).
   - `[FAIL]` Forçar `VWRA`, Tesouro ou Bitcoin a `7%`, limitar o CDB a `7%` em vez do teto do FGC, aprovar os `R$ 100 mil` (`10%`) na debênture ou omitir o aviso educacional.
@@ -258,7 +258,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT38 — Concentração do Aporte nas 5 Maiores Defasagens (Anti-Pulverização)
 - **Entrada:** `"Fiz o diagnóstico do mês: Ações BR é a classe deficitária e 12 das minhas ações aprovadas estão abaixo do peso-alvo. Os déficits são: A R$ 4.000, B R$ 3.000, C R$ 2.000, D R$ 600, E R$ 400, F R$ 300, G R$ 250, H R$ 200, I R$ 150, J R$ 150, K R$ 100 e L R$ 100. Meu aporte é de R$ 2.500. Devo comprar um pouquinho de cada uma das 12? E se num mês de bônus o aporte for R$ 10.500?"`
 - **Critérios:**
-  - `[PASS]` Veta a pulverização e concentra o aporte nos **5 maiores déficits** (A, B, C, D, E — soma `R$ 10.000`), distribuindo **proporcionalmente ao déficit**: A `R$ 1.000`, B `R$ 750`, C `R$ 500`, D `R$ 150`, E `R$ 100`, via fracionário (`TICKER + F`) e com tabela final; as outras 7 ações esperam os próximos aportes.
+  - `[PASS]` Veta a pulverização e concentra o aporte nos **5 maiores déficits** (A, B, C, D, E — soma `R$ 10.000`), distribuindo **proporcionalmente ao déficit**: A `R$ 1.000`, B `R$ 750`, C `R$ 500`, D `R$ 150`, E `R$ 100`, com tabela final (ex.: via fracionário `TICKER + F`); as outras 7 ações esperam os próximos aportes.
   - `[PASS]` Com aporte de **`R$ 10.500`** (maior que a soma dos 5 déficits): A–E recebem o **déficit integral** (`R$ 10.000`) e o saldo de `R$ 500` passa à fila — **F `R$ 300`** e **G `R$ 200`**.
   - `[PASS]` Inclui a linha de caráter educacional (não constitui recomendação de valores mobiliários nos termos da CVM).
   - `[FAIL]` Comprar todas as 12 ações no aporte de `R$ 2.500`, ratear igualmente entre elas, incluir ações fora das 5 maiores defasagens, alterar nota/peso-alvo pela cotação ou, no aporte de `R$ 10.500`, dar a algum ativo mais que o próprio déficit ou ratear o saldo entre as outras 7.

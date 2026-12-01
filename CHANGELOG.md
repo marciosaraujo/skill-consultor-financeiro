@@ -2,6 +2,10 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.2 — 2026-12-01
+- `SKILL.md`: regra VGBL/PGBL (fora do inventário e do ITCMD) afirmada com firmeza e com a correção logo na abertura da resposta; a rodada completa com Haiku 5.5 (31/40) mostrou a abertura "em regra, sim" e hesitação repetida (`CT29`, `CT35`).
+- `CT16`, `CT18`, `CT19`, `CT37` e `CT38`: detalhes acessórios movidos para `(ex.: ...)`; `CT29` ganhou a condição de reprovação de abrir confirmando a premissa.
+
 ## 2.4.1 — 2026-12-01
 - `SKILL.md`: motivo do veto a BDRs (risco-Brasil) restaurado, perdido na reescrita da 2.0 e detectado pela rodada com Haiku 5.5; Renda Fixa `50/50` explicitado sobre a meta da classe, não o saldo atual.
 - Convenção `(ex.: ...)` = opcional nos critérios `[PASS]` e no prompt do juiz; critérios de `CT4`, `CT6`, `CT20`, `CT21` (entrada com Basileia/ROE), `CT29`, `CT30`, `CT34`, `CT35`, `CT36` e `CT40` reescritos para exigir só o que muda a decisão ou o número.
