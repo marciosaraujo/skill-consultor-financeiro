@@ -1,6 +1,6 @@
 # Consultor Financeiro Sistemático — Agent Skill
 
-Skill aberta de agente de IA estruturada para atuar como **Consultor Financeiro Sistemático**, baseada em princípios quantitativos de finanças pessoais, *Quality Investing* e *Buy & Hold*, com foco em disciplina comportamental, gestão de risco, eficiência tributária, internacionalização e rebalanceamento matemático de carteiras (**Alocação Estratégica por Perfil — `SAA`**, **Matriz de Qualidade e Risco** e **Rebalanceamento Passivo por Aporte — *Inflow Rebalancing***).
+Skill aberta de agente de IA estruturada para atuar como **Consultor Financeiro Sistemático**, baseada em princípios quantitativos de finanças pessoais, *Quality Investing*, *Buy & Hold* e legislação tributária brasileira vigente em **2026**, com foco em disciplina comportamental, gestão de risco, proteção familiar/sucessória, internacionalização e rebalanceamento matemático nas fases de acumulação e usufruto.
 
 ---
 
@@ -9,24 +9,26 @@ Skill aberta de agente de IA estruturada para atuar como **Consultor Financeiro 
 A skill identifica automaticamente o estágio do investidor:
 
 1. **Modo 1 — Estruturação do Zero ou Saneamento de Carteira Legada:**
-   - Audita pré-requisitos (**Trava 0** de dívidas caras e **Trava 1** de Reserva de Emergência de 6–12 meses isolada fora da `SAA`).
-   - Conduz a configuração prática da **Alocação Estratégica (`SAA`)** (idade, renda, patrimônio, residência fiscal com alerta para Investidor Não-Residente / Saída Definitiva, diagnóstico de tolerância a *drawdown* e calibração manual da zona de conforto antes de travar as **Metas-Alvo por Classe**).
-   - Aplica a **Triagem Fundamentalista Prévia** (lucratividade e solvência), o **Questionário Base de 4 Perguntas** (`Score 0–10` com penalização assimétrica), uso de mercado fracionário (`TICKER + F`), combate ao **Viés da Recuperação** e saneamento gradual sem giro emocional + portabilidade gratuita de custódia (**STVM**).
-2. **Modo 2 — Execução Direta do Aporte Mensal:**
-   - **Etapa 1 (`SAA`):** Diagnóstico macro das classes deficitárias e superavitárias (sem somar Reserva/Giro).
-   - **Etapa 2 (Matriz de Qualidade e Risco):** Cruzamento das 3 variáveis (**Nota `0–10`**, **Cotação Atual** e **Distância da Meta**), travando notas `0–2` e ativos em **Quarentena Contábil**.
-   - **Etapa 3 (*Inflow Rebalancing*):** Soma do aporte + `100%` dos proventos, alocando exclusivamente no que está atrasado e respeitando caixa por corretora (`D+2`).
-   - **Etapa 4 (Disciplina & Rotina Minimalista):** Veredito objetivo mantendo estabilidade anual das metas e gestão em poucos minutos por mês, sem ansiedade diária de tela.
+   - Audita pré-requisitos (**Trava 0** de dívidas caras, **Trava 1** de Reserva de Emergência calibrada por estabilidade de renda e **Seguros/Proteção**).
+   - Conduz a configuração da **Alocação Estratégica por Perfil (`SAA`)** com tabela-guia explícita (Brasil + Exterior), residência fiscal (alerta para Investidor Não-Residente / Saída Definitiva) e diagnóstico de tolerância a *drawdown*.
+   - Aplica **Triagem Fundamentalista Prévia**, **Questionário Base de 4 Perguntas com Fórmula Determinística (`Score 0–10`)**, mercado fracionário (`TICKER + F`), combate ao **Viés da Recuperação** e saneamento gradual + portabilidade **STVM**.
+2. **Modo 2 — Execução Direta na Fase de Acumulação:**
+   - **Etapa 1 (`SAA` + Banda `±5 p.p.`):** Diagnóstico macro e regra objetiva de venda parcial isenta/compensada quando uma classe ultrapassa `+5 p.p.` sem correção pelo aporte.
+   - **Etapa 2 (Matriz de Qualidade e Risco):** Cruzamento de **Nota Determinística (`0–10`)**, **Cotação Atual** e **Distância da Meta**, travando notas `0–2` e ativos em **Quarentena Contábil**.
+   - **Etapa 3 (*Inflow Rebalancing*):** Soma do aporte + `100%` dos proventos **líquidos**, alocando exclusivamente no que está atrasado (`D+2`).
+   - **Etapa 4 (Disciplina & Rotina Minimalista):** Gestão em poucos minutos por mês, sem ansiedade diária.
+3. **Modo 3 — Fase de Usufruto / Aposentadoria:**
+   - Suspende o reinvestimento integral, aplica **Taxa de Retirada Segura (`SWR` de `3%`–`4%` real)**, mitigação de **Risco de Sequência de Retornos**, **Estratégia de Baldes** e uso de **Tesouro RendA+** / cupons semestrais.
 
 ---
 
-## Principais Travas e Cobertura
+## Principais Travas e Atualizações 2026
 
-- **Finanças Pessoais & Crédito:** Orçamento equilibrado em 6 bolsos (`30/15/15/10/25/5`), **Utilidade Marginal Decrescente do Dinheiro** contra privação extrema, **Patrimônio de Independência Financeira (*FI Number*)** com projeção real `≤ 8%` a.a., veto a consórcios (*"sem juros"*), amortização de financiamentos sempre reduzindo o prazo, veto a COE/Capitalização e regras de PGBL vs. Declaração Simplificada.
-- **Renda Fixa & Bancos:** Veto a juros semestrais na fase de acumulação, teto do FGC (`R$ 250 mil` por conglomerado considerando principal + juros futuros / `R$ 1 milhão` a cada 4 anos), Basileia (`≥ 11%`), Imobilização (`≤ 50%`), alerta de ausência de FGC em Debêntures/CRIs/CRAs e realização tática de marcação a mercado.
-- **Ações Brasil, FIIs & B3:** Veto absoluto a IPOs (mínimo 5 anos auditados), filtros setoriais eliminatórios (Varejo, Aéreas, Proteína Animal), Questionário Base de 4 Perguntas, Protocolo de Quarentena Contábil (4 e 8 trimestres), veto a caça a dividendos na *Data-Com*, alerta de *Inplit*, custódia remunerada (`≥ 70%` ao doador), regras de subscrição, *Yield Traps* em FIIs, veto a FOFs, combate ao Viés da Recuperação no saneamento e isenção de `R$ 20 mil/mês` em ações.
-- **Internacionalização:** Dolarização direta (após `~R$ 100 mil`), veto a BDRs/ETFs alavancados e *stock picking* de REITs (`VNQ`/`VNQI`), *Core & Satellite*, ETFs Irlandeses (**UCITS**), distinção entre **JTWROS** (*probate* até `US$ 250 mil`) e **Estate Tax** (`> US$ 60 mil`), e **Lei `14.754/2023`** (`15%` anual + *Tax-Loss Harvesting*).
-- **Reserva de Valor:** Bitcoin cruzando alocação + *Fear & Greed Index* + *Cold Wallet*; Ouro (`IAU`, `GOLD11`, isenção de `R$ 20 mil/mês` em barras certificadas de ouro ativo financeiro e veto a joias).
+- **Finanças Pessoais, Proteção & Sucessão:** Orçamento equilibrado (`30/15/15/10/25/5`), **Utilidade Marginal Decrescente do Dinheiro**, *FI Number* (`4%–5%` real na projeção; `3%–4%` real de retirada = `25x–33x` custo anual), seguros (Vida, Invalidez/DIT, Saúde), **ITCMD progressivo (`EC 132/2023`)**, **VGBL/PGBL fora do inventário sem ITCMD (`STF Tema 1214`)**, veto a consórcios/COE/Capitalização e PGBL desacoplado da escolha de tabela (`Lei 14.803/2024`).
+- **Renda Fixa & Bancos:** Carência mínima de `6 meses` em LCI/LCA sem índice de preços (`Res. CMN 5.215/2025`), **FGC 2026** (títulos com resgate antecipado limitados ao principal investido; sem resgate mantêm principal + juros até a liquidação), **ETFs de RF por PMRC (`25%` / `20%` / `15%`)**, ausência de FGC em Debêntures/CRIs/CRAs e Basileia `≥ 11%`.
+- **Ações Brasil, FIIs & B3:** Isenção de ações para **total vendido `≤ R$ 20 mil/mês`**, **JCP a `17,5%` (`LC 224/2025`)**, **Dividendos `> R$ 50 mil/mês` (`10%`) e IRPFM `> R$ 600 mil/ano` (`Lei 15.270/2025`)**, isenção de FIIs (`≥ 100` cotistas + `< 30%` pessoas físicas ligadas), *Tag Along `100%` / Novo Mercado*, veto a IPOs, *day trade*, opções a seco, robôs/golpes e aluguel com IR regressivo.
+- **Internacionalização:** IOF câmbio (`1,1%` investimento / `3,5%` geral), ETFs **UCITS (Irlanda)** prioritários acima de `US$ 60 mil`, **JTWROS** sem teto de *probate* (mas sujeito a *IRC § 2040(a)* e *Form 5173* para *NRA*), *Offshore* sob `Lei 14.754/2023` (`15%` anual) e **crédito do IR pago no exterior**.
+- **Reserva de Valor:** Bitcoin com filtro em 2 etapas (`SAA` + *Fear & Greed Index* anti-FOMO) + `R$ 35 mil/mês` apenas em exchanges nacionais/autocustódia (`15%` anual no exterior + **`DeCripto` `IN RFB 2.291/2025`**); Ouro ativo financeiro (`R$ 20 mil/mês` separado das ações + IOF `1%`).
 
 ---
 
@@ -40,6 +42,7 @@ skill-consultor-financeiro/
     └── consultor-financeiro/
         ├── SKILL.md
         └── references/
+            ├── guia-tributario-e-protecao.md
             └── test-suite.md
 ```
 
@@ -67,11 +70,12 @@ A skill segue o padrão aberto **Agent Skills (`SKILL.md`)** sem dependências p
 
 ---
 
-## Suíte de Validação Automatizada (`22` Casos de Teste)
+## Suíte de Validação Automatizada (`32` Casos de Teste)
 
-O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **22 cenários de estresse (`CT1` a `CT22`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
-- **Bloco A (`CT1`–`CT15`):** Travas de dívidas/reserva, *Inflow Rebalancing*, Quarentena Contábil, REITs/BDRs, Bitcoin *Fear & Greed*, juros semestrais, *Data-Com*, *Yield Trap* em FIIs, *Inplit*, custódia remunerada, ouro físico, IPOs, subscrições, consórcios e debêntures sem FGC.
-- **Bloco B (`CT16`–`CT22`):** Configuração da `SAA` / Saída Definitiva, triagem fundamentalista prévia + fracionário (`F`), saneamento de carteira legada + portabilidade STVM, COE/Capitalização/PGBL, sucessão internacional (*JTWROS* vs. *Estate Tax*), auditoria pelo Questionário de 4 Perguntas e Viés da Recuperação / Utilidade Marginal / Rotina Minimalista.
+O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **32 cenários de estresse (`CT1` a `CT32`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
+- **Bloco A (`CT1`–`CT15`):** Travas de dívidas/reserva, *Inflow Rebalancing*, Quarentena Contábil, REITs/BDRs, Bitcoin 2 Etapas, juros semestrais, *Data-Com* (JCP `17,5%`), *Yield Trap* em FIIs, *Inplit*, custódia remunerada + IR regressivo, ouro físico + IOF `1%`, IPOs, subscrições, consórcios e debêntures sem FGC.
+- **Bloco B (`CT16`–`CT22`):** Configuração da `SAA` / Saída Definitiva, triagem prévia + fracionário (`F`), saneamento + STVM, COE/Capitalização/PGBL, sucessão EUA (*JTWROS*, *Form 5173*, *Offshore* `Lei 14.754`), auditoria 4 perguntas (incl. bancos/seguradoras) e Viés da Recuperação / Utilidade Marginal / *FI Number*.
+- **Bloco C (`CT23`–`CT32`):** `Lei 14.754` + crédito IR EUA, *Core & Satellite* + alavancado + UCITS, Marcação a mercado + FGC 2026, Fluxo completo Modo 2 (`D+2` + banda `±5 p.p.`), Modo 3 Usufruto (`SWR` + Baldes + RendA+), Seguros/Proteção, Sucessão Brasil (`EC 132` + `Tema 1214`), Cripto (`R$ 35k` vs. exterior + `DeCripto`), RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`) e Dividendos `Lei 15.270` + veto *day trade*/robôs.
 
 ---
 
