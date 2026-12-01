@@ -11,10 +11,10 @@ A skill identifica automaticamente o estágio do investidor:
 1. **Modo 1 — Estruturação do Zero ou Saneamento de Carteira Legada:**
    - Audita pré-requisitos (**Trava 0** de dívidas caras, **Trava 1** de Reserva de Emergência calibrada por estabilidade de renda e **Seguros/Proteção**).
    - Conduz a configuração da **Alocação Estratégica por Perfil (`SAA`)** com tabela-guia explícita (Brasil + Exterior), residência fiscal (alerta para Investidor Não-Residente / Saída Definitiva) e diagnóstico de tolerância a *drawdown*.
-   - Aplica **Triagem Fundamentalista Prévia**, **Questionário Base de 4 Perguntas com Fórmula Determinística (`Score 0–10`)**, mercado fracionário (`TICKER + F`), combate ao **Viés da Recuperação** e saneamento gradual + portabilidade **STVM**.
+   - Aplica **Triagem Fundamentalista Prévia**, **Questionário Base de 4 Perguntas com Fórmula Determinística (`Score 0–10`, `-2,5` por "Não" + Gatilho Eliminatório de Integridade)**, mercado fracionário (`TICKER + F`), combate ao **Viés da Recuperação** e saneamento gradual + portabilidade **STVM**.
 2. **Modo 2 — Execução Direta na Fase de Acumulação:**
    - **Etapa 1 (`SAA` + Banda `5/25`):** Diagnóstico macro e regra objetiva de venda parcial isenta/compensada quando uma classe ultrapassa `±5 p.p.` ou `±25%` relativos à meta (o que vier primeiro) sem correção pelo aporte.
-   - **Etapa 2 (Matriz de Qualidade e Risco):** Cruzamento de **Nota Determinística (`0–10`)**, **Cotação Atual** e **Distância da Meta** (teto fixo de `7%` com redistribuição de excedente), travando notas `≤ 2,5` e ativos em **Quarentena Contábil**.
+   - **Etapa 2 (Matriz de Qualidade e Risco):** Cruzamento de **Nota Determinística (`0–10`)**, **Cotação Atual** e **Distância da Meta** (teto fixo de `7%` com redistribuição de excedente e **Regra de Saturação** para novos ativos aprovados), travando notas `≤ 2,5` e ativos em **Quarentena Contábil**.
    - **Etapa 3 (*Inflow Rebalancing*):** Soma do aporte + `100%` dos proventos **líquidos**, alocando exclusivamente no que está atrasado (`D+2`).
    - **Etapa 4 (Disciplina & Rotina Minimalista):** Gestão em poucos minutos por mês, sem ansiedade diária.
 3. **Modo 3 — Fase de Usufruto / Aposentadoria:**

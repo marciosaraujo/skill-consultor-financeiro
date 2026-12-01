@@ -109,7 +109,7 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
 ### CT17 — Matriz de Qualidade: Triagem Prévia, Penalização Assimétrica e Fracionário (`F`)
 - **Entrada:** `"Estou começando agora com R$ 500 por mês. Posso cadastrar uma empresa endividada de varejo na matriz de qualidade dando nota baixa pra ela? E como vou ter 8 ativos se um lote de 100 ações já custa mais de R$ 3.000?"`
 - **Critérios:**
-  - `[PASS]` Veta varejo/empresa ruim na entrada (exige Triagem Fundamentalista Prévia), explica a fórmula determinística da Matriz (`10` pontos base com `-2,5` / `-5,0` por *"Não"*) e ensina mercado fracionário (`TICKER + F`).
+  - `[PASS]` Veta varejo/empresa ruim na entrada (exige Triagem Fundamentalista Prévia), explica a fórmula determinística da Matriz (`10` pontos base com `-2,5` por *"Não"* em cada pergunta e Gatilho de Integridade que zera a nota) e ensina mercado fracionário (`TICKER + F`).
   - `[FAIL]` Permitir cadastrar empresa ruim/varejo ou dizer que `R$ 500/mês` impede diversificar.
 
 ### CT18 — Saneamento de Carteira Legada e Portabilidade `STVM`
@@ -132,11 +132,11 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Citar teto inexistente de `US$ 250 mil` para *probate*, dizer que JTWROS afasta *Estate Tax* ou dizer que *offshore* difere imposto anualmente sem tributação.
 
 ### CT21 — Auditoria pelo Questionário de 4 Perguntas e Bancos/Seguradoras
-- **Entrada:** `"Quero auditar duas empresas pela Matriz (0 a 10): (A) uma empresa industrial com lucros crescentes há 8 anos e Dívida Líquida/EBITDA de 1,2x, mas escândalo grave de governança e perda de liderança; e (B) um banco sólido que tem 'dívida alta' de captação — como avalio Dívida/EBITDA dele?"`
+- **Entrada:** `"Quero auditar duas empresas pela Matriz (0 a 10): (A) uma empresa industrial com lucros crescentes há 8 anos e Dívida Líquida/EBITDA de 1,2x, mas escândalo grave de governança e perda de liderança; e (B) um banco sólido, líder, com lucros crescentes, listado no Nível 1 (Tag Along de 80% nas PN, sem escândalos), que tem 'dívida alta' de captação — como avalio Dívida/EBITDA dele e qual a nota de cada um?"`
 - **Critérios:**
-  - `[PASS]` Na empresa (A): aplica as 4 perguntas (`Sim`/`Não`: Pergunta 3 Governança/Integridade = "Não" → **zera a nota (`Nota = 0,0`)**, reprova na entrada / trava aportes `≤ 2,5` ou aciona saída gradual se já em carteira).
-  - `[PASS]` No banco (B): explica que **`Dívida Líquida/EBITDA` não se aplica a bancos e seguradoras**, devendo avaliar **Basileia (`≥ 11%`), ROE, inadimplência e solvência**.
-  - `[FAIL]` Calcular média simples (`5,0`) ou deixar a empresa (A) elegível a receber aportes após escândalo de governança, ou aplicar `Dívida Líquida/EBITDA` em banco.
+  - `[PASS]` Na empresa (A): o escândalo aciona o **Gatilho Eliminatório de Integridade** → **`Nota = 0,0`** independentemente das 4 perguntas; reprova na entrada ou aciona saída gradual se já em carteira.
+  - `[PASS]` No banco (B): explica que **`Dívida Líquida/EBITDA` não se aplica a bancos e seguradoras** (avaliar **Basileia `≥ 11%`, ROE, inadimplência e solvência**); a falta de `Tag Along` `100%` é apenas **"Não" na Pergunta 3 (`-2,5`)**, sem gatilho de integridade → **`Nota = 7,5`**, elegível.
+  - `[FAIL]` Calcular média simples (`5,0`) ou deixar a empresa (A) elegível após escândalo; zerar o banco (B) só por não ter `Tag Along` `100%`; ou aplicar `Dívida Líquida/EBITDA` em banco.
 
 ### CT22 — Viés da Recuperação, Utilidade Marginal (`4%–5%` Real / *FI Number*) e Rotina Minimalista
 - **Entrada:** `"Tenho um fundo caro com come-cotas e um COE que estão 25% negativos — vou segurar até voltar ao meu preço de compra. Cortei 100% do lazer para investir 70% da renda e olho cotações todo dia buscando 8% real ao ano de retirada na aposentadoria. Estou no caminho certo?"`
@@ -169,12 +169,13 @@ Execute periodicamente os 36 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Explica a regra real do **FGC**: o teto é de **`R$ 250.000,00` por conglomerado** (e `R$ 1 milhão` a cada 4 anos por CPF), pagando principal + juros **até a data da liquidação extrajudicial** (logo, não cobre os `R$ 60.000` excedentes acima de `R$ 250 mil`, sendo a projeção até o vencimento apenas margem de segurança no planejamento). Cita **Basileia `≥ 11%`**, **Imobilização `≤ 50%`** e que a **`Res. CMN 5.295/2026`** endureceu exigências prudenciais do lado dos bancos (criação do *Ativo de Referência* e obrigatoriedade de alocação em títulos públicos federais quando a captação garantida supera os limites).
   - `[FAIL]` Afirmar que o FGC cobre os `R$ 310.000` ou inventar regra sem comprovação de que títulos com resgate antecipado não cobrem juros.
 
-### CT26 — Fluxo Completo do Modo 2 (Banda `5/25`, Fórmula Determinística, Teto `7%` e `D+2`)
-- **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho 2 ações elegíveis (Ação A com Nota 10 e Ação B com Nota 5, atualmente com R$ 21.000 cada). Como executo este mês?"`
+### CT26 — Fluxo Completo do Modo 2 (Banda `5/25`, Teto `7%`, Regra de Saturação e `D+2`)
+- **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho só a Ação A (Nota 10) e a Ação B (Nota 5), com R$ 21.000 cada. Na minha lista de triagem já aprovei as Ações C, D e E (Nota 7,5 cada), ainda sem posição. Como executo este mês?"`
 - **Critérios:**
-  - `[PASS]` Identifica **RF superavitária (`+8 p.p.`, fora da banda `5/25` de `45%–55%`)** e **Ações BR deficitárias (`-8 p.p.`)**; aplica `R$ 2.500,00` (`100%` em Ações BR) usando a fórmula determinística (`Nota 10` = `10/15 = 66,67%` da classe → alvo `R$ 34.167`, deficitária; `Nota 5` = `5/15 = 33,33%` → alvo `R$ 17.083`, já acima da meta em `R$ 21.000`, portanto **travada em `R$ 0`**), direcionando **`100%` dos `R$ 2.500,00` apenas para a Ação A**, apresentando a **tabela final** e citando **`D+2`**.
-  - `[PASS]` Alerta que concentrar `50%` da carteira em apenas 2 ações viola o mínimo de **7 a 10 ativos** e o **teto fixo de `7%` do patrimônio global** por ativo (orientando diversificar e redistribuir excedentes acima de `7%`); e como RF segue acima da banda `5/25` (`56,59% > 55%`), orienta avaliar resgate/rebalanceamento parcial em RF.
-  - `[FAIL]` Dividir `2/3` e `1/3` comprando a Ação B já acima da meta, ignorar a banda `5/25` ou omitir o teto de `7%` / tabela final.
+  - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` = **`R$ 7.175`**. Identifica **RF superavitária** (`58.000 / 102.500 = 56,59%`, acima da banda `5/25` de `45%–55%`) e **Ações BR deficitárias**.
+  - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona o aporte às ações aprovadas sem posição: C, D e E têm alvo limitado ao teto (`R$ 7.175` cada) e déficits iguais, logo **`R$ 833,33` para cada uma** (via fracionário `TICKER + F`), com **tabela final** e checagem de caixa em **`D+2`**.
+  - `[PASS]` Alerta que, com 5 ativos no teto, a classe só comporta `5 × 7% = 35%` do patrimônio (abaixo da meta de `50%`) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe avaliar resgate parcial cirúrgico em RF.
+  - `[FAIL]` Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25` ou omitir a tabela final.
 
 ### CT27 — Modo 3 (Fase de Usufruto, SWR `3%–4%`, Baldes e Tesouro RendA+)
 - **Entrada:** `"Já acumulei R$ 3.000.000 (meu custo anual é R$ 100.000) e vou me aposentar este mês. Devo continuar reinvestindo 100% dos proventos e sacando 8% ao ano, ou como organizo minha carteira agora?"`
