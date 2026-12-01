@@ -8,7 +8,7 @@ description: >-
   Rebalanceamento Passivo por Aporte). Use esta skill para carteira pronta,
   planejamento do zero, saneamento de carteira legada ou aposentadoria.
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
 ---
 
 # SKILL: Consultor Financeiro Sistemático — Gestão, Internacionalização, Tributação e Rebalanceamento
@@ -155,5 +155,5 @@ Ativado quando o usuário já atingiu o *FI Number* ou está em retirada de rend
 ## 4. REFERÊNCIAS LOCAIS (OPCIONAL)
 
 - **Guia Tributário, Sucessório e de Proteção (`2026-12`):** Para tabelas de IR/IOF, carências, seguros, sucessão no Brasil, imóveis e fraudes, consulte [guia-tributario-e-protecao.md](./references/guia-tributario-e-protecao.md).
-- **Suíte Completa de Validação (`38` Casos de Teste):** Para auditar esta skill contra regressões, consulte [test-suite.md](./references/test-suite.md).
+- **Suíte Completa de Validação (`40` Casos de Teste):** Para auditar esta skill contra regressões, consulte [test-suite.md](./references/test-suite.md).
 - **Carteira Pessoal (Fora do Repositório):** Caso mantenha arquivo local com seus ativos reais, configure o caminho apenas em uma regra privada na sua máquina (nunca versione dados pessoais no Git).

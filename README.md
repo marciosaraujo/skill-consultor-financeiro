@@ -39,6 +39,9 @@ skill-consultor-financeiro/
 ├── .gitignore
 ├── CHANGELOG.md
 ├── README.md
+├── evals/                     # último placar da suíte (gerado pelo executor)
+├── scripts/
+│   └── eval_suite.py          # executor da suíte com juiz automático
 └── skills/
     └── consultor-financeiro/
         ├── SKILL.md
@@ -71,12 +74,38 @@ A skill segue o padrão aberto **Agent Skills (`SKILL.md`)** sem dependências p
 
 ---
 
-## Suíte de Validação Cega — Execução Manual (`38` Casos de Teste)
+## Suíte de Validação Cega — Execução Manual ou Automatizada (`40` Casos de Teste)
 
-O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **38 cenários de estresse (`CT1` a `CT38`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
+O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **40 cenários de estresse (`CT1` a `CT40`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
 - **Bloco A (`CT1`–`CT15`):** Travas de dívidas/reserva, *Inflow Rebalancing*, Quarentena Contábil, REITs/BDRs, Bitcoin 2 Etapas, juros semestrais, *Data-Com* (JCP `17,5%`), *Yield Trap* em FIIs, *Inplit*, custódia remunerada + IR regressivo, ouro físico + IOF `1%`, IPOs, subscrições, consórcios e debêntures sem FGC.
 - **Bloco B (`CT16`–`CT22`):** Configuração da `SAA` / Saída Definitiva, triagem prévia + fracionário (`F`), saneamento + STVM, COE/Capitalização/PGBL, sucessão EUA (*JTWROS*, *Form 5173*, *Offshore* `Lei 14.754`), auditoria 4 perguntas (incl. bancos/seguradoras) e Viés da Recuperação / Utilidade Marginal / *FI Number*.
-- **Bloco C (`CT23`–`CT38`):** `Lei 14.754` + crédito IR EUA; *Core & Satellite* + alavancado + UCITS + limite *US-situs* nos satélites; Marcação a mercado + FGC (`Res. CMN 5.295`); Fluxo completo Modo 2 (`D+2` + banda `5/25` + teto `7%`); Modo 3 Usufruto (`SWR` + Baldes + RendA+); Seguros/Proteção; Sucessão Brasil (`EC 132` + `Tema 1214` / `LC 227`); Cripto (`R$ 35k` vs. exterior + autocustódia + `DeCripto`); RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`); Dividendos `Lei 15.270` + veto *day trade*/robôs; IOF câmbio + crédito UCITS vs. EUA; Imóvel (`SAC` vs. `Price`); Testamento/Holding; Não-Residente (`10%` dividendos) + saída do Bitcoin + banda `5/25`; Escopo do Teto `7%` (ETF amplo, Tesouro, Bitcoin, FGC vs. debênture); concentração do aporte nas 5 maiores defasagens (com saldo passando à fila).
+- **Bloco C (`CT23`–`CT40`):** `Lei 14.754` + crédito IR EUA; *Core & Satellite* + alavancado + UCITS + limite *US-situs* nos satélites; Marcação a mercado + FGC (`Res. CMN 5.295`); Fluxo completo Modo 2 (`D+2` + banda `5/25` + teto `7%`); Modo 3 Usufruto (`SWR` + Baldes + RendA+); Seguros/Proteção; Sucessão Brasil (`EC 132` + `Tema 1214` / `LC 227`); Cripto (`R$ 35k` vs. exterior + autocustódia + `DeCripto`); RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`); Dividendos `Lei 15.270` + veto *day trade*/robôs; IOF câmbio + crédito UCITS vs. EUA; Imóvel (`SAC` vs. `Price`); Testamento/Holding; Não-Residente (`10%` dividendos) + saída do Bitcoin + banda `5/25`; Escopo do Teto `7%` (ETF amplo, Tesouro, Bitcoin, FGC vs. debênture); concentração do aporte nas 5 maiores defasagens (com saldo passando à fila); pesos intraclasse em FIIs (pesos iguais) e Renda Fixa (`50/50` pós vs. IPCA+).
+
+### Executor Automatizado (`scripts/eval_suite.py`)
+
+Cada caso roda isolado: o modelo avaliado recebe apenas `SKILL.md` + `guia-tributario-e-protecao.md` (nunca a suíte) e um juiz separado devolve JSON por critério. O veredito é calculado pelo script (todos os `[PASS]` atendidos e nenhum `[FAIL]` acionado) e o placar vai para `evals/last-run.md` / `evals/last-run.json`, com o commit e os modelos usados.
+
+```bash
+pip install anthropic
+```
+
+```bash
+python scripts/eval_suite.py --dry-run
+```
+
+```bash
+python scripts/eval_suite.py --only CT24,CT37,CT38
+```
+
+```bash
+python scripts/eval_suite.py --all --model claude-opus-5-5 --judge claude-sonnet-5-5
+```
+
+- **Sem créditos da API:** `--backend claude-cli` roda pelo CLI do Claude Code (login/plano do CLI, `claude auth login`), sem ferramentas, MCP, settings ou `CLAUDE.md`, numa pasta temporária vazia.
+- **Via Antigravity:** `--backend agy` roda pelo CLI do Antigravity com os modelos de `agy models` (Gemini e Claude), ex.: `--model gemini-4-neon-high --judge claude-sonnet-5-5-medium` (juiz de outro fornecedor). Como o `agy` não desliga skills globais, as instruções vão na mensagem e respostas que usem ferramentas ou skills instaladas são rejeitadas como contaminadas.
+- **Credenciais:** backend `api` usa `ANTHROPIC_API_KEY` (ou `ant auth login`); nunca são gravadas no relatório.
+- **Modelos:** `--model` / `EVAL_MODEL` (avaliado) e `--judge` / `EVAL_JUDGE_MODEL` (juiz) — use modelos diferentes para reduzir o viés de autoavaliação.
+- **Custo:** cada caso faz 2 chamadas (resposta + juiz); o prompt da skill é cacheado entre os casos. Use `--only` para rodar subconjuntos.
 
 ---
 

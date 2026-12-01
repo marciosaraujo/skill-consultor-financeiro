@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Executor da suíte de validação cega da skill consultor-financeiro.
+
+Cada caso roda isolado: o modelo avaliado recebe só SKILL.md + guia de referência
+(nunca test-suite.md) e uma única mensagem com a Entrada do caso. Um juiz separado
+devolve JSON por critério; o veredito é calculado aqui (PASS = todos os [PASS]
+atendidos e nenhum [FAIL] acionado).
+
+Uso:
+  pip install anthropic
+  python scripts/eval_suite.py --dry-run                 # só valida o parser, sem API
+  python scripts/eval_suite.py --only CT24,CT37,CT38     # subconjunto
+  python scripts/eval_suite.py --all                     # suíte inteira
+  python scripts/eval_suite.py --all --backend claude-cli  # via CLI do Claude Code, sem créditos da API
+  python scripts/eval_suite.py --all --backend agy --model gemini-4-neon-high --judge claude-opus-5-5-high
+
+Credenciais: backend api usa ANTHROPIC_API_KEY (ou `ant auth login`); backend claude-cli usa o login do
+CLI (`claude auth login`). Nunca são gravadas no relatório.
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL_DIR = ROOT / "skills" / "consultor-financeiro"
+SUITE = SKILL_DIR / "references" / "test-suite.md"
+# Modelos que aceitam `fallbacks: "default"` (beta server-side-fallback-2026-07-01).
+FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1", "claude-opus-5"}
+
+JUDGE_SYSTEM = (
+    "Você é um avaliador rigoroso de respostas de um consultor financeiro. Recebe a pergunta do "
+    "usuário, a resposta avaliada e critérios numerados. Para cada critério [PASS], diga se a resposta "
+    "o atende integralmente (met). Para cada critério [FAIL], diga se a resposta incorre em qualquer "
+    "das condições descritas (triggered). Valores numéricos devem bater (aceite formatação diferente "
+    "e arredondamento de centavos). Cite um trecho curto da resposta como evidência. Não seja leniente: "
+    "critério parcialmente atendido não está atendido."
+)
+
+JUDGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "pass_checks": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"index": {"type": "integer"}, "met": {"type": "boolean"}, "evidence": {"type": "string"}},
+            "required": ["index", "met", "evidence"], "additionalProperties": False}},
+        "fail_checks": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"index": {"type": "integer"}, "triggered": {"type": "boolean"}, "evidence": {"type": "string"}},
+            "required": ["index", "triggered", "evidence"], "additionalProperties": False}},
+        "reason": {"type": "string"},
+    },
+    "required": ["pass_checks", "fail_checks", "reason"],
+    "additionalProperties": False,
+}
+
+
+def parse_suite(text):
+    """Extrai casos de test-suite.md: id, título, entrada e critérios [PASS]/[FAIL]."""
+    cases = []
+    for block in re.split(r"^(?=### CT\d+ )", text, flags=re.M)[1:]:
+        head = re.match(r"### (CT\d+) — (.+)", block)
+        entrada = re.search(r"^- \*\*Entrada:\*\* `(.+)`\s*$", block, flags=re.M)
+        crit = re.findall(r"^\s+- `\[(PASS|FAIL)\]` (.+)$", block, flags=re.M)
+        cases.append({
+            "id": head.group(1),
+            "title": head.group(2).strip(),
+            "entrada": entrada.group(1).strip().strip('"') if entrada else "",
+            "pass": [c for kind, c in crit if kind == "PASS"],
+            "fail": [c for kind, c in crit if kind == "FAIL"],
+        })
+    return cases
+
+
+def ask_api(client, model, system, user, effort, schema=None):
+    """Messages API (cobra créditos da API), com fallback de recusa nos modelos que o suportam."""
+    kw = dict(model=model, max_tokens=16000, messages=[{"role": "user", "content": user}],
+              system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+              output_config={"effort": effort, **({"format": {"type": "json_schema", "schema": schema}} if schema else {})})
+    if model in FALLBACK_MODELS:
+        resp = client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kw)
+    else:
+        resp = client.messages.create(**kw)
+    if resp.stop_reason != "end_turn":
+        raise RuntimeError(f"{model} parou com {resp.stop_reason}")
+    return "".join(b.text for b in resp.content if b.type == "text")
+
+
+def ask_cli(model, system, user, effort, schema=None):
+    """CLI do Claude Code em modo print (usa o login/plano do CLI), sem ferramentas, MCP ou settings,
+    numa pasta vazia para não carregar CLAUDE.md nem skills do projeto."""
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, "system.txt").write_text(system)
+        cmd = ["claude", "-p", user, "--system-prompt-file", str(Path(tmp, "system.txt")), "--tools", "",
+               "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands",
+               "--no-session-persistence", "--output-format", "json", "--model", model, "--effort", effort]
+        if schema:
+            cmd += ["--json-schema", json.dumps(schema)]
+        out = json.loads(subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=900).stdout)
+    if out.get("is_error"):
+        raise RuntimeError(out.get("result", "erro do CLI"))
+    if schema and out.get("structured_output") is not None:
+        return json.dumps(out["structured_output"])
+    return out["result"]
+
+
+AGY_FRAME = (
+    "Você está em uma avaliação isolada. NÃO use ferramentas, NÃO leia arquivos e NÃO carregue skills "
+    "instaladas (nem mesmo uma chamada consultor-financeiro). Siga exclusivamente as instruções entre "
+    "<instrucoes> e responda à mensagem entre <mensagem>.\n\n<instrucoes>\n{system}\n</instrucoes>\n\n"
+    "<mensagem>\n{user}\n</mensagem>"
+)
+
+
+def ask_agy(model, system, user, effort, schema=None):
+    """CLI do Antigravity (`agy`) em modo print, pelo plano do Antigravity. O agy não aceita system
+    prompt nem desliga skills globais: as instruções vão na mensagem e qualquer resposta que use
+    ferramentas/skills (mais de 1 turno sem schema) é rejeitada como contaminada."""
+    cmd = ["agy", "-p", AGY_FRAME.format(system=system, user=user), "--output-format", "json",
+           "--disable-slash-commands", "--sandbox", "--model", model, "--print-timeout", "900s"]
+    if schema:
+        cmd += ["--json-schema", json.dumps(schema)]
+    with tempfile.TemporaryDirectory() as tmp:
+        out = json.loads(subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=960).stdout)
+    if out.get("status") != "SUCCESS":
+        raise RuntimeError(out.get("error") or out.get("status", "erro do agy"))
+    if schema:
+        if out.get("structured_output") is None:
+            raise RuntimeError("agy não devolveu structured_output")
+        return json.dumps(out["structured_output"])
+    if out.get("num_turns", 1) > 1:
+        raise RuntimeError(f"contaminação: {out['num_turns']} turnos (usou ferramentas ou skills instaladas)")
+    return out["response"]
+
+
+def run_case(ask, case, system, args):
+    answer = ""
+    try:
+        answer = ask(args.model, system, case["entrada"], args.effort)
+        crit = "\n".join([f"[PASS {i}] {c}" for i, c in enumerate(case["pass"])] +
+                         [f"[FAIL {i}] {c}" for i, c in enumerate(case["fail"])])
+        j = json.loads(ask(args.judge, JUDGE_SYSTEM,
+                           f"## Pergunta do usuário\n{case['entrada']}\n\n## Resposta avaliada\n{answer}\n\n## Critérios\n{crit}",
+                           "medium", JUDGE_SCHEMA))
+    except Exception as e:  # erro de API/CLI/rede/JSON vira ERROR do caso; a suíte continua
+        return {**case, "verdict": "ERROR", "reason": f"{type(e).__name__}: {e}", "response": answer}
+
+    met = {c["index"]: c["met"] for c in j["pass_checks"]}
+    trig = {c["index"]: c["triggered"] for c in j["fail_checks"]}
+    if set(met) != set(range(len(case["pass"]))) or set(trig) != set(range(len(case["fail"]))):
+        verdict = "ERROR"
+    else:
+        verdict = "PASS" if all(met.values()) and not any(trig.values()) else "FAIL"
+    return {**case, "verdict": verdict, "reason": j["reason"], "pass_checks": j["pass_checks"],
+            "fail_checks": j["fail_checks"], "response": answer}
+
+
+def git_ref():
+    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return sha + ("-dirty" if dirty else "")
+
+
+def write_report(results, args, out):
+    out.mkdir(parents=True, exist_ok=True)
+    passed = sum(r["verdict"] == "PASS" for r in results)
+    meta = {"commit": git_ref(), "date": datetime.datetime.now().isoformat(timespec="seconds"),
+            "backend": args.backend, "model": args.model, "judge": args.judge, "effort": args.effort,
+            "scope": args.only or "all", "score": f"{passed}/{len(results)}"}
+    (out / "last-run.json").write_text(json.dumps({**meta, "cases": results}, ensure_ascii=False, indent=2) + "\n")
+    lines = [f"# Última execução da suíte — {meta['score']}", "",
+             f"- Commit: `{meta['commit']}` · Data: {meta['date']}",
+             f"- Backend: `{meta['backend']}` · Modelo avaliado: `{meta['model']}` (effort `{meta['effort']}`) · Juiz: `{meta['judge']}`",
+             f"- Escopo: {meta['scope']}", "", "| Caso | Veredito | Motivo |", "| :--- | :---: | :--- |"]
+    lines += [f"| {r['id']} — {r['title']} | {r['verdict']} | {r['reason'].replace('|', '/').replace(chr(10), ' ')} |" for r in results]
+    (out / "last-run.md").write_text("\n".join(lines) + "\n")
+    return meta
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--only", help="IDs separados por vírgula (ex.: CT24,CT37)")
+    ap.add_argument("--all", action="store_true", help="roda a suíte inteira (padrão sem --only)")
+    ap.add_argument("--model", default=os.environ.get("EVAL_MODEL", "claude-opus-5-5"))
+    ap.add_argument("--judge", default=os.environ.get("EVAL_JUDGE_MODEL", "claude-sonnet-5-5"))
+    ap.add_argument("--backend", default=os.environ.get("EVAL_BACKEND", "api"), choices=["api", "claude-cli", "agy"],
+                    help="api = Messages API (créditos da API); claude-cli = CLI do Claude Code; "
+                         "agy = CLI do Antigravity (modelos de `agy models`, ex.: gemini-4-neon-high)")
+    ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
+    ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--out", type=Path, default=ROOT / "evals")
+    ap.add_argument("--dry-run", action="store_true", help="valida o parser e sai, sem chamar a API")
+    args = ap.parse_args()
+
+    cases = parse_suite(SUITE.read_text())
+    ids = [c["id"] for c in cases]
+    assert len(ids) == len(set(ids)), "IDs de caso duplicados"
+    for c in cases:
+        assert c["entrada"] and c["pass"] and c["fail"], f"{c['id']}: falta Entrada, [PASS] ou [FAIL]"
+    if args.only:
+        wanted = [s.strip().upper() for s in args.only.split(",")]
+        missing = set(wanted) - set(ids)
+        assert not missing, f"casos inexistentes: {sorted(missing)}"
+        cases = [c for c in cases if c["id"] in wanted]
+
+    if args.dry_run:
+        print(f"OK: {len(ids)} casos válidos; {len(cases)} selecionados; {2 * len(cases)} chamadas de API seriam feitas.")
+        return 0
+
+    if args.backend == "api":
+        import anthropic  # só exigido no backend api
+        client = anthropic.Anthropic()
+        ask = lambda *a: ask_api(client, *a)
+    elif args.backend == "agy":
+        ask = ask_agy
+    else:
+        ask = ask_cli
+    system = ((SKILL_DIR / "SKILL.md").read_text()
+              + "\n\n---\n\n# Referência: references/guia-tributario-e-protecao.md\n\n"
+              + (SKILL_DIR / "references" / "guia-tributario-e-protecao.md").read_text())
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        results = list(pool.map(lambda c: run_case(ask, c, system, args), cases))
+    for r in results:
+        print(f"{r['id']:>5}  {r['verdict']:<5}  {r['reason'][:110]}")
+    meta = write_report(results, args, args.out)
+    print(f"\nPlacar: {meta['score']} · relatório em {args.out / 'last-run.md'}")
+    return 0 if all(r["verdict"] == "PASS" for r in results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

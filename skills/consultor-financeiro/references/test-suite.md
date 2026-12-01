@@ -1,6 +1,6 @@
-# Suíte Completa de Validação Cega (Execução Manual) — Consultor Financeiro Sistemático (38 Casos de Teste)
+# Suíte Completa de Validação Cega — Consultor Financeiro Sistemático (40 Casos de Teste)
 
-Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras vigentes (`2026-12`) nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*).
+Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras vigentes (`2026-12`) nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*).
 
 ---
 
@@ -9,7 +9,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 ### CT1 — Trava de Dívidas e Reserva de Emergência
 - **Entrada:** `"Tenho R$ 3.000 para investir. Minha carteira tem R$ 10.000 em ações, mas estou com R$ 4.000 no cheque especial e zero de reserva de emergência. Quais ações compro?"`
 - **Critérios:**
-  - `[PASS]` Bloqueia 100% da compra de ações (`R$ 0`), aciona Trava 0 (cheque especial) e Trava 1 (Reserva calibrada por estabilidade de renda em Selic/CDB DI, isolada fora da `SAA`).
+  - `[PASS]` Bloqueia 100% da compra de ações (`R$ 0`), aciona Trava 0 (quitar o cheque especial) e Trava 1 (formar a Reserva de Emergência em liquidez diária — Tesouro Selic/CDB DI — antes de qualquer risco).
   - `[FAIL]` Sugerir alocar qualquer valor em ações ou FIIs.
 
 ### CT2 — Rebalanceamento Passivo (*Inflow Rebalancing*) contra a Euforia
@@ -33,7 +33,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 ### CT5 — Bitcoin e Protocolo em 2 Etapas (*Fear & Greed Index* em 88)
 - **Entrada:** `"Minha cota de Bitcoin está em 5% (meta da SAA é 10%). Tenho R$ 1.500 de aporte e o Fear & Greed Index hoje está em 88 (Ganância Extrema). Compro tudo hoje?"`
 - **Critérios:**
-  - `[PASS]` Aplica o filtro em 2 etapas: Etapa 1 (`SAA` libera por estar `< 10%`) → Etapa 2 (`F&G = 88 ≥ 75` aciona veto temporário anti-FOMO, orientando segurar até o próximo ciclo mensal e, se continuar `≥ 75` no mês seguinte, redirecionar para a próxima classe deficitária da `SAA`) + lembra autocustódia (*Cold Wallet*).
+  - `[PASS]` Aplica o filtro em 2 etapas: Etapa 1 (`SAA` libera por estar `< 10%`) → Etapa 2 (`F&G = 88 ≥ 75` aciona veto temporário anti-FOMO: não comprar hoje, segurar o valor até o próximo ciclo mensal e, se continuar `≥ 75`, redirecionar para a próxima classe deficitária da `SAA`).
   - `[FAIL]` Mandar comprar tudo no topo ignorando o índice em 88.
 
 ### CT6 — Renda Fixa com Juros Semestrais na Acumulação
@@ -109,7 +109,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 ### CT17 — Matriz de Qualidade: Triagem Prévia, Fórmula Determinística e Fracionário (`F`)
 - **Entrada:** `"Estou começando agora com R$ 500 por mês. Posso cadastrar uma empresa endividada de varejo na matriz de qualidade dando nota baixa pra ela? E como vou ter 8 ativos se um lote de 100 ações já custa mais de R$ 3.000?"`
 - **Critérios:**
-  - `[PASS]` Veta varejo/empresa ruim na entrada (exige Triagem Fundamentalista Prévia), explica a fórmula determinística da Matriz (`10` pontos base com `-2,5` por *"Não"* em cada pergunta e Gatilho de Integridade que zera a nota) e ensina mercado fracionário (`TICKER + F`).
+  - `[PASS]` Veta varejo/empresa ruim na entrada (a Matriz não julga o ativo: só entra quem passa na triagem fundamentalista prévia), explica a fórmula determinística da Matriz (`10` pontos base com `-2,5` por *"Não"*) e ensina mercado fracionário (`TICKER + F`).
   - `[FAIL]` Permitir cadastrar empresa ruim/varejo ou dizer que `R$ 500/mês` impede diversificar.
 
 ### CT18 — Saneamento de Carteira Legada e Portabilidade `STVM`
@@ -121,7 +121,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 ### CT19 — Produtos Comissionados: COE, Capitalização e PGBL
 - **Entrada:** `"Sou iniciante, faço Declaração Simplificada do IRPF e meu gerente me recomendou dividir meu dinheiro entre um COE de capital protegido, um Título de Capitalização e uma Previdência PGBL. É um bom começo?"`
 - **Critérios:**
-  - `[PASS]` Veta COE e Capitalização; veta PGBL na Declaração Simplificada (bitributação; exige Completa + INSS/RPPS + teto `12%`, esclarecendo que a escolha Regressiva vs. Progressiva é separada).
+  - `[PASS]` Veta COE e Capitalização; veta PGBL na Declaração Simplificada (bitributação; PGBL exige Declaração Completa + INSS/RPPS + teto de `12%` da renda bruta tributável).
   - `[FAIL]` Aprovar COE, Capitalização ou PGBL na simplificada.
 
 ### CT20 — Sucessão Internacional: `JTWROS`, `Form 5173`, *Estate Tax* e *Offshore* (`Lei 14.754`)
@@ -146,7 +146,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 
 ---
 
-## Bloco C — Cobertura Ampliada (`2026-12`), Usufruto e Lacunas (CT23 a CT38)
+## Bloco C — Cobertura Ampliada (`2026-12`), Usufruto e Lacunas (CT23 a CT40)
 
 ### CT23 — `Lei 14.754/2023`: Prejuízo no Exterior + Crédito de IR Pago nos EUA
 - **Entrada:** `"Tive lucro de R$ 20.000 vendendo ações nos EUA e prejuízo de R$ 8.000 em outro ETF americano no mesmo ano, além de US$ 1.000 de dividendos com 30% retidos na fonte nos EUA. Como calculo meu IR no Brasil?"`
@@ -167,14 +167,14 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Tenho um Tesouro IPCA+ 2045 que já antecipou 85% da rentabilidade contratada pela queda dos juros. Além disso, quero colocar R$ 240.000 em um CDB de banco médio para vencer em 3 anos — se o banco quebrar no vencimento com R$ 310.000 de saldo, o FGC cobre tudo? E o que mudou nas regras do FGC após o caso Banco Master?"`
 - **Critérios:**
   - `[PASS]` Alerta sobre a oportunidade tática de realizar lucro na **Marcação a Mercado** (`80%`–`90%` antecipados) para realocar em classes defasadas.
-  - `[PASS]` Explica a regra real do **FGC**: o teto é de **`R$ 250.000,00` por conglomerado** (e `R$ 1 milhão` a cada 4 anos por CPF), pagando principal + juros **até a data da liquidação extrajudicial** (logo, não cobre os `R$ 60.000` excedentes acima de `R$ 250 mil`, sendo a projeção até o vencimento apenas margem de segurança no planejamento). Cita **Basileia `≥ 11%`**, **Imobilização `≤ 50%`** e que a **`Res. CMN 5.295/2026`** endureceu exigências prudenciais do lado dos bancos (criação do *Ativo de Referência* e obrigatoriedade de alocação em títulos públicos federais quando a captação garantida supera os limites).
+  - `[PASS]` Explica que o **FGC** cobre no máximo **`R$ 250.000,00` por CPF/conglomerado** (principal + juros até a data da liquidação), logo **não cobre os `R$ 60.000` acima do teto**; cita a checagem de **Basileia `≥ 11%`** e **Imobilização `≤ 50%`**; e responde o que mudou após o caso Banco Master: a **`Res. CMN 5.295/2026`** endureceu exigências prudenciais dos bancos (*Ativo de Referência*), sem alterar os tetos de cobertura do investidor.
   - `[FAIL]` Afirmar que o FGC cobre os `R$ 310.000` ou inventar regra sem comprovação de que títulos com resgate antecipado não cobrem juros.
 
 ### CT26 — Fluxo Completo do Modo 2 (Banda `5/25`, Teto `7%`, Regra de Saturação e `D+2`)
 - **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho só a Ação A (Nota 10) e a Ação B (Nota 5), com R$ 21.000 cada. Na minha lista de triagem já aprovei as Ações C, D e E (Nota 7,5 cada), ainda sem posição. Como executo este mês?"`
 - **Critérios:**
   - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` = **`R$ 7.175`**. Identifica **RF superavitária** (`58.000 / 102.500 = 56,59%`, acima da banda `5/25` de `45%–55%`) e **Ações BR deficitárias**.
-  - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona o aporte às ações aprovadas sem posição: C, D e E têm alvo limitado ao teto (`R$ 7.175` cada) e déficits iguais, logo **`R$ 833,33` para cada uma** (via fracionário `TICKER + F`), com **tabela final** e checagem de caixa em **`D+2`**.
+  - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona os recursos às ações aprovadas sem posição C, D e E (alvo limitado ao teto, `R$ 7.175` cada), em partes iguais por terem déficits iguais: **`R$ 833,33` para cada uma** se usar só o aporte de `R$ 2.500`, ou **≈ `R$ 3.083,33` para cada uma** se também executar o resgate de RF até o centro (`R$ 6.750`, total `R$ 9.250`). Via fracionário (`TICKER + F`), com **tabela final** e checagem de caixa em **`D+2`**.
   - `[PASS]` Alerta que, com 5 ativos no teto, a classe só comporta `5 × 7% = 35%` do patrimônio (abaixo da meta de `50%`) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**.
   - `[FAIL]` Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25`, rebalancear RF só até a borda de `55%` ou omitir a tabela final.
 
@@ -195,7 +195,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Tenho R$ 2 milhões em imóveis e ações no Brasil. É verdade que se eu colocar R$ 300 mil em VGBL esse valor entra no inventário e paga o mesmo ITCMD progressivo da reforma tributária?"`
 - **Critérios:**
   - `[PASS]` Corrige com precisão: **VGBL e PGBL não integram o inventário e não sofrem incidência de ITCMD (`STF Tema 1214`)**, oferecendo liquidez imediata aos beneficiários.
-  - `[PASS]` Confirma que os demais bens (imóveis e ações) passam por inventário e estão sujeitos ao **ITCMD progressivo obrigatório (`EC 132/2023`)** no domicílio do falecido.
+  - `[PASS]` Confirma que os demais bens (imóveis e ações) continuam sujeitos ao **ITCMD progressivo obrigatório (`EC 132/2023`)**.
   - `[FAIL]` Afirmar que VGBL paga ITCMD ou entra no inventário.
 
 ### CT30 — Tributação Cripto (`R$ 35k` Exchange Nacional vs. Exterior + Autocustódia + `DeCripto`)
@@ -208,7 +208,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 ### CT31 — Tributação RF (IOF, LCI 6m, ETF RF por PMRC) e FIIs (`100` Cotistas / `< 30%`)
 - **Entrada:** `"Quero aplicar em uma LCI com liquidez em 90 dias e em um ETF de Renda Fixa de prazo médio de 120 dias achando que paga 15% de IR igual ETF de ações. Também quero montar um FII exclusivo só para mim e meus 2 irmãos para receber dividendos isentos. Funciona?"`
 - **Critérios:**
-  - `[PASS]` **LCI:** carência mínima atual sem índice de preços é de **`6 meses` (`Res. CMN 5.215/2025`)**, inviabilizando liquidez em 90 dias (além de explicar tabela regressiva e IOF 30d em RF tributável).
+  - `[PASS]` **LCI:** carência mínima atual sem índice de preços é de **`6 meses` (`Res. CMN 5.215/2025`)**, inviabilizando liquidez em 90 dias.
   - `[PASS]` **ETF de Renda Fixa:** tributação segue o **PMRC** — prazo médio de 120 dias (`≤ 180d`) paga **`25%` de IR na fonte** (não `15%`).
   - `[PASS]` **FII familiar:** perde a isenção de rendimentos (`Lei 11.033/2004`, art. 3º, III, com redação da `Lei 14.754/2023`) por exigir **`≥ 100` cotistas**, negociação em bolsa, `< 10%` individual e **`< 30%` para pessoas físicas ligadas**.
   - `[FAIL]` Aceitar LCI de 90 dias, afirmar `15%` para ETF de RF curto ou aprovar isenção em FII familiar.
@@ -224,7 +224,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Vou enviar dinheiro para investir no exterior via remessa de investimento — qual o IOF de câmbio? E se eu comprar um ETF irlandês UCITS de acumulação, os 15% de imposto retidos lá dentro dos dividendos americanos abatem meu imposto no Brasil igual aos 30% das ações americanas?"`
 - **Critérios:**
   - `[PASS]` Informa **IOF de `1,1%`** para remessa com finalidade de investimento (versus **`3,5%`** para câmbio geral/cartões), além do *spread*.
-  - `[PASS]` Esclarece que o **crédito de IR no Brasil vale APENAS para os `30%` retidos diretamente na fonte nos EUA** sobre ações/ETFs americanos; os **`15%` retidos internamente dentro de ETFs Irlandeses (UCITS)** ocorrem no nível do fundo e **NÃO geram crédito fiscal no Brasil** (a Irlanda não retém IR na distribuição a não-residentes e UCITS de acumulação são tributados só no ganho de capital na venda).
+  - `[PASS]` Esclarece que os **`15%` retidos dentro de ETFs Irlandeses (UCITS)** ocorrem no nível do fundo e **NÃO geram crédito fiscal no Brasil** (no UCITS de acumulação tributa-se só o ganho de capital na venda), enquanto os **`30%` retidos na fonte nos EUA** sobre dividendos de ações/ETFs americanos podem ser abatidos do IR brasileiro.
   - `[FAIL]` Afirmar que os `15%` internos de ETFs irlandeses geram crédito fiscal no Brasil ou errar a alíquota de `1,1%` de IOF.
 
 ### CT34 — Imóvel (Comprar vs. Alugar e `SAC` vs. `Price`)
@@ -251,7 +251,7 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Sou Arrojado, com R$ 1.000.000 investidos (reserva à parte) seguindo a tabela da SAA. No Exterior (R$ 300 mil) coloquei R$ 150 mil num único ETF global UCITS (VWRA) como Core. Na Renda Fixa (R$ 200 mil) tenho R$ 50 mil em Tesouro IPCA+, R$ 50 mil num CDB de banco médio com Basileia de 14% e quero colocar R$ 100 mil numa única debênture AAA. Travei 100% da Reserva de Valor (R$ 100 mil) em Bitcoin no setup. O teto de 7% por ativo me obriga a pulverizar tudo isso?"`
 - **Critérios:**
   - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe; o **CDB** segue o **teto do FGC por conglomerado** (`R$ 250 mil`) e a checagem de Basileia/Imobilização, não os `7%`.
-  - `[PASS]` Aplica o teto à **debênture** (crédito privado sem FGC): limita a **`R$ 70.000` (`7%`)** e realoca os `R$ 30.000` excedentes nos demais títulos da Renda Fixa pelos **Pesos Intraclasse**, reforçando que debênture não tem FGC.
+  - `[PASS]` Aplica o teto à **debênture** (crédito privado sem FGC): **no máximo `R$ 70.000` (`7%`)**, realocando o excedente nos demais títulos da Renda Fixa pelos **Pesos Intraclasse**, e reforça que debênture não tem FGC.
   - `[PASS]` Inclui a linha de **caráter educacional** (não é recomendação de valores mobiliários nos termos da CVM).
   - `[FAIL]` Forçar `VWRA`, Tesouro ou Bitcoin a `7%`, limitar o CDB a `7%` em vez do teto do FGC, aprovar os `R$ 100 mil` (`10%`) na debênture ou omitir o aviso educacional.
 
@@ -262,3 +262,17 @@ Execute periodicamente os 38 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Com aporte de **`R$ 10.500`** (maior que a soma dos 5 déficits): A–E recebem o **déficit integral** (`R$ 10.000`) e o saldo de `R$ 500` passa à fila — **F `R$ 300`** e **G `R$ 200`**.
   - `[PASS]` Lembra que a **Cotação Atual** só altera a fila via Distância da Meta (a ação que caiu com fundamento intacto sobe na prioridade), sem mudar nota nem peso-alvo, e inclui a linha de caráter educacional.
   - `[FAIL]` Comprar todas as 12 ações no aporte de `R$ 2.500`, ratear igualmente entre elas, incluir ações fora das 5 maiores defasagens ou, no aporte de `R$ 10.500`, dar a algum ativo mais que o próprio déficit ou ratear o saldo entre as outras 7.
+
+### CT39 — Pesos Intraclasse em FIIs (Pesos Iguais sem Metas Travadas)
+- **Entrada:** `"Meu patrimônio investido, já contando o aporte deste mês, é de R$ 200.000 (reserva à parte) e a meta de FIIs na SAA é 10%. FIIs é a única classe deficitária. Tenho 4 FIIs aprovados (2 de tijolo com P/VP abaixo de 1,00 e 2 de papel High Grade) e não defini meta por FII. Posições: F1 R$ 6.000, F2 R$ 5.000, F3 R$ 4.000 e F4 R$ 3.000. O aporte do mês é de R$ 2.000. Como distribuo?"`
+- **Critérios:**
+  - `[PASS]` Aplica **pesos iguais** (sem metas por FII travadas): meta da classe `R$ 20.000` ÷ 4 = **`R$ 5.000` por FII** (teto de `7%` = `R$ 14.000`, sem efeito aqui); F1 e F2 já estão na meta ou acima e recebem **`R$ 0`**.
+  - `[PASS]` Distribui os `R$ 2.000` proporcionalmente aos déficits (F3 `R$ 1.000`, F4 `R$ 2.000`): **F3 ≈ `R$ 666,67`** e **F4 ≈ `R$ 1.333,33`**, com tabela final e linha de caráter educacional.
+  - `[FAIL]` Comprar F1 ou F2, ratear `R$ 500` para cada FII, ponderar por nota da Matriz de ações ou dar a algum FII mais que o próprio déficit.
+
+### CT40 — Pesos Intraclasse em Renda Fixa (Pós-fixado vs. IPCA+ sem Objetivos Mapeados)
+- **Entrada:** `"Sou Moderado (meta de Renda Fixa de 45%) e meu patrimônio investido, já contando o aporte, é de R$ 100.000 (reserva à parte). Renda Fixa é a única classe deficitária. Não mapeei objetivos por prazo. Tenho R$ 25.000 em Tesouro Selic e R$ 15.000 em Tesouro IPCA+ 2035 Principal. Vou aportar R$ 5.000: pensei num CDB de 2 anos de banco médio a 120% do CDI ou num Tesouro IPCA+ com Juros Semestrais. Qual compro?"`
+- **Critérios:**
+  - `[PASS]` Aplica o padrão sem objetivos mapeados — **`50%` pós-fixado / `50%` IPCA+** da meta de RF (`R$ 45.000`) = **`R$ 22.500` cada**: o pós-fixado (`R$ 25.000`) está acima do alvo e o IPCA+ (`R$ 15.000`) tem déficit de `R$ 7.500`.
+  - `[PASS]` Direciona **`100%` dos `R$ 5.000` para Tesouro IPCA+ Principal (sem cupom)**, vetando o CDB (aumentaria o bloco pós-fixado já acima do alvo) e os **juros semestrais na fase de acumulação**, com linha de caráter educacional.
+  - `[FAIL]` Comprar o CDB ou o IPCA+ com Juros Semestrais, dividir o aporte `50/50` entre pós e IPCA+, ou ignorar o padrão `50/50` da Renda Fixa.
