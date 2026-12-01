@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.env.*
+*carteira*.md
+*investimentos*.md
+*patrimonio*.md
+*portfolio*.md
