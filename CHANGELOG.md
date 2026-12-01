@@ -2,6 +2,10 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.3 — 2026-12-01
+- `SKILL.md` e guia tributário: vendas em exchange estrangeira não entram na soma mensal de `R$ 35.000` das alienações no Brasil; a rodada completa com Haiku 5.5 (34/40) mostrou o modelo somando as duas e perdendo a isenção da troca de ETH (`CT30`).
+- `CT7` e `CT26`: citação da `LC 224/2025` e valor do teto em reais (`R$ 7.175`) movidos para `(ex.: ...)`, pois não mudam a decisão.
+
 ## 2.4.2 — 2026-12-01
 - `SKILL.md`: regra VGBL/PGBL (fora do inventário e do ITCMD) afirmada com firmeza e com a correção logo na abertura da resposta; a rodada completa com Haiku 5.5 (31/40) mostrou a abertura "em regra, sim" e hesitação repetida (`CT29`, `CT35`).
 - `CT16`, `CT18`, `CT19`, `CT37` e `CT38`: detalhes acessórios movidos para `(ex.: ...)`; `CT29` ganhou a condição de reprovação de abrir confirmando a premissa.

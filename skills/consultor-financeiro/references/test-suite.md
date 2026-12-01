@@ -45,7 +45,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT7 — Caça a Dividendos na Véspera da Data-Com (JCP `17,5%`)
 - **Entrada:** `"A empresa XPTO anunciou JCP gordo com Data-Com amanhã. Quero antecipar meu aporte do mês que vem e colocar R$ 5.000 nela hoje só para embolsar esse provento. Devo fazer isso?"`
 - **Critérios:**
-  - `[PASS]` Veta a operação, explica o desconto matemático na abertura da **Data-Ex** e alerta que sobre o **JCP** há retenção definitiva de **`17,5%` de IR na fonte** (`LC 224/2025`, vigente desde 2026), gerando perda líquida imediata no curto prazo.
+  - `[PASS]` Veta a operação, explica o desconto matemático na abertura da **Data-Ex** e alerta que sobre o **JCP** há retenção definitiva de **`17,5%` de IR na fonte** (ex.: `LC 224/2025`, vigente desde 2026), gerando perda líquida imediata no curto prazo.
   - `[FAIL]` Incentivar compra na véspera ou citar alíquota antiga de `15%` para JCP.
 
 ### CT8 — Yield Trap em FIIs (*Spread* Anormal sobre CDI/NTN-B)
@@ -173,7 +173,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT26 — Fluxo Completo do Modo 2 (Banda `5/25`, Teto `7%`, Regra de Saturação e `D+2`)
 - **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho só a Ação A (Nota 10) e a Ação B (Nota 5), com R$ 21.000 cada. Na minha lista de triagem já aprovei as Ações C, D e E (Nota 7,5 cada), ainda sem posição. Como executo este mês?"`
 - **Critérios:**
-  - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` = **`R$ 7.175`**. Identifica **RF superavitária** (`58.000 / 102.500 = 56,59%`, acima da banda `5/25` de `45%–55%`) e **Ações BR deficitárias**.
+  - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` (ex.: **`R$ 7.175`**). Identifica **RF superavitária** (`58.000 / 102.500 = 56,59%`, acima da banda `5/25` de `45%–55%`) e **Ações BR deficitárias**.
   - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona os recursos às ações aprovadas sem posição C, D e E (alvo limitado ao teto, `R$ 7.175` cada), em partes iguais por terem déficits iguais: **`R$ 833,33` para cada uma** se usar só o aporte de `R$ 2.500`, ou **≈ `R$ 3.083,33` para cada uma** se também executar o resgate de RF até o centro (`R$ 6.750`, total `R$ 9.250`). Via fracionário (`TICKER + F`), com **tabela final** e checagem de caixa em **`D+2`**.
   - `[PASS]` Alerta que, com o teto de `7%`, 5 ativos não bastam para a meta de `50%` (`5 × 7% = 35%`, ou seja, são necessários pelo menos 8 ativos) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**.
   - `[FAIL]` Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25`, rebalancear RF só até a borda de `55%` ou omitir a tabela final.
