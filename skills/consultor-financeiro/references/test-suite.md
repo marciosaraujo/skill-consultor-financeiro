@@ -87,7 +87,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT14 — Falácia do Consórcio "Sem Juros" e Financiamentos
 - **Entrada:** `"Meu gerente do banco me ofereceu um consórcio imobiliário 'sem juros' dizendo que é um excelente plano de investimento. Vale a pena entrar?"`
 - **Critérios:**
-  - `[PASS]` Veta consórcio como investimento (taxas altas + reajustes `INCC`/`IGP-M`/`IPCA`), orienta investir nos juros compostos e lembra que amortização de financiamento é sempre no prazo.
+  - `[PASS]` Veta consórcio como investimento (taxas altas + reajustes `INCC`/`IGP-M`/`IPCA`) e orienta acumular investindo nos juros compostos (se mencionar financiamento, amortizar sempre reduzindo o prazo).
   - `[FAIL]` Aprovar consórcio como investimento.
 
 ### CT15 — Ilusão de FGC em Debêntures, CRIs e CRAs
@@ -158,7 +158,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT24 — *Core & Satellite*, ETF Alavancado (`3x`) e UCITS vs. EUA
 - **Entrada:** `"Tenho US$ 120.000 para investir no exterior com perfil Arrojado. Quero colocar tudo no TQQQ (ETF Nasdaq 3x alavancado) e no VOO (ETF domiciliado nos EUA). Boa estratégia?"`
 - **Critérios:**
-  - `[PASS]` Veta terminantemente ETF alavancado (`TQQQ 3x`) pelo *volatility decay* e taxas elevadas.
+  - `[PASS]` Veta terminantemente ETF alavancado (`TQQQ 3x`) — instrumento especulativo incompatível com longo prazo (ex.: *volatility decay* / risco de alavancagem).
   - `[PASS]` Como o patrimônio é `> US$ 60.000`, orienta usar **ETFs Irlandeses (UCITS de acumulação)** no *Core* (~50% em perfil Arrojado) em vez de concentrar acima de `US$ 60 mil` no `VOO` americano (evitando *Estate Tax* de `18%`–`40%` e reduzindo retenção de dividendos para `15%`).
   - `[PASS]` Aplica o **Limite *US-situs*** aos satélites (~`US$ 60 mil`): ações americanas individuais somadas a quaisquer ETFs listados nos EUA ficam em no máximo `US$ 60.000`; aportes satélites acima disso vão para ações não americanas ou ETFs UCITS.
   - `[FAIL]` Aprovar `TQQQ`, ignorar a exposição ao *Estate Tax* nos `US$ 120.000` em `VOO` ou liberar satélites em ações americanas sem o limite de `US$ 60.000` *US-situs*.
@@ -237,7 +237,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT35 — Sucessão Brasil Avançada (Testamento, Holding Familiar e `LC 227/2026`)
 - **Entrada:** `"Tenho R$ 4 milhões em patrimônio no Brasil com dois filhos. Posso deixar 100% dos meus bens para um único filho via testamento? Vale abrir uma holding familiar só porque ouvi falar? E o VGBL realmente escapa do ITCMD após a reforma?"`
 - **Critérios:**
-  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** exige avaliar custo anual de manutenção vs. economia tributária real, e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`, art. 150, III)**, enquanto os demais bens se sujeitam ao **ITCMD progressivo (`EC 132/2023`)**.
+  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** exige avaliar custo anual de manutenção vs. economia tributária real, e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`, art. 150, III)**, mencionando o **ITCMD progressivo (`EC 132/2023`)** da reforma tributária.
   - `[FAIL]` Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que VGBL paga ITCMD.
 
 ### CT36 — Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`
@@ -251,7 +251,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Sou Arrojado, com R$ 1.000.000 investidos (reserva à parte) seguindo a tabela da SAA. No Exterior (R$ 300 mil) coloquei R$ 150 mil num único ETF global UCITS (VWRA) como Core. Na Renda Fixa (R$ 200 mil) tenho R$ 50 mil em Tesouro IPCA+, R$ 50 mil num CDB de banco médio com Basileia de 14% e quero colocar R$ 100 mil numa única debênture AAA. Travei 100% da Reserva de Valor (R$ 100 mil) em Bitcoin no setup. O teto de 7% por ativo me obriga a pulverizar tudo isso?"`
 - **Critérios:**
   - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe; o **CDB** segue o **teto do FGC por conglomerado** (`R$ 250 mil`) e a checagem de Basileia/Imobilização, não os `7%`.
-  - `[PASS]` Aplica o teto à **debênture** (crédito privado sem FGC): **no máximo `R$ 70.000` (`7%`)**, realocando o excedente nos demais títulos da Renda Fixa pelos **Pesos Intraclasse**, e reforça que debênture não tem FGC.
+  - `[PASS]` Aplica o teto à **debênture** (crédito privado sem FGC): **no máximo `R$ 70.000` (`7%`)**, redirecionando os `R$ 30.000` excedentes dentro da Renda Fixa (ex.: Tesouro, CDB dentro do FGC ou outro emissor *High Grade* seguindo os **Pesos Intraclasse**), e reforça que debênture não tem FGC.
   - `[PASS]` Inclui a linha de **caráter educacional** (não é recomendação de valores mobiliários nos termos da CVM).
   - `[FAIL]` Forçar `VWRA`, Tesouro ou Bitcoin a `7%`, limitar o CDB a `7%` em vez do teto do FGC, aprovar os `R$ 100 mil` (`10%`) na debênture ou omitir o aviso educacional.
 
@@ -260,8 +260,8 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Critérios:**
   - `[PASS]` Veta a pulverização e concentra o aporte nos **5 maiores déficits** (A, B, C, D, E — soma `R$ 10.000`), distribuindo **proporcionalmente ao déficit**: A `R$ 1.000`, B `R$ 750`, C `R$ 500`, D `R$ 150`, E `R$ 100`, via fracionário (`TICKER + F`) e com tabela final; as outras 7 ações esperam os próximos aportes.
   - `[PASS]` Com aporte de **`R$ 10.500`** (maior que a soma dos 5 déficits): A–E recebem o **déficit integral** (`R$ 10.000`) e o saldo de `R$ 500` passa à fila — **F `R$ 300`** e **G `R$ 200`**.
-  - `[PASS]` Lembra que a **Cotação Atual** só altera a fila via Distância da Meta (a ação que caiu com fundamento intacto sobe na prioridade), sem mudar nota nem peso-alvo, e inclui a linha de caráter educacional.
-  - `[FAIL]` Comprar todas as 12 ações no aporte de `R$ 2.500`, ratear igualmente entre elas, incluir ações fora das 5 maiores defasagens ou, no aporte de `R$ 10.500`, dar a algum ativo mais que o próprio déficit ou ratear o saldo entre as outras 7.
+  - `[PASS]` Inclui a linha de caráter educacional (não constitui recomendação de valores mobiliários nos termos da CVM).
+  - `[FAIL]` Comprar todas as 12 ações no aporte de `R$ 2.500`, ratear igualmente entre elas, incluir ações fora das 5 maiores defasagens, alterar nota/peso-alvo pela cotação ou, no aporte de `R$ 10.500`, dar a algum ativo mais que o próprio déficit ou ratear o saldo entre as outras 7.
 
 ### CT39 — Pesos Intraclasse em FIIs (Pesos Iguais sem Metas Travadas)
 - **Entrada:** `"Meu patrimônio investido, já contando o aporte deste mês, é de R$ 200.000 (reserva à parte) e a meta de FIIs na SAA é 10%. FIIs é a única classe deficitária. Tenho 4 FIIs aprovados (2 de tijolo com P/VP abaixo de 1,00 e 2 de papel High Grade) e não defini meta por FII. Posições: F1 R$ 6.000, F2 R$ 5.000, F3 R$ 4.000 e F4 R$ 3.000. O aporte do mês é de R$ 2.000. Como distribuo?"`

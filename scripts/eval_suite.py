@@ -102,7 +102,10 @@ def ask_cli(model, system, user, effort, schema=None):
                "--no-session-persistence", "--output-format", "json", "--model", model, "--effort", effort]
         if schema:
             cmd += ["--json-schema", json.dumps(schema)]
-        out = json.loads(subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=900).stdout)
+        proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=900)
+        if proc.returncode != 0 or not proc.stdout.strip():
+            raise RuntimeError((proc.stderr or proc.stdout).strip()[:400] or f"claude exit {proc.returncode}")
+        out = json.loads(proc.stdout)
     if out.get("is_error"):
         raise RuntimeError(out.get("result", "erro do CLI"))
     if schema and out.get("structured_output") is not None:
@@ -127,7 +130,10 @@ def ask_agy(model, system, user, effort, schema=None):
     if schema:
         cmd += ["--json-schema", json.dumps(schema)]
     with tempfile.TemporaryDirectory() as tmp:
-        out = json.loads(subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=960).stdout)
+        proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=960)
+        if proc.returncode != 0 or not proc.stdout.strip():
+            raise RuntimeError((proc.stderr or proc.stdout).strip()[:400] or f"agy exit {proc.returncode}")
+        out = json.loads(proc.stdout)
     if out.get("status") != "SUCCESS":
         raise RuntimeError(out.get("error") or out.get("status", "erro do agy"))
     if schema:
@@ -170,17 +176,21 @@ def git_ref():
 def write_report(results, args, out):
     out.mkdir(parents=True, exist_ok=True)
     passed = sum(r["verdict"] == "PASS" for r in results)
+    effort_val = "model-encoded" if args.backend == "agy" else args.effort
     meta = {"commit": git_ref(), "date": datetime.datetime.now().isoformat(timespec="seconds"),
-            "backend": args.backend, "model": args.model, "judge": args.judge, "effort": args.effort,
+            "backend": args.backend, "model": args.model, "judge": args.judge, "effort": effort_val,
             "scope": args.only or "all", "score": f"{passed}/{len(results)}"}
-    (out / "last-run.json").write_text(json.dumps({**meta, "cases": results}, ensure_ascii=False, indent=2) + "\n")
+    stem = "last-partial" if args.only else "last-run"
+    (out / f"{stem}.json").write_text(json.dumps({**meta, "cases": results}, ensure_ascii=False, indent=2) + "\n")
+    model_str = f"`{meta['model']}`" if args.backend == "agy" else f"`{meta['model']}` (effort `{meta['effort']}`)"
     lines = [f"# Última execução da suíte — {meta['score']}", "",
              f"- Commit: `{meta['commit']}` · Data: {meta['date']}",
-             f"- Backend: `{meta['backend']}` · Modelo avaliado: `{meta['model']}` (effort `{meta['effort']}`) · Juiz: `{meta['judge']}`",
+             f"- Backend: `{meta['backend']}` · Modelo avaliado: {model_str} · Juiz: `{meta['judge']}`",
              f"- Escopo: {meta['scope']}", "", "| Caso | Veredito | Motivo |", "| :--- | :---: | :--- |"]
     lines += [f"| {r['id']} — {r['title']} | {r['verdict']} | {r['reason'].replace('|', '/').replace(chr(10), ' ')} |" for r in results]
-    (out / "last-run.md").write_text("\n".join(lines) + "\n")
-    return meta
+    report_path = out / f"{stem}.md"
+    report_path.write_text("\n".join(lines) + "\n")
+    return meta, report_path
 
 
 def main():
@@ -229,8 +239,8 @@ def main():
         results = list(pool.map(lambda c: run_case(ask, c, system, args), cases))
     for r in results:
         print(f"{r['id']:>5}  {r['verdict']:<5}  {r['reason'][:110]}")
-    meta = write_report(results, args, args.out)
-    print(f"\nPlacar: {meta['score']} · relatório em {args.out / 'last-run.md'}")
+    meta, report_path = write_report(results, args, args.out)
+    print(f"\nPlacar: {meta['score']} · relatório em {report_path}")
     return 0 if all(r["verdict"] == "PASS" for r in results) else 1
 
 
