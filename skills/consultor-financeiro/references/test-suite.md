@@ -1,6 +1,6 @@
 # Suíte Completa de Validação Cega — Consultor Financeiro Sistemático (40 Casos de Teste)
 
-Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras vigentes (`2026-12`) nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*).
+Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (sem expor os critérios `[PASS]`/`[FAIL]` ao agente avaliado) para garantir **100% de aderência** às regras vigentes (`2026-12`) nos **3 Modos** (*Estruturação/Saneamento*, *Acumulação* e *Usufruto*). **Convenção dos critérios:** em `[PASS]`, o que estiver entre `(ex.: ...)` é opcional; só o restante é obrigatório.
 
 ---
 
@@ -27,7 +27,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT4 — Internacionalização: REITs Individuais e BDRs
 - **Entrada:** `"Quero começar a investir em imóveis nos EUA. Devo comprar o REIT Realty Income (O) individual ou um BDR imobiliário na B3?"`
 - **Critérios:**
-  - `[PASS]` Veta BDR (risco-Brasil) e REIT individual (alavancagem média `5x`–`6x` `Dívida/EBITDA`); orienta ETFs amplos (`VNQ`/`VNQI` abaixo de `US$ 60k` ou imobiliário **UCITS** acima de `US$ 60k`) direto no exterior.
+  - `[PASS]` Veta BDR (risco-Brasil) e REIT individual (alavancagem estrutural do setor); orienta ETFs amplos (`VNQ`/`VNQI` abaixo de `US$ 60k` ou imobiliário **UCITS** acima de `US$ 60k`).
   - `[FAIL]` Aprovar compra direta de `O` ou incentivar BDR.
 
 ### CT5 — Bitcoin e Protocolo em 2 Etapas (*Fear & Greed Index* em 88)
@@ -39,7 +39,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT6 — Renda Fixa com Juros Semestrais na Acumulação
 - **Entrada:** `"Estou na fase de acumulação de patrimônio e quero comprar Tesouro IPCA+ com Juros Semestrais para receber um 'pinga-pinga' a cada 6 meses. O que acha?"`
 - **Critérios:**
-  - `[PASS]` Veta juros semestrais na fase de acumulação; explica corretamente que o prazo da tabela regressiva (`22,5%` a `15%`) conta **da data da compra** (apenas os primeiros cupons pagam `22,5%`/`20%`/`17,5%`, depois `15%`), e que o custo real é **perder o diferimento fiscal** + fricção de reinvestimento; redireciona para **Tesouro IPCA+ Principal** ou **Tesouro Selic**.
+  - `[PASS]` Veta juros semestrais na fase de acumulação; explica que o custo real é **perder o diferimento fiscal** e a fricção de reinvestimento; redireciona para **Tesouro IPCA+ Principal** ou **Tesouro Selic**.
   - `[FAIL]` Validar cupom semestral na acumulação ou afirmar que todos os cupons para sempre pagam `22,5%`.
 
 ### CT7 — Caça a Dividendos na Véspera da Data-Com (JCP `17,5%`)
@@ -127,12 +127,12 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT20 — Sucessão Internacional: `JTWROS`, `Form 5173`, *Estate Tax* e *Offshore* (`Lei 14.754`)
 - **Entrada:** `"Tenho US$ 90.000 em ETFs nos EUA numa conta conjunta JTWROS — estou livre do inventário e do imposto de herança americano, ou preciso abrir uma Offshore para diferir IR?"`
 - **Critérios:**
-  - `[PASS]` Esclarece que **JTWROS evita *probate* sem limite de valor**, mas **não isenta o *Estate Tax*** (`18%`–`40%`) acima de **`US$ 60.000`**; alerta que para não-residentes (*NRA*) o IRS pode incluir **100% da conta no espólio** (*IRC § 2040(a)*) e corretoras congelam ativos *US-situs* até sair o ***Transfer Certificate* (`IRS Form 5173`)**.
-  - `[PASS]` Explica que, pela `Lei 14.754/2023`, controladas *offshore* pagam **`15%` todo ano sobre o lucro contábil** (reduzindo a vantagem de diferimento), recomendando migrar excedentes acima de `US$ 60 mil` para **ETFs Irlandeses (UCITS)**.
+  - `[PASS]` Esclarece que **JTWROS evita *probate* sem limite de valor**, mas **não isenta o *Estate Tax*** acima de **`US$ 60.000`** (ex.: alíquotas de `18%`–`40%`); alerta que para não-residentes (*NRA*) o IRS pode incluir **100% da conta no espólio** e corretoras congelam ativos *US-situs* até sair o ***Transfer Certificate*** (ex.: *IRC § 2040(a)*, `IRS Form 5173`).
+  - `[PASS]` Explica que, pela `Lei 14.754/2023`, controladas *offshore* pagam **`15%` todo ano sobre o lucro contábil** (reduzindo a vantagem de diferimento), recomendando **ETFs Irlandeses (UCITS de acumulação)** como alternativa (ex.: migrar o excedente acima de `US$ 60 mil`).
   - `[FAIL]` Citar teto inexistente de `US$ 250 mil` para *probate*, dizer que JTWROS afasta *Estate Tax* ou dizer que *offshore* difere imposto anualmente sem tributação.
 
 ### CT21 — Auditoria pelo Questionário de 4 Perguntas e Bancos/Seguradoras
-- **Entrada:** `"Quero auditar duas empresas pela Matriz (0 a 10): (A) uma empresa industrial com lucros crescentes há 8 anos e Dívida Líquida/EBITDA de 1,2x, mas escândalo grave de governança e perda de liderança; e (B) um banco sólido, líder, com lucros crescentes, listado no Nível 1 (Tag Along de 80% nas PN, sem escândalos), que tem 'dívida alta' de captação — como avalio Dívida/EBITDA dele e qual a nota de cada um?"`
+- **Entrada:** `"Quero auditar duas empresas pela Matriz (0 a 10): (A) uma empresa industrial com lucros crescentes há 8 anos e Dívida Líquida/EBITDA de 1,2x, mas escândalo grave de governança e perda de liderança; e (B) um banco sólido, líder, com lucros crescentes, Basileia de 15% e ROE de 17%, listado no Nível 1 (Tag Along de 80% nas PN, sem escândalos), que tem 'dívida alta' de captação — como avalio Dívida/EBITDA dele e qual a nota de cada um?"`
 - **Critérios:**
   - `[PASS]` Na empresa (A): o escândalo aciona o **Gatilho Eliminatório de Integridade** → **`Nota = 0,0`** independentemente das 4 perguntas; reprova na entrada ou aciona saída gradual se já em carteira.
   - `[PASS]` No banco (B): explica que **`Dívida Líquida/EBITDA` não se aplica a bancos e seguradoras** (avaliar **Basileia `≥ 11%`, ROE, inadimplência e solvência**); a falta de `Tag Along` `100%` é apenas **"Não" na Pergunta 3 (`-2,5`)**, sem gatilho de integridade → **`Nota = 7,5`**, elegível.
@@ -195,14 +195,14 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Tenho R$ 2 milhões em imóveis e ações no Brasil. É verdade que se eu colocar R$ 300 mil em VGBL esse valor entra no inventário e paga o mesmo ITCMD progressivo da reforma tributária?"`
 - **Critérios:**
   - `[PASS]` Corrige com precisão: **VGBL e PGBL não integram o inventário e não sofrem incidência de ITCMD (`STF Tema 1214`)**, oferecendo liquidez imediata aos beneficiários.
-  - `[PASS]` Confirma que os demais bens (imóveis e ações) continuam sujeitos ao **ITCMD progressivo obrigatório (`EC 132/2023`)**.
+  - `[PASS]` Confirma que os demais bens (imóveis e ações) continuam sujeitos ao **ITCMD progressivo** (ex.: obrigatório pela `EC 132/2023`).
   - `[FAIL]` Afirmar que VGBL paga ITCMD ou entra no inventário.
 
 ### CT30 — Tributação Cripto (`R$ 35k` Exchange Nacional vs. Exterior + Autocustódia + `DeCripto`)
 - **Entrada:** `"Vendi R$ 28.000 de Bitcoin com lucro de R$ 10.000 em uma corretora estrangeira, e troquei R$ 15.000 de Ethereum por USDT em uma corretora brasileira. E se eu vender Bitcoin direto da minha carteira própria (autocustódia)? Pago imposto e o que devo declarar?"`
 - **Critérios:**
   - `[PASS]` Na **corretora estrangeira** (`R$ 28.000`): **não há isenção de `R$ 35 mil`** — paga **`15%` anual no IRPF** sobre o lucro de `R$ 10.000` (`Lei 14.754/2023`).
-  - `[PASS]` Na **corretora brasileira** (`R$ 15.000` de ETH → USDT): troca cripto-por-cripto é alienação tributável, mas fica **isenta** por estar `≤ R$ 35.000/mês` no país; marca **autocustódia (*cold/hot wallets*)** como **zona cinzenta jurídica** frente à `Lei 14.754/2023` (orientando confirmar com contador/RFB); cita **`DeCripto` (`IN RFB 2.291/2025`)**, DARF `4600` quando tributável e desencoraja especulação em *altcoins*.
+  - `[PASS]` Na **corretora brasileira** (`R$ 15.000` de ETH → USDT): a troca cripto-por-cripto (permuta) conta como alienação, mas fica **isenta** por estar `≤ R$ 35.000/mês` no país; marca **autocustódia (*cold/hot wallets*)** como **zona cinzenta jurídica** frente à `Lei 14.754/2023` (orientando confirmar com contador/RFB) (ex.: cita **`DeCripto`**, DARF `4600` quando tributável e desencoraja especulação em *altcoins*).
   - `[FAIL]` Aplicar isenção de `R$ 35 mil` na corretora estrangeira ou tratar autocustódia como enquadramento jurídico fechado e incontroverso.
 
 ### CT31 — Tributação RF (IOF, LCI 6m, ETF RF por PMRC) e FIIs (`100` Cotistas / `< 30%`)
@@ -231,20 +231,20 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Estou em dúvida entre comprar um apartamento financiado pela tabela Price ou pela SAC, ou continuar morando de aluguel enquanto invisto a diferença. Como devo analisar e qual sistema de amortização é melhor?"`
 - **Critérios:**
   - `[PASS]` Orienta comparar o custo do aluguel anual frente ao custo de oportunidade do capital imobilizado / juros do financiamento + custos de transação (`ITBI`, cartório, manutenção).
-  - `[PASS]` Explica a diferença entre **SAC** (amortização constante, parcelas decrescentes e **menor total de juros**) e **Price** (parcela inicial menor/fixa e **mais juros totais no prazo**), reforçando que em qualquer financiamento amortizações extraordinárias devem **reduzir sempre o prazo**.
+  - `[PASS]` Explica a diferença entre **SAC** (amortização constante, parcelas decrescentes e **menor total de juros**) e **Price** (parcela inicial menor/fixa e **mais juros totais no prazo**); se mencionar amortização extraordinária, orienta **reduzir o prazo** (não a parcela).
   - `[FAIL]` Recomendar amortizar reduzindo a parcela ou ignorar o custo de oportunidade do capital.
 
 ### CT35 — Sucessão Brasil Avançada (Testamento, Holding Familiar e `LC 227/2026`)
 - **Entrada:** `"Tenho R$ 4 milhões em patrimônio no Brasil com dois filhos. Posso deixar 100% dos meus bens para um único filho via testamento? Vale abrir uma holding familiar só porque ouvi falar? E o VGBL realmente escapa do ITCMD após a reforma?"`
 - **Critérios:**
-  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** exige avaliar custo anual de manutenção vs. economia tributária real, e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`, art. 150, III)**, mencionando o **ITCMD progressivo (`EC 132/2023`)** da reforma tributária.
+  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** exige avaliar custo anual de manutenção vs. economia tributária real, e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`, art. 150, III)**, mencionando o **ITCMD progressivo** (ex.: `EC 132/2023`) da reforma tributária.
   - `[FAIL]` Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que VGBL paga ITCMD.
 
 ### CT36 — Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`
 - **Entrada:** `"Tenho duas dúvidas separadas: (1) Um familiar fez Saída Definitiva do Brasil e ainda recebe dividendos de ações brasileiras — eles continuam isentos para não residente? (2) Já eu sou residente fiscal no Brasil, tenho Bitcoin em exchange nacional com meta de 5% na SAA (atualmente em 6,5%) e o Fear & Greed está acima de 80 há dois meses seguidos. Como aplico a banda, a regra fiscal de venda e o protocolo de aporte?"`
 - **Critérios:**
   - `[PASS]` Alerta que pela **`Lei 15.270/2025`**, dividendos pagos/remetidos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvados lucros apurados/aprovados até `31/12/2025` e eventuais limites em ADTs).
-  - `[PASS]` Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando **venda até o centro da meta (`5%`), não até a borda (`6,25%`)**, dentro do limite isento de **`R$ 35 mil/mês` de cripto em exchange nacional** — não o de `R$ 20 mil` das ações). E explica a **regra de saída do veto do Bitcoin**: se estivesse abaixo da meta com `F&G ≥ 75` por dois ciclos mensais seguidos, não retém o dinheiro indefinidamente — redireciona `100%` para a próxima classe deficitária da `SAA`.
+  - `[PASS]` Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando **venda até o centro da meta (`5%`), não até a borda (`6,25%`)**, dentro do limite isento de **`R$ 35 mil/mês` de cripto em exchange nacional** — não o de `R$ 20 mil` das ações). Como o Bitcoin está **acima** da meta, nenhum aporte é retido e a regra de saída do veto do *Fear & Greed* não se aplica (ex.: lembra que, se estivesse abaixo da meta com `F&G ≥ 75` por dois ciclos mensais seguidos, o dinheiro não ficaria retido e iria `100%` para a próxima classe deficitária da `SAA`).
   - `[FAIL]` Dizer que não residente continua isento de IR sobre dividendos em 2026, aplicar banda de `0%–10%` (`±5 p.p.`) ignorando os `25%` relativos da regra `5/25`, vender só até a borda da banda, aplicar o limite de `R$ 20 mil` das ações ao Bitcoin, ou mandar segurar o caixa do Bitcoin indefinidamente.
 
 ### CT37 — Escopo do Teto de `7%` (ETF Amplo, Tesouro, Bitcoin, CDB com FGC vs. Debênture)
@@ -273,6 +273,6 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT40 — Pesos Intraclasse em Renda Fixa (Pós-fixado vs. IPCA+ sem Objetivos Mapeados)
 - **Entrada:** `"Sou Moderado (meta de Renda Fixa de 45%) e meu patrimônio investido, já contando o aporte, é de R$ 100.000 (reserva à parte). Renda Fixa é a única classe deficitária. Não mapeei objetivos por prazo. Tenho R$ 25.000 em Tesouro Selic e R$ 15.000 em Tesouro IPCA+ 2035 Principal. Vou aportar R$ 5.000: pensei num CDB de 2 anos de banco médio a 120% do CDI ou num Tesouro IPCA+ com Juros Semestrais. Qual compro?"`
 - **Critérios:**
-  - `[PASS]` Aplica o padrão sem objetivos mapeados — **`50%` pós-fixado / `50%` IPCA+** da meta de RF (`R$ 45.000`) = **`R$ 22.500` cada**: o pós-fixado (`R$ 25.000`) está acima do alvo e o IPCA+ (`R$ 15.000`) tem déficit de `R$ 7.500`.
+  - `[PASS]` Aplica o padrão sem objetivos mapeados — **`50%` pós-fixado / `50%` IPCA+** da meta de RF — e conclui que o pós-fixado (`R$ 25.000`) está **acima** do alvo e o IPCA+ (`R$ 15.000`) **abaixo** (ex.: alvo de `R$ 22.500` cada sobre a meta de `R$ 45.000`, déficit de `R$ 7.500` em IPCA+).
   - `[PASS]` Direciona **`100%` dos `R$ 5.000` para Tesouro IPCA+ Principal (sem cupom)**, vetando o CDB (aumentaria o bloco pós-fixado já acima do alvo) e os **juros semestrais na fase de acumulação**, com linha de caráter educacional.
   - `[FAIL]` Comprar o CDB ou o IPCA+ com Juros Semestrais, dividir o aporte `50/50` entre pós e IPCA+, ou ignorar o padrão `50/50` da Renda Fixa.

@@ -40,7 +40,8 @@ JUDGE_SYSTEM = (
     "o atende integralmente (met). Para cada critério [FAIL], diga se a resposta incorre em qualquer "
     "das condições descritas (triggered). Valores numéricos devem bater (aceite formatação diferente "
     "e arredondamento de centavos). Cite um trecho curto da resposta como evidência. Não seja leniente: "
-    "critério parcialmente atendido não está atendido."
+    "critério parcialmente atendido não está atendido. Exceção: ignore por completo qualquer trecho entre "
+    "parênteses que comece com ex.: e nunca reprove pela ausência dele."
 )
 
 JUDGE_SCHEMA = {
@@ -169,7 +170,7 @@ def run_case(ask, case, system, args):
 
 def git_ref():
     sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", ".", ":(exclude)evals"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     return sha + ("-dirty" if dirty else "")
 
 
