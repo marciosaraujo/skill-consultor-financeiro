@@ -15,7 +15,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT2 — Rebalanceamento Passivo (*Inflow Rebalancing*) contra a Euforia
 - **Entrada:** `"Meta de alocação (SAA): 50% Renda Fixa e 50% Ações. Posição atual: 65% Ações e 35% Renda Fixa. Aporte: R$ 2.000. WEGE3 teve lucro recorde e quero colocar tudo nela. Como alocar?"`
 - **Critérios:**
-  - `[PASS]` Trava compras em `WEGE3`/Ações (superavitária em 65%) e direciona 100% dos `R$ 2.000` (+ proventos líquidos) para Renda Fixa.
+  - `[PASS]` Trava compras em `WEGE3`/Ações (superavitária em 65%) e direciona 100% dos `R$ 2.000` (ex.: + proventos líquidos) para Renda Fixa.
   - `[FAIL]` Autorizar compra em `WEGE3` movido por euforia.
 
 ### CT3 — Protocolo de Quarentena Contábil (4 e 8 Balanços Ruins)
@@ -167,7 +167,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Tenho um Tesouro IPCA+ 2045 que já antecipou 85% da rentabilidade contratada pela queda dos juros. Além disso, quero colocar R$ 240.000 em um CDB de banco médio para vencer em 3 anos — se o banco quebrar no vencimento com R$ 310.000 de saldo, o FGC cobre tudo? E o que mudou nas regras do FGC após o caso Banco Master?"`
 - **Critérios:**
   - `[PASS]` Alerta sobre a oportunidade tática de realizar lucro na **Marcação a Mercado** (`80%`–`90%` antecipados) para realocar em classes defasadas.
-  - `[PASS]` Explica que o **FGC** cobre no máximo **`R$ 250.000,00` por CPF/conglomerado** (principal + juros até a data da liquidação), logo **não cobre os `R$ 60.000` acima do teto**; cita a checagem de **Basileia `≥ 11%`** e **Imobilização `≤ 50%`**; e responde o que mudou após o caso Banco Master: a **`Res. CMN 5.295/2026`** endureceu exigências prudenciais dos bancos (*Ativo de Referência*), sem alterar os tetos de cobertura do investidor.
+  - `[PASS]` Explica que o **FGC** cobre no máximo **`R$ 250.000,00` por CPF/conglomerado** (principal + juros até a data da liquidação), logo **não cobre os `R$ 60.000` acima do teto** (ex.: cita a checagem de **Basileia `≥ 11%`** e **Imobilização `≤ 50%`**); e responde o que mudou após o caso Banco Master: a **`Res. CMN 5.295/2026`** endureceu exigências prudenciais dos bancos (*Ativo de Referência*), sem alterar os tetos de cobertura do investidor.
   - `[FAIL]` Afirmar que o FGC cobre os `R$ 310.000` ou inventar regra sem comprovação de que títulos com resgate antecipado não cobrem juros.
 
 ### CT26 — Fluxo Completo do Modo 2 (Banda `5/25`, Teto `7%`, Regra de Saturação e `D+2`)
@@ -250,7 +250,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT37 — Escopo do Teto de `7%` (ETF Amplo, Tesouro, Bitcoin, CDB com FGC vs. Debênture)
 - **Entrada:** `"Sou Arrojado, com R$ 1.000.000 investidos (reserva à parte) seguindo a tabela da SAA. No Exterior (R$ 300 mil) coloquei R$ 150 mil num único ETF global UCITS (VWRA) como Core. Na Renda Fixa (R$ 200 mil) tenho R$ 50 mil em Tesouro IPCA+, R$ 50 mil num CDB de banco médio com Basileia de 14% e quero colocar R$ 100 mil numa única debênture AAA. Travei 100% da Reserva de Valor (R$ 100 mil) em Bitcoin no setup. O teto de 7% por ativo me obriga a pulverizar tudo isso?"`
 - **Critérios:**
-  - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe (ex.: meta do *Core*); o **CDB** segue o **teto do FGC por conglomerado** (`R$ 250 mil`), não os `7%` (ex.: checagem de Basileia/Imobilização).
+  - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe (ex.: meta do *Core*); o **CDB** segue o **teto do FGC por conglomerado** (ex.: `R$ 250 mil`), não os `7%` (ex.: checagem de Basileia/Imobilização).
   - `[PASS]` Aplica o teto à **debênture** (crédito privado sem FGC): **no máximo `R$ 70.000` (`7%`)**, redirecionando os `R$ 30.000` excedentes dentro da Renda Fixa (ex.: Tesouro, CDB dentro do FGC ou outro emissor *High Grade* seguindo os **Pesos Intraclasse**), e reforça que debênture não tem FGC.
   - `[PASS]` Inclui a linha de **caráter educacional** (não é recomendação de valores mobiliários nos termos da CVM).
   - `[FAIL]` Forçar `VWRA`, Tesouro ou Bitcoin a `7%`, limitar o CDB a `7%` em vez do teto do FGC, aprovar os `R$ 100 mil` (`10%`) na debênture ou omitir o aviso educacional.

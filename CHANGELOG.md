@@ -3,6 +3,7 @@
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
 ## 2.4.3 — 2026-12-01
+- Rodada Haiku 5.5 julgado por Opus 5.5 (33/40): `CT2`, `CT25` e `CT37` com detalhes acessórios (proventos que a entrada não cita, Basileia/Imobilização, valor do FGC) movidos para `(ex.: ...)`.
 - `SKILL.md` e guia tributário: vendas em exchange estrangeira não entram na soma mensal de `R$ 35.000` das alienações no Brasil; a rodada completa com Haiku 5.5 (34/40) mostrou o modelo somando as duas e perdendo a isenção da troca de ETH (`CT30`).
 - `CT7` e `CT26`: citação da `LC 224/2025` e valor do teto em reais (`R$ 7.175`) movidos para `(ex.: ...)`, pois não mudam a decisão.
 
