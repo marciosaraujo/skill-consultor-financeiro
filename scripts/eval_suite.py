@@ -25,7 +25,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -236,12 +236,23 @@ def main():
               + "\n\n---\n\n# Referência: references/guia-tributario-e-protecao.md\n\n"
               + (SKILL_DIR / "references" / "guia-tributario-e-protecao.md").read_text())
 
+    print(
+        f"Executando {len(cases)} casos | backend={args.backend} | model={args.model} | "
+        f"judge={args.judge} | jobs={args.jobs}",
+        flush=True,
+    )
+    results = [None] * len(cases)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        results = list(pool.map(lambda c: run_case(ask, c, system, args), cases))
-    for r in results:
-        print(f"{r['id']:>5}  {r['verdict']:<5}  {r['reason'][:110]}")
+        futures = {pool.submit(run_case, ask, c, system, args): i for i, c in enumerate(cases)}
+        done = 0
+        for fut in as_completed(futures):
+            idx = futures[fut]
+            r = fut.result()
+            results[idx] = r
+            done += 1
+            print(f"[{done:>2}/{len(cases)}] {r['id']:>5}  {r['verdict']:<5}  {r['reason'][:110]}", flush=True)
     meta, report_path = write_report(results, args, args.out)
-    print(f"\nPlacar: {meta['score']} · relatório em {report_path}")
+    print(f"\nPlacar: {meta['score']} · relatório em {report_path}", flush=True)
     return 0 if all(r["verdict"] == "PASS" for r in results) else 1
 
 
