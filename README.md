@@ -41,7 +41,8 @@ skill-consultor-financeiro/
 ├── README.md
 ├── evals/                     # último placar da suíte (gerado pelo executor)
 ├── scripts/
-│   └── eval_suite.py          # executor da suíte com juiz automático
+│   ├── eval_suite.py          # executor da suíte com juiz automático
+│   └── sync_local.py          # sincroniza a skill do clone para o harness local
 └── skills/
     └── consultor-financeiro/
         ├── SKILL.md
@@ -71,6 +72,23 @@ A skill segue o padrão aberto **Agent Skills (`SKILL.md`)** sem dependências p
 | **Gemini CLI** | `~/.gemini/skills/consultor-financeiro/` *(ou `~/.agents/skills/`)* | `.gemini/skills/consultor-financeiro/` |
 
 > Também compatível com qualquer outro agente que adote o padrão aberto **Agent Skills (`SKILL.md`)**.
+
+### Sincronização Local (a partir de um clone)
+
+Se você clonou este repositório para testar ou evoluir a skill, mantenha sua instalação local em dia sem copiar arquivos manualmente:
+
+```bash
+python3 scripts/sync_local.py
+```
+
+- Por padrão, sincroniza para o Antigravity/Codex (`~/.agents/skills/consultor-financeiro/`). Para outros harnesses ou diretórios, use `--harness claude` (`cursor`, `gemini`) ou `--dest <caminho>`.
+- Para apenas checar se a cópia local está igual à do repositório:
+
+```bash
+python3 scripts/sync_local.py --check
+```
+
+- **Carteira pessoal opcional (fora do Git):** se quiser apontar sua cópia local para um arquivo privado com seus ativos, crie `~/.config/consultor-financeiro/local-portfolio-line.md` com essa linha em markdown. Quando o arquivo existe, `sync_local.py` substitui apenas a última linha da cópia local do `SKILL.md`, mantendo o repositório limpo.
 
 ---
 
