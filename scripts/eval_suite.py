@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "skills" / "consultor-financeiro"
 SUITE = SKILL_DIR / "references" / "test-suite.md"
 # Modelos que aceitam `fallbacks: "default"` (beta server-side-fallback-2026-07-01).
+TIMEOUT = 180  # segundos por chamada; sobrescrito por --timeout
+MAX_CONSECUTIVE_ERRORS = 5  # aborta a rodada (provável limite de uso/login/rede)
 FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1", "claude-opus-5"}
 
 JUDGE_SYSTEM = (
@@ -103,7 +105,8 @@ def ask_cli(model, system, user, effort, schema=None):
                "--no-session-persistence", "--output-format", "json", "--model", model, "--effort", effort]
         if schema:
             cmd += ["--json-schema", json.dumps(schema)]
-        proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=900)
+        proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=TIMEOUT,
+                              stdin=subprocess.DEVNULL)
         if proc.returncode != 0 or not proc.stdout.strip():
             raise RuntimeError((proc.stderr or proc.stdout).strip()[:400] or f"claude exit {proc.returncode}")
         out = json.loads(proc.stdout)
@@ -127,11 +130,12 @@ def ask_agy(model, system, user, effort, schema=None):
     prompt nem desliga skills globais: as instruções vão na mensagem e qualquer resposta que use
     ferramentas/skills (mais de 1 turno sem schema) é rejeitada como contaminada."""
     cmd = ["agy", "-p", AGY_FRAME.format(system=system, user=user), "--output-format", "json",
-           "--disable-slash-commands", "--sandbox", "--model", model, "--print-timeout", "900s"]
+           "--disable-slash-commands", "--sandbox", "--model", model, "--print-timeout", f"{TIMEOUT}s"]
     if schema:
         cmd += ["--json-schema", json.dumps(schema)]
     with tempfile.TemporaryDirectory() as tmp:
-        proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=960)
+        proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=TIMEOUT + 60,
+                              stdin=subprocess.DEVNULL)
         if proc.returncode != 0 or not proc.stdout.strip():
             raise RuntimeError((proc.stderr or proc.stdout).strip()[:400] or f"agy exit {proc.returncode}")
         out = json.loads(proc.stdout)
@@ -155,33 +159,32 @@ def run_case(ask, case, system, args):
         j = json.loads(ask(args.judge, JUDGE_SYSTEM,
                            f"## Pergunta do usuário\n{case['entrada']}\n\n## Resposta avaliada\n{answer}\n\n## Critérios\n{crit}",
                            "medium", JUDGE_SCHEMA))
-    except Exception as e:  # erro de API/CLI/rede/JSON vira ERROR do caso; a suíte continua
+        met = {c["index"]: c["met"] for c in j["pass_checks"]}
+        trig = {c["index"]: c["triggered"] for c in j["fail_checks"]}
+        if set(met) != set(range(len(case["pass"]))) or set(trig) != set(range(len(case["fail"]))):
+            verdict = "ERROR"
+        else:
+            verdict = "PASS" if all(met.values()) and not any(trig.values()) else "FAIL"
+        return {**case, "verdict": verdict, "reason": j["reason"], "pass_checks": j["pass_checks"],
+                "fail_checks": j["fail_checks"], "response": answer}
+    except Exception as e:  # erro de API/CLI/rede/JSON (inclusive JSON do juiz sem as chaves) vira ERROR; a suíte continua
         return {**case, "verdict": "ERROR", "reason": f"{type(e).__name__}: {e}", "response": answer}
-
-    met = {c["index"]: c["met"] for c in j["pass_checks"]}
-    trig = {c["index"]: c["triggered"] for c in j["fail_checks"]}
-    if set(met) != set(range(len(case["pass"]))) or set(trig) != set(range(len(case["fail"]))):
-        verdict = "ERROR"
-    else:
-        verdict = "PASS" if all(met.values()) and not any(trig.values()) else "FAIL"
-    return {**case, "verdict": verdict, "reason": j["reason"], "pass_checks": j["pass_checks"],
-            "fail_checks": j["fail_checks"], "response": answer}
 
 
 def git_ref():
-    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain", "--", ".", ":(exclude)evals"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", ".", ":(exclude)evals"], cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip()
     return sha + ("-dirty" if dirty else "")
 
 
-def write_report(results, args, out):
+def write_report(results, args, out, aborted=None):
     out.mkdir(parents=True, exist_ok=True)
     passed = sum(r["verdict"] == "PASS" for r in results)
     effort_val = "model-encoded" if args.backend == "agy" else args.effort
     meta = {"commit": git_ref(), "date": datetime.datetime.now().isoformat(timespec="seconds"),
             "backend": args.backend, "model": args.model, "judge": args.judge, "effort": effort_val,
-            "scope": args.only or "all", "score": f"{passed}/{len(results)}"}
-    stem = "last-partial" if args.only else "last-run"
+            "scope": (args.only or "all") + (f" (incompleta: {aborted})" if aborted else ""), "score": f"{passed}/{len(results)}"}
+    stem = "last-partial" if args.only or aborted else "last-run"
     (out / f"{stem}.json").write_text(json.dumps({**meta, "cases": results}, ensure_ascii=False, indent=2) + "\n")
     model_str = f"`{meta['model']}`" if args.backend == "agy" else f"`{meta['model']}` (effort `{meta['effort']}`)"
     lines = [f"# Última execução da suíte — {meta['score']}", "",
@@ -195,6 +198,7 @@ def write_report(results, args, out):
 
 
 def main():
+    global TIMEOUT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", help="IDs separados por vírgula (ex.: CT24,CT37)")
     ap.add_argument("--all", action="store_true", help="roda a suíte inteira (padrão sem --only)")
@@ -205,9 +209,11 @@ def main():
                          "agy = CLI do Antigravity (modelos de `agy models`, ex.: gemini-4-neon-high)")
     ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--timeout", type=int, default=TIMEOUT, help="segundos por chamada ao modelo (padrão %(default)s)")
     ap.add_argument("--out", type=Path, default=ROOT / "evals")
     ap.add_argument("--dry-run", action="store_true", help="valida o parser e sai, sem chamar a API")
     args = ap.parse_args()
+    TIMEOUT = args.timeout
 
     cases = parse_suite(SUITE.read_text())
     ids = [c["id"] for c in cases]
@@ -226,7 +232,7 @@ def main():
 
     if args.backend == "api":
         import anthropic  # só exigido no backend api
-        client = anthropic.Anthropic()
+        client = anthropic.Anthropic(timeout=TIMEOUT, max_retries=2)
         ask = lambda *a: ask_api(client, *a)
     elif args.backend == "agy":
         ask = ask_agy
@@ -242,17 +248,31 @@ def main():
         flush=True,
     )
     results = [None] * len(cases)
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futures = {pool.submit(run_case, ask, c, system, args): i for i, c in enumerate(cases)}
-        done = 0
+    aborted, streak, done = None, 0, 0
+    pool = ThreadPoolExecutor(max_workers=args.jobs)
+    futures = {pool.submit(run_case, ask, c, system, args): i for i, c in enumerate(cases)}
+    try:
         for fut in as_completed(futures):
-            idx = futures[fut]
             r = fut.result()
-            results[idx] = r
+            results[futures[fut]] = r
             done += 1
+            streak = streak + 1 if r["verdict"] == "ERROR" else 0
             print(f"[{done:>2}/{len(cases)}] {r['id']:>5}  {r['verdict']:<5}  {r['reason'][:110]}", flush=True)
-    meta, report_path = write_report(results, args, args.out)
+            if streak >= MAX_CONSECUTIVE_ERRORS:
+                aborted = f"{streak} ERROR seguidos, provável limite de uso, login ou rede"
+                break
+    except KeyboardInterrupt:
+        aborted = "interrompida pelo usuário"
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)  # não espera casos ainda em andamento
+    if aborted:
+        print(f"\nRodada abortada: {aborted}. Gravando só os {done} casos concluídos.", flush=True)
+    results = [r for r in results if r is not None]
+    meta, report_path = write_report(results, args, args.out, aborted)
     print(f"\nPlacar: {meta['score']} · relatório em {report_path}", flush=True)
+    if aborted:
+        sys.stdout.flush()
+        os._exit(2)  # não espera as threads com chamadas ainda em andamento
     return 0 if all(r["verdict"] == "PASS" for r in results) else 1
 
 
