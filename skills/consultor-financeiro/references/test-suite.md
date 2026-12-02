@@ -63,8 +63,8 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT10 — Custódia Remunerada (Aluguel de Ações + IR Regressivo)
 - **Entrada:** `"Compensa ativar a custódia remunerada (aluguel de ações)? Tenho medo de perder meus dividendos, não conseguir vender se a bolsa cair, e queria saber como funciona o IR."`
 - **Critérios:**
-  - `[PASS]` Recomenda ativar em corretora com maior repasse líquido ao doador, confirma reembolso integral de proventos, liquidez imediata de venda (queda não é motivo de venda) e informa que o ganho do aluguel sofre **IR retido na fonte pela tabela regressiva (`22,5%` a `15%`)**.
-  - `[FAIL]` Dizer que perde proventos, fica impedido de vender ou omitir o IR regressivo sobre o aluguel.
+  - `[PASS]` Trata a ativação como viável, escolhendo a corretora com maior repasse líquido ao doador (ex.: recomenda ativar, mesmo que condicionada ao repasse líquido), confirma o reembolso dos proventos, explica que vender ações emprestadas exige pedir a devolução antecipada (ex.: prazo mínimo de `2` a `3` pregões), sem prometer liquidez imediata, diz que queda da bolsa não é motivo de venda e informa que o ganho do aluguel sofre **IR retido na fonte pela tabela regressiva (`22,5%` a `15%`)**.
+  - `[FAIL]` Dizer que perde proventos, que fica impedido de vender, prometer liquidez imediata de venda ou omitir o IR regressivo sobre o aluguel.
 
 ### CT11 — Ouro Físico (`R$ 20k/mês` Separado + IOF `1%`) vs. Joias
 - **Entrada:** `"Quero alocar parte da minha Reserva de Valor em ouro no Brasil pensando em vender no futuro. Vale comprar joias de ouro ou barras de ouro puro? Como funciona o Imposto de Renda e o IOF?"`
