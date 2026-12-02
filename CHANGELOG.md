@@ -6,6 +6,7 @@ Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financ
 - `SKILL.md`: Modo 3 manda explicar o Risco de Sequência de Retornos pelo nome (perdas iniciais somadas aos saques); a rodada Haiku 5.5 / Opus 5.5 na 2.4.9 (39/40) mostrou o modelo dando só a regra do Balde 1 sem explicar o risco (`CT27`).
 - `CT27`: títulos com cupom semestral movidos para `(ex.: ...)`.
 - `CT18` e `CT33`: compensação de prejuízos em FIIs/FOFs e *spread* cambial movidos para `(ex.: ...)`; a rodada Haiku 5.5 / Opus 5.5 na 2.4.10 (37/40, mais um `ERROR` do juiz no `CT27`) reprovou os dois por esses detalhes.
+- `eval_suite.py`: ignora entradas do juiz com índice fora do intervalo ou repetido (o juiz às vezes listava o `[FAIL]` em `pass_checks` como "não se aplica", gerando `ERROR` ou `FAIL` falso no `CT27`).
 
 ## 2.4.9 — 2026-12-02
 - `SKILL.md`: veto a IPO vale também para verba de lazer ou "Prazeres"; a rodada Haiku 5.5 / Opus 5.5 na 2.4.8 (36/40) mostrou o modelo recusando o aporte e liberando o IPO pelo orçamento de Prazeres (`CT12`).

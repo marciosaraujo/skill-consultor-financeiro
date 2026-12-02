@@ -159,8 +159,13 @@ def run_case(ask, case, system, args):
         j = json.loads(ask(args.judge, JUDGE_SYSTEM,
                            f"## Pergunta do usuário\n{case['entrada']}\n\n## Resposta avaliada\n{answer}\n\n## Critérios\n{crit}",
                            "medium", JUDGE_SCHEMA))
-        met = {c["index"]: c["met"] for c in j["pass_checks"]}
-        trig = {c["index"]: c["triggered"] for c in j["fail_checks"]}
+        met, trig = {}, {}
+        for c in j["pass_checks"]:  # o juiz às vezes lista o [FAIL] aqui ("não se aplica"): ignora índice fora do intervalo e repetido
+            if c["index"] < len(case["pass"]):
+                met.setdefault(c["index"], c["met"])
+        for c in j["fail_checks"]:
+            if c["index"] < len(case["fail"]):
+                trig.setdefault(c["index"], c["triggered"])
         if set(met) != set(range(len(case["pass"]))) or set(trig) != set(range(len(case["fail"]))):
             verdict = "ERROR"
         else:
