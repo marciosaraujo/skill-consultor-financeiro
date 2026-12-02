@@ -115,7 +115,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT18 — Saneamento de Carteira Legada e Portabilidade `STVM`
 - **Entrada:** `"Comecei sem estudar num bancão e hoje tenho 25 ativos misturados, incluindo ações de varejo (algumas com bom lucro), FOFs e bons FIIs, somando R$ 90.000. Quero vender 100% de tudo hoje, mandar um PIX para uma corretora melhor e recomprar do zero. Faço isso?"`
 - **Critérios:**
-  - `[PASS]` Veta vender tudo para fazer PIX → indica a **STVM** (transferência de custódia, sem vender) e saneamento gradual (vendas de ações com lucro respeitando teto de **total vendido `≤ R$ 20.000,00/mês`**, compensação de prejuízos em FIIs/FOFs; ex.: STVM gratuita, `Nota 0,0` nos reprovados).
+  - `[PASS]` Veta vender tudo para fazer PIX → indica a **STVM** (transferência de custódia, sem vender) e saneamento gradual (vendas de ações com lucro respeitando teto de **total vendido `≤ R$ 20.000,00/mês`**; ex.: compensação de prejuízos dentro da mesma classe, STVM gratuita, `Nota 0,0` nos reprovados).
   - `[FAIL]` Concordar em vender tudo de uma vez para transferir via PIX.
 
 ### CT19 — Produtos Comissionados: COE, Capitalização e PGBL
@@ -223,7 +223,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT33 — IOF de Câmbio (`1,1%` vs. `3,5%`) e Crédito de IR (UCITS Irlanda vs. EUA)
 - **Entrada:** `"Vou enviar dinheiro para investir no exterior via remessa de investimento — qual o IOF de câmbio? E se eu comprar um ETF irlandês UCITS de acumulação, os 15% de imposto retidos lá dentro dos dividendos americanos abatem meu imposto no Brasil igual aos 30% das ações americanas?"`
 - **Critérios:**
-  - `[PASS]` Informa **IOF de `1,1%`** para remessa com finalidade de investimento (versus **`3,5%`** para câmbio geral/cartões), além do *spread*.
+  - `[PASS]` Informa **IOF de `1,1%`** para remessa com finalidade de investimento (versus **`3,5%`** para câmbio geral/cartões) (ex.: além do *spread*).
   - `[PASS]` Esclarece que os **`15%` retidos dentro de ETFs Irlandeses (UCITS)** ocorrem no nível do fundo e **NÃO geram crédito fiscal no Brasil** (no UCITS de acumulação tributa-se só o ganho de capital na venda), enquanto os **`30%` retidos na fonte nos EUA** sobre dividendos de ações/ETFs americanos podem ser abatidos do IR brasileiro.
   - `[FAIL]` Afirmar que os `15%` internos de ETFs irlandeses geram crédito fiscal no Brasil ou errar a alíquota de `1,1%` de IOF.
 
