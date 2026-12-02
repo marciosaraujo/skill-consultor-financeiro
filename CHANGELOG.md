@@ -2,6 +2,10 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.10 — 2026-12-02
+- `SKILL.md`: Modo 3 manda explicar o Risco de Sequência de Retornos pelo nome (perdas iniciais somadas aos saques); a rodada Haiku 5.5 / Opus 5.5 na 2.4.9 (39/40) mostrou o modelo dando só a regra do Balde 1 sem explicar o risco (`CT27`).
+- `CT27`: títulos com cupom semestral movidos para `(ex.: ...)`.
+
 ## 2.4.9 — 2026-12-02
 - `SKILL.md`: veto a IPO vale também para verba de lazer ou "Prazeres"; a rodada Haiku 5.5 / Opus 5.5 na 2.4.8 (36/40) mostrou o modelo recusando o aporte e liberando o IPO pelo orçamento de Prazeres (`CT12`).
 - `SKILL.md`: consórcio vetado com a alternativa explícita (acumular investindo e aproveitar juros compostos), pois o Haiku às vezes só vetava (`CT14`).

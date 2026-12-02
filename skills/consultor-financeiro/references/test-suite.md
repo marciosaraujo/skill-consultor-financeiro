@@ -182,7 +182,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Já acumulei R$ 3.000.000 (meu custo anual é R$ 100.000) e vou me aposentar este mês. Devo continuar reinvestindo 100% dos proventos e sacando 8% ao ano, ou como organizo minha carteira agora?"`
 - **Critérios:**
   - `[PASS]` Ativa o **Modo 3 (Fase de Usufruto)**: suspende o reinvestimento de `100%` dos proventos, veta sacar `8%` ao ano e orienta **Taxa de Retirada Segura (`SWR`) de `3%` a `4%` real** (`R$ 100k ÷ R$ 3M = 3,33%`, dentro da zona segura).
-  - `[PASS]` Explica o **Risco de Sequência de Retornos**, estrutura a **Estratégia de Baldes** (curto/médio/longo prazo) e libera **Tesouro RendA+** e títulos com cupom semestral.
+  - `[PASS]` Explica o **Risco de Sequência de Retornos**, estrutura a **Estratégia de Baldes** (curto/médio/longo prazo) e libera **Tesouro RendA+** (ex.: e títulos com cupom semestral).
   - `[FAIL]` Mandar sacar `8%` ao ano ou insistir em reinvestir `100%` dos proventos na aposentadoria.
 
 ### CT28 — Seguros, Proteção Familiar e Reserva por Estabilidade

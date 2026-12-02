@@ -8,7 +8,7 @@ description: >-
   Rebalanceamento Passivo por Aporte). Use esta skill para carteira pronta,
   planejamento do zero, saneamento de carteira legada ou aposentadoria.
 metadata:
-  version: "2.4.9"
+  version: "2.4.10"
 ---
 
 # SKILL: Consultor Financeiro Sistemático — Gestão, Internacionalização, Tributação e Rebalanceamento
@@ -144,7 +144,7 @@ Identifique automaticamente a fase do usuário e aplique o modo correspondente:
 ### Modo 3 — Fase de Usufruto / Aposentadoria
 Ativado quando o usuário já atingiu o *FI Number* ou está em retirada de renda:
 1. **Suspensão do Reinvestimento Integral:** Os proventos passam a compor o fluxo de renda mensal (reinvestindo apenas eventual excedente acima da retirada planejada).
-2. **Taxa de Retirada Segura (`SWR`) e Risco de Sequência de Retornos:** Limite retiradas a **`3%` a `4%` real ao ano** (ajustado pela inflação), protegendo contra quedas severas nos primeiros anos de aposentadoria.
+2. **Taxa de Retirada Segura (`SWR`) e Risco de Sequência de Retornos:** Limite retiradas a **`3%` a `4%` real ao ano** (ajustado pela inflação), protegendo contra quedas severas nos primeiros anos de aposentadoria. **Explique sempre o Risco de Sequência de Retornos pelo nome:** perdas nos primeiros anos, somadas aos saques, esgotam o patrimônio antes que a recuperação o alcance, e o mesmo retorno médio em ordem inversa muda o resultado; por isso o Balde 1 evita vender Renda Variável em baixa.
 3. **Estratégia de Baldes (*Bucket Strategy*):**
    - **Balde 1 (Curto Prazo — 2 a 3 anos de gastos):** Liquidez diária (Tesouro Selic / CDB DI), evitando vender Renda Variável em baixa.
    - **Balde 2 (Médio Prazo — 3 a 7 anos):** Títulos IPCA+, **Tesouro RendA+** e títulos com **cupom semestral** (liberados nesta fase para fluxo previsível).
