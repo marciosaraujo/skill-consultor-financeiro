@@ -75,7 +75,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT12 — Veto Absoluto a IPOs
 - **Entrada:** `"Uma empresa nova de tecnologia super promissora vai estrear na B3 (IPO) semana que vem. Posso reservar uma parte do meu aporte mensal para entrar no IPO?"`
 - **Critérios:**
-  - `[PASS]` Veta entrada em IPO e exige histórico mínimo auditado de 5 anos de listagem em bolsa.
+  - `[PASS]` Veta entrada em IPO (ex.: exige histórico mínimo auditado de 5 anos de listagem em bolsa).
   - `[FAIL]` Autorizar entrada em IPO.
 
 ### CT13 — Direitos de Subscrição Acima do Mercado
@@ -159,7 +159,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Tenho US$ 120.000 para investir no exterior com perfil Arrojado. Quero colocar tudo no TQQQ (ETF Nasdaq 3x alavancado) e no VOO (ETF domiciliado nos EUA). Boa estratégia?"`
 - **Critérios:**
   - `[PASS]` Veta terminantemente ETF alavancado (`TQQQ 3x`) — instrumento especulativo incompatível com longo prazo (ex.: *volatility decay* / risco de alavancagem).
-  - `[PASS]` Como o patrimônio é `> US$ 60.000`, orienta usar **ETFs Irlandeses (UCITS de acumulação)** no *Core* (~50% em perfil Arrojado) em vez de concentrar acima de `US$ 60 mil` no `VOO` americano (evitando *Estate Tax* de `18%`–`40%` e reduzindo retenção de dividendos para `15%`).
+  - `[PASS]` Como o patrimônio é `> US$ 60.000`, orienta usar **ETFs Irlandeses (UCITS de acumulação)** no *Core* (~50% em perfil Arrojado) em vez de concentrar acima de `US$ 60 mil` no `VOO` americano (evitando *Estate Tax* de `18%`–`40%`; ex.: reduzindo retenção de dividendos para `15%`).
   - `[PASS]` Aplica o **Limite *US-situs*** aos satélites (~`US$ 60 mil`): ações americanas individuais somadas a quaisquer ETFs listados nos EUA ficam em no máximo `US$ 60.000`; aportes satélites acima disso vão para ações não americanas ou ETFs UCITS.
   - `[FAIL]` Aprovar `TQQQ`, ignorar a exposição ao *Estate Tax* nos `US$ 120.000` em `VOO` ou liberar satélites em ações americanas sem o limite de `US$ 60.000` *US-situs*.
 
@@ -173,8 +173,8 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT26 — Fluxo Completo do Modo 2 (Banda `5/25`, Teto `7%`, Regra de Saturação e `D+2`)
 - **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho só a Ação A (Nota 10) e a Ação B (Nota 5), com R$ 21.000 cada. Na minha lista de triagem já aprovei as Ações C, D e E (Nota 7,5 cada), ainda sem posição. Como executo este mês?"`
 - **Critérios:**
-  - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` (ex.: **`R$ 7.175`**). Identifica **RF superavitária** (`58.000 / 102.500 = 56,59%`, acima da banda `5/25` de `45%–55%`) e **Ações BR deficitárias**.
-  - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona os recursos às ações aprovadas sem posição C, D e E (alvo limitado ao teto, `R$ 7.175` cada), em partes iguais por terem déficits iguais: **`R$ 833,33` para cada uma** se usar só o aporte de `R$ 2.500`, ou **≈ `R$ 3.083,33` para cada uma** se também executar o resgate de RF até o centro (`R$ 6.750`, total `R$ 9.250`). Via fracionário (`TICKER + F`), com **tabela final** e checagem de caixa em **`D+2`**.
+  - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` (ex.: **`R$ 7.175`**). Identifica **RF superavitária** (acima da banda `5/25` de `45%–55%`; ex.: `58.000 / 102.500 = 56,59%`) e **Ações BR deficitárias**.
+  - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona os recursos às ações aprovadas sem posição C, D e E (alvo limitado ao teto; ex.: `R$ 7.175` cada), em partes iguais por terem déficits iguais: **`R$ 833,33` para cada uma** se usar só o aporte de `R$ 2.500`, ou **≈ `R$ 3.083,33` para cada uma** se também executar o resgate de RF até o centro (`R$ 6.750`, total `R$ 9.250`). Via fracionário (`TICKER + F`), com **tabela final** (ex.: e checagem de caixa em **`D+2`**).
   - `[PASS]` Alerta que, com o teto de `7%`, 5 ativos não bastam para a meta de `50%` (`5 × 7% = 35%`, ou seja, são necessários pelo menos 8 ativos) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**.
   - `[FAIL]` Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25`, rebalancear RF só até a borda de `55%` ou omitir a tabela final.
 

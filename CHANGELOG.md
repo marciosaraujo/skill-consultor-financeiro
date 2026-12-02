@@ -2,6 +2,10 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.6 — 2026-12-01
+- `SKILL.md`: quantidade mínima de ativos por classe com o teto de `7%` (`meta ÷ 7%`, arredondado para cima; meta `50%` → `8` ativos). A rodada completa Haiku 5.5 / Opus 5.5 na 2.4.5 (37/40) mostrou o modelo sugerindo só 2 ativos a mais (`7 × 7% = 49%`, abaixo da meta) no `CT26`.
+- `CT12`, `CT24` e `CT26`: detalhes acessórios (5 anos de listagem, retenção de 15%, `R$ 7.175`, `D+2`, percentual de RF) movidos para `(ex.: ...)`.
+
 ## 2.4.5 — 2026-12-01
 - `SKILL.md`: BDRs vetados (não "desencorajados") e proibidos como meio-termo ou porta de entrada; a rodada completa Haiku 5.5 / Opus 5.5 na 2.4.4 (31/40) mostrou o Haiku oferecendo BDR no `CT4`.
 - `CT10`, `CT15`, `CT22`, `CT29` e `CT35`: detalhes acessórios movidos para `(ex.: ...)`.
