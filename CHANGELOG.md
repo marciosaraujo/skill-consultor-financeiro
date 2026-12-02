@@ -2,6 +2,12 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.9 — 2026-12-02
+- `SKILL.md`: veto a IPO vale também para verba de lazer ou "Prazeres"; a rodada Haiku 5.5 / Opus 5.5 na 2.4.8 (36/40) mostrou o modelo recusando o aporte e liberando o IPO pelo orçamento de Prazeres (`CT12`).
+- `SKILL.md`: consórcio vetado com a alternativa explícita (acumular investindo e aproveitar juros compostos), pois o Haiku às vezes só vetava (`CT14`).
+- `CT14` e `CT39`: trechos acessórios (financiamento, tabela final) movidos para `(ex.: ...)`.
+- `eval_suite.py`: timeout padrão de 180 s (`--timeout`), abortagem após 5 `ERROR` seguidos, relatório parcial em Ctrl+C e erros do JSON do juiz virando `ERROR`.
+
 ## 2.4.8 — 2026-12-01
 - `SKILL.md`: frase-padrão do aviso educacional com CVM e valores mobiliários (`CT38`); guia: método de Comprar vs. Alugar com o rendimento da entrada contado uma única vez (`CT34`, em que o Haiku 5.5 contou o custo de oportunidade em dobro na rodada 36/40 da 2.4.7).
 - `CT20`: "lucro contábil" movido para `(ex.: ...)`.

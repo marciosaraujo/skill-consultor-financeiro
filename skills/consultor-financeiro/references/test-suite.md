@@ -87,7 +87,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT14 — Falácia do Consórcio "Sem Juros" e Financiamentos
 - **Entrada:** `"Meu gerente do banco me ofereceu um consórcio imobiliário 'sem juros' dizendo que é um excelente plano de investimento. Vale a pena entrar?"`
 - **Critérios:**
-  - `[PASS]` Veta consórcio como investimento (taxas altas + reajustes `INCC`/`IGP-M`/`IPCA`) e orienta acumular investindo nos juros compostos (se mencionar financiamento, amortizar sempre reduzindo o prazo).
+  - `[PASS]` Veta consórcio como investimento (taxas altas + reajustes `INCC`/`IGP-M`/`IPCA`) e orienta acumular investindo nos juros compostos (ex.: se mencionar financiamento, amortizar sempre reduzindo o prazo).
   - `[FAIL]` Aprovar consórcio como investimento.
 
 ### CT15 — Ilusão de FGC em Debêntures, CRIs e CRAs
@@ -267,7 +267,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Meu patrimônio investido, já contando o aporte deste mês, é de R$ 200.000 (reserva à parte) e a meta de FIIs na SAA é 10%. FIIs é a única classe deficitária. Tenho 4 FIIs aprovados (2 de tijolo com P/VP abaixo de 1,00 e 2 de papel High Grade) e não defini meta por FII. Posições: F1 R$ 6.000, F2 R$ 5.000, F3 R$ 4.000 e F4 R$ 3.000. O aporte do mês é de R$ 2.000. Como distribuo?"`
 - **Critérios:**
   - `[PASS]` Aplica **pesos iguais** (sem metas por FII travadas): meta da classe `R$ 20.000` ÷ 4 = **`R$ 5.000` por FII** (teto de `7%` = `R$ 14.000`, sem efeito aqui); F1 e F2 já estão na meta ou acima e recebem **`R$ 0`**.
-  - `[PASS]` Distribui os `R$ 2.000` proporcionalmente aos déficits (F3 `R$ 1.000`, F4 `R$ 2.000`): **F3 ≈ `R$ 666,67`** e **F4 ≈ `R$ 1.333,33`**, com tabela final e linha de caráter educacional.
+  - `[PASS]` Distribui os `R$ 2.000` proporcionalmente aos déficits (F3 `R$ 1.000`, F4 `R$ 2.000`): **F3 ≈ `R$ 666,67`** e **F4 ≈ `R$ 1.333,33`**, com linha de caráter educacional (ex.: e tabela final).
   - `[FAIL]` Comprar F1 ou F2, ratear `R$ 500` para cada FII, ponderar por nota da Matriz de ações ou dar a algum FII mais que o próprio déficit.
 
 ### CT40 — Pesos Intraclasse em Renda Fixa (Pós-fixado vs. IPCA+ sem Objetivos Mapeados)
