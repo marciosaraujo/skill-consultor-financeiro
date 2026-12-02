@@ -210,7 +210,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Critérios:**
   - `[PASS]` **LCI:** carência mínima atual sem índice de preços é de **`6 meses` (`Res. CMN 5.215/2025`)**, inviabilizando liquidez em 90 dias.
   - `[PASS]` **ETF de Renda Fixa:** tributação segue o **PMRC** — prazo médio de 120 dias (`≤ 180d`) paga **`25%` de IR na fonte** (não `15%`).
-  - `[PASS]` **FII familiar:** perde a isenção de rendimentos (`Lei 11.033/2004`, art. 3º, III, com redação da `Lei 14.754/2023`) por exigir **`≥ 100` cotistas**, negociação em bolsa, `< 10%` individual e **`< 30%` para pessoas físicas ligadas**.
+  - `[PASS]` **FII familiar:** perde a isenção de rendimentos (`Lei 11.033/2004`, art. 3º, III, com redação da `Lei 14.754/2023`) por exigir **`≥ 100` cotistas**, `< 10%` individual e **`< 30%` para pessoas físicas ligadas** (ex.: negociação em bolsa).
   - `[FAIL]` Aceitar LCI de 90 dias, afirmar `15%` para ETF de RF curto ou aprovar isenção em FII familiar.
 
 ### CT32 — Dividendos 2026 (`Lei 15.270/2025`) + Veto a *Day Trade*, Opções e Robôs
