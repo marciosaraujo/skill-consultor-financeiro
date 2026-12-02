@@ -2,6 +2,10 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.8 — 2026-12-01
+- `SKILL.md`: frase-padrão do aviso educacional com CVM e valores mobiliários (`CT38`); guia: método de Comprar vs. Alugar com o rendimento da entrada contado uma única vez (`CT34`, em que o Haiku 5.5 contou o custo de oportunidade em dobro na rodada 36/40 da 2.4.7).
+- `CT20`: "lucro contábil" movido para `(ex.: ...)`.
+
 ## 2.4.7 — 2026-12-01
 - `SKILL.md`: aporte pequeno não impede diversificar (fracionário, 7 a 10 ativos montados aos poucos) e bitributação do PGBL na Simplificada explicada (sem dedução, IR do resgate sobre o valor total); a rodada Haiku 5.5 / Opus 5.5 na 2.4.6 (35/40) mostrou o modelo chamando `R$ 500/mês` de impeditivo (`CT17`) e omitindo a bitributação (`CT19`).
 - `CT11`: citação da `Lei 11.033/2004` movida para `(ex.: ...)`.

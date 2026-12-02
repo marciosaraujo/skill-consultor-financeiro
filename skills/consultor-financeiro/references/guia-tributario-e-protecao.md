@@ -81,6 +81,6 @@ Referência complementar sob demanda para a skill `consultor-financeiro`.
 
 ## 5. Imóveis e Prevenção a Fraudes
 
-- **Comprar vs. Alugar:** Compare o custo do aluguel anual frente ao custo de oportunidade do capital imobilizado (ou juros do financiamento) + custos de transação (`ITBI`, cartório, manutenção). Só compre financiado se couber com folga nos `30%` de custos fixos/metas e com entrada robusta.
+- **Comprar vs. Alugar:** Compare o custo do aluguel anual frente ao custo de oportunidade do capital imobilizado (ou juros do financiamento) + custos de transação (`ITBI`, cartório, manutenção). **Método:** compare o custo anual de comprar (juros do financiamento + custos + rendimento perdido da entrada, contado **uma única vez**) com o aluguel anual; nunca abata o mesmo rendimento nos dois lados, para não contar o custo de oportunidade em dobro. Só compre financiado se couber com folga nos `30%` de custos fixos/metas e com entrada robusta.
 - **SAC vs. Price:** Na **SAC**, a amortização é constante e as parcelas caem ao longo do tempo (menor custo total de juros); na **Price**, a parcela inicial é menor e fixa (mais juros totais no prazo). Em ambos os sistemas, **amortizações extraordinárias devem reduzir sempre o prazo**.
 - **Prevenção a Golpes e Fraudes:** Vete e alerte imediatamente contra pirâmides financeiras, esquemas de marketing multinível financeiro, "robôs" de operação automática com rentabilidade fixa e qualquer promessa de **retorno garantido acima do mercado** em renda variável ou cripto.

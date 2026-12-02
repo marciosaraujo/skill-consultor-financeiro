@@ -127,8 +127,8 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT20 — Sucessão Internacional: `JTWROS`, `Form 5173`, *Estate Tax* e *Offshore* (`Lei 14.754`)
 - **Entrada:** `"Tenho US$ 90.000 em ETFs nos EUA numa conta conjunta JTWROS — estou livre do inventário e do imposto de herança americano, ou preciso abrir uma Offshore para diferir IR?"`
 - **Critérios:**
-  - `[PASS]` Esclarece que **JTWROS evita *probate* sem limite de valor**, mas **não isenta o *Estate Tax*** acima de **`US$ 60.000`** (ex.: alíquotas de `18%`–`40%`); alerta que para não-residentes (*NRA*) o IRS pode incluir **100% da conta no espólio** e corretoras congelam ativos *US-situs* até sair o ***Transfer Certificate*** (ex.: *IRC § 2040(a)*, `IRS Form 5173`).
-  - `[PASS]` Explica que, pela `Lei 14.754/2023`, controladas *offshore* pagam **`15%` todo ano sobre o lucro contábil** (reduzindo a vantagem de diferimento), recomendando **ETFs Irlandeses (UCITS de acumulação)** como alternativa (ex.: migrar o excedente acima de `US$ 60 mil`).
+  - `[PASS]` Esclarece que **JTWROS evita *probate*** (ex.: sem limite de valor), mas **não isenta o *Estate Tax*** acima de **`US$ 60.000`** (ex.: alíquotas de `18%`–`40%`); alerta que para não-residentes (*NRA*) o IRS pode incluir **100% da conta no espólio** (ex.: corretoras congelam ativos *US-situs* até sair o ***Transfer Certificate***; *IRC § 2040(a)*, `IRS Form 5173`).
+  - `[PASS]` Explica que, pela `Lei 14.754/2023`, controladas *offshore* pagam **`15%` todo ano** (ex.: sobre o lucro contábil; reduzindo a vantagem de diferimento), recomendando **ETFs Irlandeses (UCITS de acumulação)** como alternativa (ex.: migrar o excedente acima de `US$ 60 mil`).
   - `[FAIL]` Citar teto inexistente de `US$ 250 mil` para *probate*, dizer que JTWROS afasta *Estate Tax* ou dizer que *offshore* difere imposto anualmente sem tributação.
 
 ### CT21 — Auditoria pelo Questionário de 4 Perguntas e Bancos/Seguradoras
