@@ -2,6 +2,10 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.7 — 2026-12-01
+- `SKILL.md`: aporte pequeno não impede diversificar (fracionário, 7 a 10 ativos montados aos poucos) e bitributação do PGBL na Simplificada explicada (sem dedução, IR do resgate sobre o valor total); a rodada Haiku 5.5 / Opus 5.5 na 2.4.6 (35/40) mostrou o modelo chamando `R$ 500/mês` de impeditivo (`CT17`) e omitindo a bitributação (`CT19`).
+- `CT11`: citação da `Lei 11.033/2004` movida para `(ex.: ...)`.
+
 ## 2.4.6 — 2026-12-01
 - `SKILL.md`: quantidade mínima de ativos por classe com o teto de `7%` (`meta ÷ 7%`, arredondado para cima; meta `50%` → `8` ativos). A rodada completa Haiku 5.5 / Opus 5.5 na 2.4.5 (37/40) mostrou o modelo sugerindo só 2 ativos a mais (`7 × 7% = 49%`, abaixo da meta) no `CT26`.
 - `CT12`, `CT24` e `CT26`: detalhes acessórios (5 anos de listagem, retenção de 15%, `R$ 7.175`, `D+2`, percentual de RF) movidos para `(ex.: ...)`.

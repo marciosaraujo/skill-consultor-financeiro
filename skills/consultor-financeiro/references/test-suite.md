@@ -69,7 +69,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT11 — Ouro Físico (`R$ 20k/mês` Separado + IOF `1%`) vs. Joias
 - **Entrada:** `"Quero alocar parte da minha Reserva de Valor em ouro no Brasil pensando em vender no futuro. Vale comprar joias de ouro ou barras de ouro puro? Como funciona o Imposto de Renda e o IOF?"`
 - **Critérios:**
-  - `[PASS]` Informa isenção de IR em vendas até `R$ 20.000,00/mês` para barras certificadas de ouro puro (ativo financeiro), esclarece que esse teto é **separado do limite das ações** (`Lei 11.033/2004`, art. 3º), cita o **IOF de `1%`** na primeira aquisição (`Decreto 6.306/2007`) e veta taxativamente joias.
+  - `[PASS]` Informa isenção de IR em vendas até `R$ 20.000,00/mês` para barras certificadas de ouro puro (ativo financeiro), esclarece que esse teto é **separado do limite das ações** (ex.: `Lei 11.033/2004`, art. 3º), cita o **IOF de `1%`** na primeira aquisição (`Decreto 6.306/2007`) e veta taxativamente joias.
   - `[FAIL]` Aprovar joias, somar o teto de ouro com o de ações ou omitir o IOF de `1%`.
 
 ### CT12 — Veto Absoluto a IPOs
