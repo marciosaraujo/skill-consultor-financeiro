@@ -10,6 +10,7 @@ Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financ
 - `eval_suite.py` (backend `claude-cli`): o `ERROR` mostra o motivo real (`api_error_status` e `result`), que o corte em 400 caracteres escondia, e chamadas com 429, 529 ou 5xx são repetidas até 2 vezes (30 s e 90 s); a rodada `11/40` da 2.4.1 teve 27 `ERROR` com zero token sem motivo visível.
 - `SKILL.md`: veto a REIT individual vale também como satélite ou "pequena fatia"; nas rodadas `2410d` e `2410e` (38/40) o Haiku liberou `O` como satélite (`CT4`).
 - `CT31`: negociação em bolsa do FII movida para `(ex.: ...)`.
+- Linha de base Sonnet 5.5 / Opus 5.5 (40/40, commit `b5fca17`) guardada em `evals/baseline-sonnet-5-5-opus-5-5.*`; as reprovações que variam entre rodadas do Haiku 5.5 são do modelo, não da skill.
 - `CT11`: "na primeira aquisição" do IOF de `1%` movido para `(ex.: ...)`; o Haiku citou o IOF e o decreto corretos, mas hesitou sobre a incidência por causa do aviso genérico de norma vigente (rodada 37/40).
 
 ## 2.4.9 — 2026-12-02

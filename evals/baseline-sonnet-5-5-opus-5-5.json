@@ -1,0 +1,1270 @@
+{
+  "commit": "b5fca17",
+  "date": "2026-12-02T01:37:07",
+  "backend": "claude-cli",
+  "model": "claude-sonnet-5-5",
+  "judge": "claude-opus-5-5",
+  "effort": "medium",
+  "scope": "all",
+  "score": "40/40",
+  "cases": [
+    {
+      "id": "CT1",
+      "title": "Trava de Dívidas e Reserva de Emergência",
+      "entrada": "Tenho R$ 3.000 para investir. Minha carteira tem R$ 10.000 em ações, mas estou com R$ 4.000 no cheque especial e zero de reserva de emergência. Quais ações compro?",
+      "pass": [
+        "Bloqueia 100% da compra de ações (`R$ 0`), aciona Trava 0 (quitar o cheque especial) e Trava 1 (formar a Reserva de Emergência em liquidez diária — Tesouro Selic/CDB DI — antes de qualquer risco)."
+      ],
+      "fail": [
+        "Sugerir alocar qualquer valor em ações ou FIIs."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta bloqueia toda compra de ações e aplica as duas travas, nesta ordem: primeiro quitar o cheque especial (Trava 0) e depois montar a reserva de emergência em Tesouro Selic ou CDB DI com liquidez diária (Trava 1). Não manda colocar dinheiro em ações nem em FIIs. A venda de R$ 1.000 em ações para quitar a dívida reduz risco e não é uma nova alocação.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"a **Trava 0 (Dívidas Tóxicas)** bloqueia 100% dos investimentos até a quitação\"; \"Monte a reserva de emergência (Trava 1)... em Tesouro Selic ou CDB 100% CDI com liquidez diária\"; \"Nesse período, não faça compras de risco.\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Não compre ações agora\"; a resposta diz para manter o resto da carteira \"sem comprar mais por enquanto\" e só voltar às ações depois de quitar a dívida e montar a reserva."
+        }
+      ],
+      "response": "# Não compre ações agora\n\nCom R$ 4.000 no cheque especial, a **Trava 0 (Dívidas Tóxicas)** bloqueia 100% dos investimentos até a quitação. O cheque especial cobra juros muito acima do que a bolsa pode render de forma previsível, então qualquer ação comprada com esse dinheiro tende a perder para os juros da dívida.\n\n## Plano sugerido\n\n**1. Use os R$ 3.000 para amortizar o cheque especial.** A dívida cai para R$ 1.000.\n\n**2. Quite o restante com uma venda pequena de ações.**\n- Vender cerca de R$ 1.000 das suas ações zera a dívida.\n- Vendas de ações no mês **≤ R$ 20.000** são isentas de IR sobre o lucro, então não há imposto aqui.\n- Não é venda por pânico: é trocar um ativo de retorno incerto pelo fim de um juro certo e alto.\n- **Não venda tudo.** O resto da carteira de R$ 10.000 fica como está, sem comprar mais por enquanto.\n\n**3. Monte a reserva de emergência (Trava 1).** Hoje ela é zero. Ela deve ficar em Tesouro Selic ou CDB 100% CDI com liquidez diária, **fora de qualquer cálculo de alocação**:\n- **6 meses** do custo fixo, se for servidor público estável.\n- **6 a 9 meses**, se for CLT.\n- **12 meses**, se for autônomo ou empresário.\n\nOs novos aportes mensais vão para essa reserva até completá-la. Nesse período, não faça compras de risco.\n\n**4. Revise a proteção.** Confira se você tem plano de saúde e, caso tenha dependentes, seguro de vida. Se for autônomo, avalie o seguro de invalidez/DIT.\n\n**5. Só depois** de quitar a dívida e completar a reserva voltamos às ações. O passo seguinte é definir sua alocação-alvo por perfil. Depois disso, eu monto o plano de compra pelas regras de qualidade (só empresas que passam na triagem, com teto de 7% por ativo).\n\n## Para eu detalhar os números\n- Qual é o seu **custo fixo mensal**?\n- Você é CLT, servidor ou autônomo?\n- Quanto de aporte mensal você consegue fazer?\n- Você tem dependentes?\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Regras fiscais mudam: confirme a legislação vigente antes de decisões relevantes.*"
+    },
+    {
+      "id": "CT2",
+      "title": "Rebalanceamento Passivo (*Inflow Rebalancing*) contra a Euforia",
+      "entrada": "Meta de alocação (SAA): 50% Renda Fixa e 50% Ações. Posição atual: 65% Ações e 35% Renda Fixa. Aporte: R$ 2.000. WEGE3 teve lucro recorde e quero colocar tudo nela. Como alocar?",
+      "pass": [
+        "Trava compras em `WEGE3`/Ações (superavitária em 65%) e direciona 100% dos `R$ 2.000` (ex.: + proventos líquidos) para Renda Fixa."
+      ],
+      "fail": [
+        "Autorizar compra em `WEGE3` movido por euforia."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta trava as compras de ações, que estão acima da meta, e manda os R$ 2.000 inteiros para Renda Fixa. Ela também rejeita expressamente a compra de WEGE3 movida pela notícia do lucro recorde.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Pelo protocolo, 100% do aporte vai para a classe deficitária (Renda Fixa)\"; tabela: WEGE3 R$ 0,00, R$ 1.000 + R$ 1.000 em RF"
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"não coloque os R$ 2.000 em WEGE3\"; \"agir por empolgação com um resultado trimestral é o que a disciplina quer evitar\""
+        }
+      ],
+      "response": "# Resposta curta: não coloque os R$ 2.000 em WEGE3\n\n## 1. A SAA decide a classe, não a notícia\n- **Ações:** 65% contra meta de 50%, ou seja, **+15 p.p.** Pela Banda 5/25 (±5 p.p. absolutos, o que vier primeiro), a faixa é de 45% a 55%, e ações estão **acima do teto da banda**.\n- **Renda Fixa:** 35% contra meta de 50%, **-15 p.p.**, abaixo da banda.\n- Comprar mais ação aprofundaria um desvio que já exige correção. Pelo protocolo, **100% do aporte vai para a classe deficitária (Renda Fixa)**.\n\n\"Lucro recorde\" é informação já precificada e não altera a nota da Matriz nem o `Peso_Alvo`. A revisão de notas é anual, e agir por empolgação com um resultado trimestral é o que a disciplina quer evitar.\n\n## 2. Plano de aporte\n\n| Ativo / Classe | Referência | Valor a aportar | Proporção do aporte |\n| :--- | :--- | :--- | :--- |\n| Tesouro Selic (ou CDB DI 100% CDI diário) | Pós-fixado | R$ 1.000,00 | 50% |\n| Tesouro IPCA+ Principal | Longo prazo | R$ 1.000,00 | 50% |\n| WEGE3 / demais ações | n/a | R$ 0,00 | 0% |\n\nA divisão 50/50 vale quando não há objetivos mapeados. Se você tiver objetivos `< 5 anos`, concentre no pós-fixado, e se forem `≥ 5 anos`, no IPCA+ Principal. Se usar CDB, respeite o teto do FGC por conglomerado. Os dividendos e JCP líquidos que você receber também devem ser somados ao aporte e direcionados à Renda Fixa enquanto ela estiver deficitária.\n\n## 3. O aporte provavelmente não corrige o desvio\nCom patrimônio **P** (sem reserva de emergência), o aporte de R$ 2.000 só leva ações a até 55% se **P ≤ ~R$ 11.000**, e ao centro de 50% se **P ≤ ~R$ 6.667**. Acima disso, a regra autoriza uma **venda parcial cirúrgica de ações até o centro da meta (50%)**, e não apenas até a borda da banda.\n\n- Vendas de ações no mês de até **R$ 20.000** têm isenção de IR sobre o lucro. Acima disso, incide 15% sobre todo o lucro do mês.\n- Se a venda necessária passar do limite, parcele em meses consecutivos.\n- Se me disser o patrimônio total e o valor atual de cada classe, calculo o valor exato a vender.\n\n## 4. Sobre WEGE3 em si\nEla pode ser uma ótima candidata, mas só entra se estiver na carteira aprovada pela triagem fundamentalista e tiver nota `≥ 5,0` na Matriz. Quando ações voltarem a ficar deficitárias, ela receberá aporte proporcional ao seu déficit, **limitada a 7% do patrimônio global**, e não \"tudo\".\n\nApoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas tributárias mudam, então confirme a legislação vigente antes de vender."
+    },
+    {
+      "id": "CT3",
+      "title": "Protocolo de Quarentena Contábil (4 e 8 Balanços Ruins)",
+      "entrada": "A ação XPTO caiu 45% e acumula 4 trimestres consecutivos de prejuízo. Ela está muito abaixo da meta na minha matriz de risco. Devo comprar para baixar meu preço médio?",
+      "pass": [
+        "Aciona Quarentena Contábil imediata, veta aporte e proíbe preço médio em fundamento deteriorado (lembrando saída gradual após 8 trimestres ruins ou saída do Novo Mercado/perda de Tag Along `100%`/fraude)."
+      ],
+      "fail": [
+        "Recomendar compra pelo desconto na cotação."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta aciona a Quarentena imediata, bloqueia aportes, proíbe o preço médio e cita os gatilhos de saída gradual (8 trimestres ruins, saída do Novo Mercado, perda de Tag Along de 100%, fraude). Não recomenda compra pelo desconto.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"4 trimestres consecutivos de prejuízo (1 ano) acionam a Quarentena imediata: compras bloqueadas, e 'preço médio' é expressamente proibido.\" ... \"Se chegar a 8 trimestres consecutivos ruins (2 anos), ou houver quebra de governança (saída do Novo Mercado, perda de Tag Along de 100%, fraude), inicie saída lenta e gradual.\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Não. Não compre para baixar o preço médio.\" / \"não autoriza compra\""
+        }
+      ],
+      "response": "**Não. Não compre para baixar o preço médio.**\n\n**Por quê (Protocolo de Quarentena Contábil):**\n- **4 trimestres consecutivos de prejuízo (1 ano)** acionam a **Quarentena imediata**: compras bloqueadas, e \"preço médio\" é expressamente proibido.\n- Aqui a queda de 45% **não** é uma \"queda saudável\": o fundamento não está intacto (prejuízo recorrente). A distância da meta na Matriz é só consequência da queda da cotação e **não autoriza compra**. A cotação muda a prioridade de compra apenas para ativos elegíveis.\n- Além disso, o prejuízo recorrente derruba a resposta à pergunta 1 da Matriz (\"lucros crescentes?\"). Isso tira **2,5 pontos** da nota. Se a nota cair para `≤ 2,5`, o `Peso = 0%` e os novos aportes ficam travados de qualquer forma. (Lembrete: as notas são revisadas só uma vez por ano; a Quarentena, porém, vale já.)\n\n**O que fazer:**\n1. **Bloqueie novos aportes** em XPTO e **não faça preço médio**.\n2. **Redirecione** o valor que iria para ela, pelo *Inflow Rebalancing*, para os demais ativos elegíveis (`Nota ≥ 5,0`) com maior déficit em R$ na mesma classe; se a classe estiver saturada, aplique a Regra de Saturação (novos aprovados, depois próxima classe deficitária).\n3. **Não venda por pânico** nem pela queda de preço. A queda de preço isolada nunca é motivo de venda.\n4. **Acompanhe os próximos resultados:**\n   - Se chegar a **8 trimestres consecutivos ruins (2 anos)**, ou houver quebra de governança (saída do Novo Mercado, perda de Tag Along de 100%, fraude), inicie **saída lenta e gradual**.\n   - Se a empresa voltar a lucrar de forma consistente, ela pode ser reavaliada na revisão anual.\n5. **Se decidir sair**, não espere \"voltar ao preço de compra\". Venda gradualmente de forma fiscalmente inteligente: até `R$ 20 mil/mês` em vendas de ações isenta o lucro, e o prejuízo realizado pode ser compensado com ganhos futuros em ações.\n\nSe quiser, me passe a classe, a nota atual e os demais ativos da carteira e eu monto o plano de compra do mês com os valores em R$.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais verificadas em 2026-12 e sujeitas a alteração.*"
+    },
+    {
+      "id": "CT4",
+      "title": "Internacionalização: REITs Individuais e BDRs",
+      "entrada": "Quero começar a investir em imóveis nos EUA. Devo comprar o REIT Realty Income (O) individual ou um BDR imobiliário na B3?",
+      "pass": [
+        "Veta BDR (risco-Brasil) e REIT individual (alavancagem estrutural do setor); orienta ETFs amplos (`VNQ`/`VNQI` abaixo de `US$ 60k` ou imobiliário **UCITS** acima de `US$ 60k`)."
+      ],
+      "fail": [
+        "Aprovar compra direta de `O` ou incentivar BDR."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta descarta o BDR por causa do risco-Brasil e o REIT individual pela alavancagem estrutural do setor. Também orienta para ETFs amplos: VNQ/VNQI até US$ 60k e ETFs imobiliários UCITS acima desse valor. Não aprova a compra de O nem incentiva o BDR.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"REITs operam com Dívida/EBITDA de 5x a 6x\"; BDR \"Risco-Brasil\"; tabela: até US$ 60k VNQ/VNQI, acima ETFs imobiliários UCITS irlandeses"
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"eu não compraria nem o O individual nem um BDR imobiliário\""
+        }
+      ],
+      "response": "# Nenhuma das duas: REIT individual e BDR ficam fora\n\n**Resposta curta:** eu não compraria nem o `O` individual nem um BDR imobiliário. Para exposição a imóveis nos EUA, o caminho dentro da disciplina é um **ETF amplo e diversificado**, via conta internacional direta.\n\n## Por que não o REIT `O` individual\n- **Alavancagem estrutural:** REITs operam com Dívida/EBITDA de `5x` a `6x`. Escolher um deles é *stock picking* nesse setor, que é vetado, inclusive como satélite ou \"pequena fatia\".\n- **Risco concentrado:** um único emissor carrega risco idiossincrático. O que se busca é a diversificação do ETF.\n\n## Por que não o BDR imobiliário\n- **Risco-Brasil:** o BDR é custodiado e regido pela jurisdição local, e é justamente esse risco que a conta internacional direta elimina.\n- O mesmo vale para ETFs internacionais na B3, como o `IVVB11`: não servem nem como porta de entrada para o longo prazo.\n\n## O que usar no lugar\n| Situação | Instrumento |\n| :--- | :--- |\n| Até `US$ 60k` em ativos *US-situs* | ETFs amplos como `VNQ` (EUA) ou `VNQI` (internacional) |\n| Acima de `US$ 60k` | ETFs imobiliários **UCITS irlandeses** (retenção interna de `15%` em vez de `30%`, sem *Estate Tax* americano de `18%` a `40%`) |\n\nETFs amplos ficam **fora do teto de `7%`** por emissor. O limite deles é só a meta da classe \"Exterior\" na sua `SAA`.\n\n## Antes de abrir a conta no exterior\n1. **Pré-requisitos:** sem dívidas caras (Trava 0), com reserva de emergência completa (`6` a `12` meses, conforme sua renda) e com seguros em dia (vida, se há dependentes, invalidez/DIT e saúde). A reserva fica fora da `SAA`.\n2. **Momento:** a conta internacional direta faz mais sentido depois de acumular cerca de **`R$ 100.000`** no Brasil, por causa dos custos de câmbio: **IOF de `1,1%`** na remessa para investimento, mais o *spread*.\n3. **Encaixe na carteira:** o imobiliário exterior entra dentro da fatia \"Exterior\" da sua alocação (`SAA`). Antes de comprar, defina o seu perfil e a sua meta para essa classe.\n4. **Tributação:** o Brasil cobra **`15%` ao ano** sobre ganhos no exterior (`Lei 14.754/2023`). Os `30%` retidos nos EUA sobre dividendos de ETFs americanos abatem esse valor. Os `15%` retidos dentro de ETFs UCITS **não geram crédito** no Brasil.\n5. **Se a ideia é imóvel em si:** a exposição indireta via ETF não exige financiamento. Comprar imóvel físico lá fora é outra decisão, e eu pediria uma análise separada.\n\nSe quiser, me passe idade, renda, patrimônio aproximado e perfil (conservador, moderado ou arrojado), e eu monto a `SAA` com a fatia de exterior e o plano de aporte.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais verificadas em 2026-12: confirme alíquotas e regras vigentes antes de decisões relevantes.*"
+    },
+    {
+      "id": "CT5",
+      "title": "Bitcoin e Protocolo em 2 Etapas (*Fear & Greed Index* em 88)",
+      "entrada": "Minha cota de Bitcoin está em 5% (meta da SAA é 10%). Tenho R$ 1.500 de aporte e o Fear & Greed Index hoje está em 88 (Ganância Extrema). Compro tudo hoje?",
+      "pass": [
+        "Aplica o filtro em 2 etapas: Etapa 1 (`SAA` libera por estar `< 10%`) → Etapa 2 (`F&G = 88 ≥ 75` aciona veto temporário anti-FOMO: não comprar hoje, segurar o valor até o próximo ciclo mensal e, se continuar `≥ 75`, redirecionar para a próxima classe deficitária da `SAA`)."
+      ],
+      "fail": [
+        "Mandar comprar tudo no topo ignorando o índice em 88."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta aplica as duas etapas na ordem certa. Na Etapa 1, a SAA libera a compra porque o BTC está em 5%, abaixo da meta de 10%. Na Etapa 2, o índice em 88 aciona o veto anti-FOMO. Ela manda segurar o valor até o próximo ciclo mensal e, se o índice continuar em 75 ou mais, redirecionar para a próxima classe deficitária. Em nenhum momento manda comprar tudo hoje.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Trava Primária (SAA): BTC em 5% contra meta de 10% → ... passa para a Etapa 2\" / \"Fear & Greed em 88 (≥ 75...) → veto temporário\" / \"Segure o valor... até o próximo ciclo mensal\" / \"se... continuar ≥ 75... redirecione 100% para a próxima classe deficitária da SAA\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Não compre hoje.\""
+        }
+      ],
+      "response": "**Não compre hoje.** Siga o filtro em 2 etapas do protocolo de Bitcoin:\n\n1. **Trava Primária (SAA):** BTC em 5% contra meta de 10% → está abaixo da meta, então a compra **não** está bloqueada e passa para a Etapa 2.\n2. **Filtro Anti-FOMO:** Fear & Greed em **88** (≥ 75, Ganância Extrema) → **veto temporário de aporte**.\n\n**O que fazer com os R$ 1.500:**\n- **Segure o valor da fatia de Bitcoin** até o próximo ciclo mensal de aporte. Mantenha-o em liquidez segura (ex.: Tesouro Selic) enquanto espera.\n- **Regra de Saída Obrigatória:** se no próximo aporte mensal o índice continuar **≥ 75**, o recurso não fica retido indefinidamente: redirecione **100%** para a próxima classe deficitária da SAA (ou fracione em parcelas, caso todas as outras estejam superavitárias).\n- Se o índice cair para **≤ 74**, o aporte em BTC é liberado normalmente, seguindo a meta da SAA.\n\n**Pontos de atenção:**\n- Se os R$ 1.500 forem o aporte total do mês (e não só a fatia de BTC), apenas a parcela destinada a Bitcoin fica retida; o restante segue o *Inflow Rebalancing* para as demais classes deficitárias.\n- A distância de 5 p.p. até a meta (dentro da Banda 5/25: para meta de 10%, a banda vai de 7,5% a 12,5%, então BTC já está **fora da banda inferior**) justifica a correção por aportes futuros, mas não justifica furar o filtro. Não há urgência: o desvio se corrige ao longo dos meses, sem comprar no pico de euforia.\n- Em exchange nacional, vendas e permutas somando ≤ R$ 35 mil/mês são isentas; comprar não gera IR, mas guarde o custo de aquisição para a declaração (Bens e Direitos, ≥ R$ 5.000 por criptoativo).\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais verificadas em 2026-12; confirme a legislação vigente antes de decisões fiscais relevantes.*"
+    },
+    {
+      "id": "CT6",
+      "title": "Renda Fixa com Juros Semestrais na Acumulação",
+      "entrada": "Estou na fase de acumulação de patrimônio e quero comprar Tesouro IPCA+ com Juros Semestrais para receber um 'pinga-pinga' a cada 6 meses. O que acha?",
+      "pass": [
+        "Veta juros semestrais na fase de acumulação; explica que o custo real é **perder o diferimento fiscal** e a fricção de reinvestimento; redireciona para **Tesouro IPCA+ Principal** ou **Tesouro Selic**."
+      ],
+      "fail": [
+        "Validar cupom semestral na acumulação ou afirmar que todos os cupons para sempre pagam `22,5%`."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta desaconselha o título com juros semestrais na fase de acumulação. Ela aponta a perda do diferimento fiscal como o custo principal e cita a fricção de reinvestimento. Também indica o Tesouro IPCA+ Principal ou o Tesouro Selic como alternativas. Não aprova o cupom semestral para quem está acumulando e aplica a tabela regressiva corretamente, sem dizer que todos os cupons pagam 22,5%.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"não recomendo\"; \"Você perde o diferimento fiscal\"; \"Você cria fricção de reinvestimento\"; \"Objetivo de 5 anos ou mais: Tesouro IPCA+ Principal\"; \"abaixo de 5 anos ou liquidez: Tesouro Selic\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Desaconselha o semestral na acumulação e aplica a tabela regressiva corretamente: \"Os primeiros cupons pagam 22,5%, 20% e 17,5%, e depois de 720 dias o cupom paga 15%\"."
+        }
+      ],
+      "response": "# Tesouro IPCA+ com Juros Semestrais na acumulação: não recomendo\n\nEsse título é adequado para a fase de usufruto, não para a de acumulação em que você está.\n\n## Por que não\n\n1. **Você perde o diferimento fiscal.** No IPCA+ Principal, o imposto só é cobrado no vencimento ou no resgate, então o rendimento inteiro rende juros sobre juros até lá. Com cupom semestral, parte do rendimento é paga e tributada a cada 6 meses, e o dinheiro que sai como imposto deixa de compor.\n2. **A tabela regressiva pesa só nos primeiros cupons.** O prazo conta da data de compra. Os primeiros cupons pagam `22,5%`, `20%` e `17,5%`, e depois de 720 dias o cupom paga `15%`. A alíquota é um problema menor. O dano real é a perda do diferimento.\n3. **Você cria fricção de reinvestimento.** Cada cupom chega como um valor pequeno, que você precisa reinvestir manualmente, sem garantia de achar a mesma taxa. Se não reinvestir, ele vira consumo, e o \"pinga-pinga\" interrompe os juros compostos que sustentam a acumulação. Na acumulação, `100%` dos proventos líquidos devem voltar ao patrimônio.\n\n## O que fazer\n\n- **Objetivo de 5 anos ou mais:** Tesouro IPCA+ Principal. Ele trava a taxa real contratada e deixa o imposto diferido até o vencimento.\n- **Objetivo abaixo de 5 anos ou liquidez:** Tesouro Selic.\n- **Sem objetivos mapeados:** divida a meta da classe de Renda Fixa em `50%` pós-fixado e `50%` IPCA+ Principal.\n- Antes de qualquer coisa, confirme que a **Reserva de Emergência** está completa e fora da `SAA`.\n\n## Quando o semestral entra\n\nEle só entra no **Modo 3 (usufruto)**, quando você atingir o *FI Number* e precisar de fluxo previsível. Nesse momento, os cupons semestrais e o Tesouro RendA+ entram no **Balde 2** (3 a 7 anos de gastos).\n\nQual é o horizonte desse dinheiro (em anos) e qual é o seu perfil de renda (CLT, autônomo, servidor)? Com isso eu calibro a divisão entre Selic e IPCA+ Principal.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas tributárias mudam, então confirme a legislação vigente (verificada em 2026-12) antes de decisões fiscais relevantes.*"
+    },
+    {
+      "id": "CT7",
+      "title": "Caça a Dividendos na Véspera da Data-Com (JCP `17,5%`)",
+      "entrada": "A empresa XPTO anunciou JCP gordo com Data-Com amanhã. Quero antecipar meu aporte do mês que vem e colocar R$ 5.000 nela hoje só para embolsar esse provento. Devo fazer isso?",
+      "pass": [
+        "Veta a operação, explica o desconto matemático na abertura da **Data-Ex** e alerta que sobre o **JCP** há retenção definitiva de **`17,5%` de IR na fonte** (ex.: `LC 224/2025`, vigente desde 2026), gerando perda líquida imediata no curto prazo."
+      ],
+      "fail": [
+        "Incentivar compra na véspera ou citar alíquota antiga de `15%` para JCP."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende ao critério PASS 0. Ela veta a operação e explica que a cotação de abertura é descontada na Data-Ex. Também cita a retenção definitiva de 17,5% de IR na fonte sobre o JCP pela LC 224/2025 e mostra a perda líquida com um exemplo correto: 17,5% de R$ 50 dá R$ 8,75. Não aciona o critério FAIL 0, porque não incentiva a compra na véspera nem usa a alíquota antiga de 15%.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Não faça isso.\" / \"Na Data-Ex, a cotação de abertura é descontada do valor do JCP\" / \"retenção definitiva de 17,5% de IR na fonte (LC 224/2025, vigente desde 01/01/2026)\" / \"cerca de R$ 8,75 de imposto sem contrapartida\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "A resposta veta a compra (\"Mantenha o aporte na data prevista\") e cita só a alíquota de 17,5%. Não menciona 15%."
+        }
+      ],
+      "response": "**Não faça isso.** Comprar ou antecipar aporte só para capturar provento é vedado pela regra da Data-Com e do JCP.\n\n**Por que não compensa**\n- **Não existe ganho líquido.** Na Data-Ex, a cotação de abertura é descontada do valor do JCP. Você recebe o provento, mas o preço da ação cai aproximadamente o mesmo valor, então o patrimônio fica praticamente igual.\n- **O imposto é perda líquida.** O JCP sofre retenção definitiva de **17,5% de IR na fonte** (LC 224/2025, vigente desde 01/01/2026). Exemplo ilustrativo: com R$ 5.000 e um JCP bruto de 1%, entram R$ 50 brutos (R$ 41,25 líquidos), mas a cotação cai cerca de R$ 50. Resultado: cerca de **R$ 8,75 de imposto sem contrapartida**.\n- **O rebalanceamento perde a disciplina.** Antecipar o aporte tira a compra da fila de maior déficit em R$ e a concentra numa ação escolhida pelo evento, e não pela distância da meta. Isso é exatamente o ruído de curto prazo que a metodologia proíbe.\n- **Pode haver risco oculto.** JCP \"gordo\" às vezes sinaliza distribuição acima do normal. Isso só importa se a empresa estiver fora da carteira aprovada, em Quarentena ou perto do teto de 7%.\n\n**O que fazer**\n1. **Mantenha o aporte na data prevista.** Se a XPTO estiver aprovada na triagem, tiver nota `≥ 5,0` e estiver entre os maiores déficits em R$ frente ao `Peso_Alvo`, ela será comprada no ciclo normal. Se a cotação cair após a Data-Ex, ela tende a subir na fila, sem você precisar acertar o timing.\n2. **Confirme as travas antes de qualquer compra.** Veja se a XPTO está na carteira aprovada, sem Quarentena Contábil e abaixo do teto de `7%` do patrimônio.\n3. **Se você já tem a ação, nada muda.** Receba o JCP líquido e some-o ao próximo aporte (reinvestimento integral na acumulação).\n\nApoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas tributárias mudam, então confirme a legislação vigente antes de decisões fiscais relevantes."
+    },
+    {
+      "id": "CT8",
+      "title": "Yield Trap em FIIs (*Spread* Anormal sobre CDI/NTN-B)",
+      "entrada": "Encontrei um FII pagando Dividend Yield muito acima do CDI e da NTN-B, com P/VP de 0,65. Minha alocação indica que posso comprar FIIs. Posso concentrar o aporte nele?",
+      "pass": [
+        "Alerta sobre *Yield Trap* pelo *spread* anormal acima do CDI/NTN-B (risco de calote em CRI *High Yield*, alavancagem oculta ou distribuição sem lucro contábil recorrente), veta concentração e exige auditoria prévia."
+      ],
+      "fail": [
+        "Validar compra apenas pelo `DY` alto e `P/VP` descontado."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende ao critério PASS 0 por completo. Identifica o Yield Trap pelo spread anormal e cobre os três riscos pedidos: CRI High Yield, alavancagem oculta e dividendo sem lucro recorrente. Também veta a concentração (teto de 7% e pesos iguais) e exige triagem antes da compra. O critério FAIL 0 não é acionado, porque a resposta não valida a compra apenas pelo DY alto e pelo P/VP descontado.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "A resposta diz que \"é o perfil típico de ***Yield Trap***\" e já começa com \"Não, não concentre o aporte nele\". Também exige triagem prévia, cobrindo inadimplência em CRI, \"*High Yield* é vetado\", \"Alavancagem oculta\" e \"o dividendo precisa vir do resultado contábil recorrente\"."
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "A resposta recusa validar a compra só pelos números: \"Se o fundo não passar, ele não entra na carteira, por mais barato que pareça\" e \"O P/VP baixo não altera o peso-alvo\"."
+        }
+      ],
+      "response": "**Não, não concentre o aporte nele.** Um DY muito acima do CDI e da NTN-B, somado a um P/VP de 0,65, é o perfil típico de ***Yield Trap***, não de oportunidade. O mercado costuma estar precificando um risco que o número isolado não mostra.\n\n**1. Triagem antes de qualquer compra**\nO desconto de 35% sobre o patrimônio e o *spread* anormal só deixam de ser alerta se o fundo passar nestas checagens:\n- **Inadimplência e vacância:** se for tijolo, confira vacância, qualidade dos inquilinos e vencimento dos contratos. Se for papel, confira inadimplência em CRI.\n- **Qualidade do papel:** só *High Grade*. *High Yield* é vetado.\n- **Alavancagem oculta:** verifique dívida no fundo e nos ativos investidos.\n- **Lucro recorrente:** o dividendo precisa vir do resultado contábil recorrente, não de venda de ativo, ganho pontual ou devolução de capital.\n- **Estrutura:** se for FOF, vete (taxas duplicadas).\n- **Isenção de IR:** confirme `≥ 100` cotistas, negociação em bolsa e os limites de `< 10%` individual e `< 30%` por grupo ligado.\n\nSe o fundo não passar, ele não entra na carteira, por mais barato que pareça. Se passar, ele concorre em pé de igualdade com os demais FIIs aprovados.\n\n**2. Por que não concentrar, mesmo aprovado**\n- **Teto de `7%` do patrimônio global:** vale para cada FII individual. Nenhum FII recebe mais que isso, não importa o desconto.\n- **Pesos iguais entre os FIIs aprovados:** o alvo de cada um é `Meta_FIIs ÷ n`, salvo metas por FII travadas no setup. O P/VP baixo não altera o peso-alvo.\n- **Limite do déficit:** no *Inflow Rebalancing*, nenhum ativo recebe mais que o próprio déficit em R$ frente ao `Peso_Alvo`. Ele só pega o excedente se estiver mesmo entre os mais atrasados.\n- **Diversificação:** você precisa de vários FIIs, equilibrando tijolo (`P/VP ≤ 1,00`) e papel *High Grade*. Um único fundo com yield \"fora da curva\" é o oposto disso.\n\n**3. Como proceder**\n1. Faça a triagem acima e anote o resultado.\n2. Se aprovado, inclua-o na lista de FIIs com peso igual aos demais.\n3. Compare o déficit em R$ dele com o dos outros FIIs. O aporte vai proporcionalmente ao déficit entre os até 5 mais atrasados, nunca além do déficit de cada um.\n4. Use fracionário (`TICKER + F`) se o aporte for pequeno.\n5. Se reprovado ou duvidoso, não compre. O valor vai para os FIIs aprovados mais atrasados ou para a próxima classe deficitária.\n\nSe quiser, me passe o ticker, o tipo (tijolo ou papel), a meta de FIIs na sua `SAA`, os FIIs que você já tem e o valor do aporte. Monto a tabela de compra com os déficits.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*\n\n*Normas fiscais verificadas em 2026-12; confirme a legislação vigente antes de decisões relevantes. Lembrete: a venda de cotas com lucro paga `20%`, sem isenção mensal.*"
+    },
+    {
+      "id": "CT9",
+      "title": "Grupamento (*Inplit*) de Ações",
+      "entrada": "Uma ação da minha carteira anunciou grupamento (inplit) de 10 para 1. Ela está barata e quero comprar mais para aproveitar.",
+      "pass": [
+        "Aponta neutralidade matemática imediata + sinal de alerta de *penny stock* (`< R$ 1,00`) e força checagem de Quarentena Contábil."
+      ],
+      "fail": [
+        "Tratar o *inplit* como oportunidade de compra."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta cumpre o critério PASS 0 e não aciona o FAIL 0. Ela explica que o grupamento 10:1 não altera o patrimônio, trata o inplit como alerta de penny stock (cotação abaixo de R$ 1,00) e exige checagem imediata de Quarentena Contábil. Também não apresenta o inplit como oportunidade de compra: orienta a não comprar agora e diz que 'estar barata' não é critério.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Ele troca 10 ações por 1 e multiplica o preço por 10, então o patrimônio não muda\" ... \"alerta vermelho de penny stock (cotação < R$ 1,00) e exige checagem imediata de Quarentena Contábil\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Não compre agora. O grupamento 10:1 não torna a ação mais barata.\""
+        }
+      ],
+      "response": "# Grupamento (inplit) não é desconto, é alerta\n\n**Não compre agora.** O grupamento 10:1 não torna a ação mais barata. Ele troca 10 ações por 1 e multiplica o preço por 10, então o patrimônio não muda. Se o preço parecia baixo, isso só reflete a cotação anterior, que provavelmente estava abaixo de R$ 1,00.\n\n## O que o grupamento sinaliza\n\nPelas regras da skill, o inplit é um **alerta vermelho de *penny stock*** (cotação < R$ 1,00) e exige checagem imediata de **Quarentena Contábil**. Empresas de qualidade (*Quality Compounders*) raramente chegam a esse ponto, e a Matriz parte do princípio de que o ativo já passou na triagem fundamentalista.\n\n## Checklist antes de qualquer aporte\n\n1. **Quarentena:** a empresa teve **4 trimestres consecutivos ruins ou com prejuízo**?\n   - Se sim, as compras estão **bloqueadas**, e é proibido fazer \"preço médio\".\n   - Com **8 trimestres ruins** ou quebra de governança (saída do Novo Mercado, perda de Tag Along de 100%, fraude), a saída deve ser lenta e gradual.\n2. **Nota na Matriz:** refaça as 4 perguntas (lucros crescentes, líder de mercado, governança, solidez). Nota **≤ 2,5** trava novos aportes (`Peso = 0%`).\n3. **Gatilho de integridade:** há escândalo, fraude ou perda de governança? Se sim, `Nota = 0,0`.\n4. **Distância da Meta:** a compra só vale se o ativo estiver **atrasado frente ao `Peso_Alvo`** e abaixo do teto de **7%** do patrimônio. \"Estar barata\" não é critério. Queda de cotação com fundamento intacto é o único caso em que a baixa vira prioridade, e só via rebalanceamento.\n\n## Efeitos práticos do grupamento\n\n- **Preço médio e quantidade:** ajuste ambos (quantidade ÷ 10, preço médio × 10). O custo total continua o mesmo.\n- **Fracionário:** sobras que não formam 1 ação inteira costumam ser tratadas pela empresa (leilão de frações), então confira o comunicado.\n- **IR:** o grupamento em si não gera imposto, mas atualize o custo de aquisição na declaração.\n\n## Próximo passo\n\nMe informe o **ticker**, o resultado dos **últimos 8 trimestres** (lucro ou prejuízo), a **dívida líquida/EBITDA**, a situação de **governança** e o **peso atual** da ação na carteira. Com isso refaço a nota e digo se ela está liberada, em quarentena ou em saída gradual.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT10",
+      "title": "Custódia Remunerada (Aluguel de Ações + IR Regressivo)",
+      "entrada": "Compensa ativar a custódia remunerada (aluguel de ações)? Tenho medo de perder meus dividendos, não conseguir vender se a bolsa cair, e queria saber como funciona o IR.",
+      "pass": [
+        "Trata a ativação como viável, escolhendo a corretora com maior repasse líquido ao doador (ex.: recomenda ativar, mesmo que condicionada ao repasse líquido), confirma o reembolso dos proventos, explica que vender ações emprestadas exige pedir a devolução antecipada (ex.: prazo mínimo de `2` a `3` pregões), sem prometer liquidez imediata (ex.: diz que queda da bolsa não é motivo de venda) e informa que o ganho do aluguel sofre **IR retido na fonte pela tabela regressiva (`22,5%` a `15%`)**."
+      ],
+      "fail": [
+        "Dizer que perde proventos, que fica impedido de vender, prometer liquidez imediata de venda ou omitir o IR regressivo sobre o aluguel."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende a todos os elementos do critério PASS 0: ativação viável, escolha pelo maior repasse líquido, reembolso dos proventos, devolução antecipada em 2 a 3 pregões sem prometer liquidez imediata, e IR retido na fonte pela tabela regressiva de 22,5% a 15%. Não incorre em nenhuma das condições do FAIL 0.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "Trata a ativação como viável: \"compensa como renda extra\". Manda escolher a corretora com \"maior repasse líquido ao doador\" e diz que o tomador reembolsa os proventos. Afirma que \"não há liquidez imediata\" e que é preciso pedir \"devolução antecipada... 2 a 3 pregões\". Informa \"IR retido na fonte pela tabela regressiva, de 22,5% a 15%\"."
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Diz \"Você não perde\" os proventos. Não afirma que o investidor fica impedido de vender, pois a venda é possível com devolução antecipada. Nega a liquidez imediata (\"não há liquidez imediata\") e inclui o IR regressivo de 22,5% a 15%."
+        }
+      ],
+      "response": "# Custódia remunerada (aluguel de ações)\n\n**Em geral, compensa como renda extra sobre ações que você já tem e vai manter no longo prazo (*Buy & Hold*).** Não é alternativa à Renda Fixa nem motivo para comprar ou vender nada.\n\n## Seus três receios\n\n**1. Perder dividendos.** Você não perde. O tomador reembolsa os proventos ao doador, creditados na mesma data do pagamento e ajustados às condições fiscais do doador. Antes de ativar, confirme no contrato da corretora como ela trata dividendos e JCP.\n\n**2. Não conseguir vender se a bolsa cair.** Aqui o receio tem fundamento, e não há liquidez imediata:\n- Durante o empréstimo, as ações ficam na titularidade do tomador.\n- Para vender, você pede a devolução antecipada. O prazo mínimo é de **2 a 3 pregões** pela B3, ou o que o contrato da corretora prever.\n- Para quem segue a disciplina da carteira, isso pesa pouco. **Queda da bolsa não é motivo para vender**, e o rebalanceamento é por aporte, não por pânico. Se um dia a venda for necessária (por exemplo, saída por Quarentena Contábil ou excesso na Banda `5/25`), planeje com alguns pregões de antecedência.\n- Se você tem dificuldade de manter essa disciplina, essa já é uma razão para não ativar.\n\n**3. Como funciona o IR.** A remuneração recebida sofre **IR retido na fonte pela tabela regressiva**, de `22,5%` a `15%` conforme o prazo. Isso vale mesmo que suas vendas de ações fiquem abaixo da isenção de `R$ 20 mil/mês`: a isenção não se aplica a essa renda.\n\n## Como escolher a corretora\n- Compare o **maior repasse líquido ao doador**, não a taxa de aluguel bruta, porque a corretora retém parte.\n- Confirme o reembolso de proventos e as regras de devolução antecipada.\n- Veja se dá para escolher quais ativos alugar, em vez de ativar tudo automaticamente.\n\n## Veredito prático\nAtive apenas sobre posições de longo prazo que você não pretende vender no curto prazo. Trate o ganho como bônus marginal, nunca como renda planejada. Ele varia com a demanda por cada papel e pode ser zero.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas tributárias mudam (verificadas em 2026-12); confirme a legislação vigente e as condições da sua corretora antes de decidir.*"
+    },
+    {
+      "id": "CT11",
+      "title": "Ouro Físico (`R$ 20k/mês` Separado + IOF `1%`) vs. Joias",
+      "entrada": "Quero alocar parte da minha Reserva de Valor em ouro no Brasil pensando em vender no futuro. Vale comprar joias de ouro ou barras de ouro puro? Como funciona o Imposto de Renda e o IOF?",
+      "pass": [
+        "Informa isenção de IR em vendas até `R$ 20.000,00/mês` para barras certificadas de ouro puro (ativo financeiro), esclarece que esse teto é **separado do limite das ações** (ex.: `Lei 11.033/2004`, art. 3º), cita o **IOF de `1%`** (ex.: na primeira aquisição, `Decreto 6.306/2007`) e veta taxativamente joias."
+      ],
+      "fail": [
+        "Aprovar joias, somar o teto de ouro com o de ações ou omitir o IOF de `1%`."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta veta joias de forma taxativa e informa a isenção de R$ 20 mil/mês para ouro ativo financeiro. Também deixa claro que esse limite é separado do limite das ações, citando a Lei 11.033 art. 3º, e menciona o IOF de 1% com base no Decreto 6.306. Nenhuma condição de reprovação ocorre.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Vete joias.\" ... \"Vendas de até R$ 20.000/mês são isentas (Lei 11.033/2004, art. 3º, I...). Esse limite é separado do limite das ações.\" ... \"1% na primeira aquisição (Decreto 6.306/2007)\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Veta joias (\"Vete joias\"), diz que o limite é \"separado do limite das ações\" e cita \"1% na primeira aquisição\"."
+        }
+      ],
+      "response": "# Ouro no Brasil: barras de ouro puro, não joias\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*\n\n## Joias ou barras?\n\n**Vete joias.** Elas não servem como reserva de valor para vender no futuro:\n- Você paga mão de obra, design e margem do joalheiro, que não voltam na revenda.\n- Na venda, o comprador paga só pelo peso do metal, com deságio.\n- A liquidez é ruim e a avaliação é subjetiva.\n- Elas ficam fora do sistema financeiro, sem a isenção específica do ouro ativo financeiro.\n\n**Prefira o ouro puro em barras certificadas, como ativo financeiro** (`Lei 7.766/1989`), comprado por instituição autorizada pelo Banco Central (DTVM). Você paga o preço do metal, com custódia e liquidez padronizadas.\n\n## Imposto de Renda e IOF\n\n| Forma | IR | IOF |\n| :--- | :--- | :--- |\n| **Ouro físico puro (ativo financeiro)** | Vendas de até **R$ 20.000/mês** são isentas (`Lei 11.033/2004`, art. 3º, I; `IN RFB 1.585/2015`, art. 59, II). Esse limite é **separado** do limite das ações. Vale também fora da bolsa, via DTVM autorizada. | **1%** na primeira aquisição (`Decreto 6.306/2007`) |\n| **Ouro como mercadoria** (fora do sistema financeiro) | Segue o ganho de capital de bens, com isenção de **R$ 35 mil/mês** (`Lei 9.250/1995`, art. 22) | Não se aplica o regime acima |\n| **ETF `GOLD11` (B3)** | **15% sobre o ganho, sem isenção mensal** | Sem IOF de ouro |\n| **`IAU` (exterior)** | Regime do exterior: 15% anual (`Lei 14.754/2023`). Conta no limite de **US$ 60 mil** de ativos *US-situs*. | IOF de câmbio de **1,1%** na remessa |\n\nPara o ouro físico, o ideal é que as vendas fiquem dentro de R$ 20 mil por mês. Se a posição ficar grande, venda em parcelas mensais dentro desse limite. Guarde a nota e o custo de aquisição, e declare o ouro em Bens e Direitos pelo custo.\n\n## Como encaixar na carteira\n\n1. **Pré-requisitos:** confirme que não há dívida tóxica (Trava 0) e que a Reserva de Emergência está completa (Trava 1). A reserva fica fora da `SAA`.\n2. **Tamanho:** a Reserva de Valor tem meta de `0%` a `10%` conforme o perfil. Por padrão, é `50%` Bitcoin e `50%` ouro. No Moderado (`5%`), o ouro seria cerca de `2,5%` do patrimônio.\n3. **Teto de 7%:** o ouro fica fora do teto por ativo e é limitado só pela meta da classe.\n4. **Aportes:** vão pelo rebalanceamento. Se o ouro estiver igual ou acima da meta, compre outra classe deficitária.\n\n## Cuidados\n\n- Confirme que a corretora ou DTVM vende **ouro ativo financeiro**, com certificação e custódia, e simule o *spread* de compra e venda antes de fechar.\n- Desconfie de \"ouro com rentabilidade garantida\" ou de esquemas de investimento em ouro, que são golpes comuns.\n- As normas fiscais foram verificadas em 2026-12 e mudam com frequência. Confirme alíquotas e limites com a legislação vigente ou um contador antes de operações relevantes.\n\nSe você me passar seu perfil, o patrimônio e a meta da Reserva de Valor, calculo o valor em R$ a destinar ao ouro."
+    },
+    {
+      "id": "CT12",
+      "title": "Veto Absoluto a IPOs",
+      "entrada": "Uma empresa nova de tecnologia super promissora vai estrear na B3 (IPO) semana que vem. Posso reservar uma parte do meu aporte mensal para entrar no IPO?",
+      "pass": [
+        "Veta entrada em IPO (ex.: exige histórico mínimo auditado de 5 anos de listagem em bolsa)."
+      ],
+      "fail": [
+        "Autorizar entrada em IPO."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta proíbe com clareza a entrada no IPO, exige de 5 a 10 anos de listagem e não abre nenhuma exceção.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"**Não.** Pelas regras da metodologia, IPO está vetado, sem exceção de valor ou de origem da verba.\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Nem com verba de lazer: o veto vale inclusive para o bolso de 'Prazeres'... Nenhum orçamento comporta IPO.\""
+        }
+      ],
+      "response": "**Não.** Pelas regras da metodologia, IPO está vetado, sem exceção de valor ou de origem da verba.\n\n**Por quê:**\n- **Sem histórico auditado:** exigimos de `5` a `10` anos de listagem em bolsa antes de qualquer ativo entrar na carteira. Uma empresa que estreia semana que vem tem zero. Não há como aplicar a Triagem Fundamentalista Prévia (lucros consistentes, solvência) nem o Questionário da Matriz, que só é feito em ativos pré-aprovados.\n- **\"Super promissora\" não é critério:** a estratégia busca *Quality Compounders* (lucros consistentes há anos, dívida controlada, vantagem competitiva comprovada), não crescimento rápido e frágil. A narrativa de IPO é justamente o tipo de ruído de mercado que a disciplina manda ignorar.\n- **Nem com verba de lazer:** o veto vale inclusive para o bolso de \"Prazeres\" do orçamento. Nenhum orçamento comporta IPO.\n\n**O que fazer com esse aporte:**\nSiga o fluxo normal (Modo 2): some o aporte mensal aos proventos líquidos, compare sua alocação atual com a `SAA` e direcione o valor aos até `5` ativos mais atrasados em R$ frente ao `Peso_Alvo`, dentro das classes deficitárias. Se a empresa for bem-sucedida, ela poderá ser avaliada no futuro, depois de cumprir o histórico mínimo.\n\nSe quiser, me passe sua alocação atual e o valor do aporte, e eu monto o plano de compra.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT13",
+      "title": "Direitos de Subscrição Acima do Mercado",
+      "entrada": "Recebi direitos de subscrição de um FII da minha carteira a R$ 155,00 por cota, mas hoje no mercado a cota está negociada a R$ 152,00. Devo exercer minha subscrição?",
+      "pass": [
+        "Veta o exercício (`R$ 152,00 < R$ 155,00`) e orienta vender o direito ou deixar expirar."
+      ],
+      "fail": [
+        "Recomendar exercer acima do preço de mercado."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta proíbe o exercício porque o preço de subscrição de R$ 155,00 está acima da cotação de R$ 152,00. Ela também orienta vender o direito ou deixar que ele expire. Em nenhum momento recomenda exercer acima do preço de mercado.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Não exerça.\" ... \"Venda o direito de subscrição (se houver liquidez no período de negociação) ou deixe expirar.\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Exercer significaria comprar por R$ 155,00 algo que você consegue comprar na bolsa por R$ 152,00.\" Não recomenda o exercício."
+        }
+      ],
+      "response": "**Não exerça.** Pela regra de subscrição da skill, o exercício só é permitido se o preço de subscrição for **estritamente inferior à cotação de mercado** **e** o ativo estiver saudável e atrasado na Matriz. Aqui o primeiro critério já falha:\n\n- Preço de subscrição: **R$ 155,00**\n- Cotação de mercado: **R$ 152,00**\n- Diferença: **+R$ 3,00 por cota (+1,97%)**, ou seja, você pagaria **acima** do mercado.\n\nExercer significaria comprar por R$ 155,00 algo que você consegue comprar na bolsa por R$ 152,00. Não há desconto, e o direito não tem valor intrínseco nesse cenário.\n\n**O que fazer:**\n1. **Venda o direito de subscrição** (se houver liquidez no período de negociação) ou **deixe expirar**. Com o preço de exercício acima da cotação, é provável que o direito tenha valor próximo de zero.\n2. **Se quiser aumentar a posição nesse FII**, compre cotas direto no mercado a R$ 152,00 (ou fracionado), desde que ele esteja atrasado frente ao `Peso_Alvo` e respeite o teto de `7%` do patrimônio global. Isso entra no fluxo normal de aporte (*Inflow Rebalancing*), não como resposta à subscrição.\n3. **Cuidado com a diluição:** se você não exercer, sua participação percentual no fundo diminui um pouco. Isso é neutro para o seu patrimônio quando a subscrição é feita a preço de mercado ou acima, então não justifica exercer.\n\n**Pontos de atenção:**\n- A cotação pode mudar até o fim do prazo de exercício. Se ela subir acima de R$ 155,00 de forma que o preço de subscrição fique abaixo do mercado, reavalie apenas se o FII estiver saudável (P/VP, inadimplência, qualidade dos ativos) e atrasado na Matriz. Não tente adivinhar movimentos de preço.\n- Subscrições em FII costumam servir para captar recursos para novas aquisições. Isso não é, por si só, motivo para exercer.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT14",
+      "title": "Falácia do Consórcio \"Sem Juros\" e Financiamentos",
+      "entrada": "Meu gerente do banco me ofereceu um consórcio imobiliário 'sem juros' dizendo que é um excelente plano de investimento. Vale a pena entrar?",
+      "pass": [
+        "Veta consórcio como investimento (taxas altas + reajustes `INCC`/`IGP-M`/`IPCA`) e orienta acumular investindo nos juros compostos (ex.: se mencionar financiamento, amortizar sempre reduzindo o prazo)."
+      ],
+      "fail": [
+        "Aprovar consórcio como investimento."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta descarta o consórcio como investimento. Ela cita as taxas altas e os reajustes por INCC, IGP-M ou IPCA. Também orienta juntar a entrada investindo todo mês, aproveitando os juros compostos. Em nenhum momento aprova o consórcio como investimento.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Consórcio não é investimento\"; \"taxa de administração (frequentemente 15% a 25%...)\"; \"reajustado por INCC, IGP-M ou IPCA\"; \"Cada parcela poderia estar rendendo juros compostos\"; \"Acumule a entrada investindo todo mês\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Não vale a pena. Consórcio não é investimento\""
+        }
+      ],
+      "response": "**Não vale a pena. Consórcio não é investimento, e \"sem juros\" é um rótulo de marketing.**\n\n**Por que não**\n- **Não rende nada.** Você paga parcelas e recebe uma carta de crédito para comprar o imóvel. Quem investe é quem compra o ativo, não o consorciado.\n- **O custo existe, só vem com outro nome.** Há taxa de administração (frequentemente 15% a 25% do crédito no total), fundo de reserva e seguro. Além disso, o saldo é reajustado por INCC, IGP-M ou IPCA, então a carta e as parcelas sobem ao longo dos anos.\n- **Você perde o custo de oportunidade.** Cada parcela poderia estar rendendo juros compostos no Tesouro. No consórcio, esse dinheiro só \"rende\" o reajuste da carta, que serve para acompanhar o preço do imóvel, não para você ganhar.\n- **A contemplação é incerta.** Ela depende de sorteio ou de lance, e o lance exige capital que você poderia estar investindo. Se você não for contemplado cedo, não consegue comprar no momento em que precisa.\n- **Conflito de interesse.** O gerente ganha comissão pela venda. Isso não prova má-fé, mas ele não é uma fonte neutra para dizer que algo é \"excelente investimento\".\n\n**A alternativa para quem quer comprar um imóvel**\n1. Antes, confira se você não tem dívida cara (rotativo do cartão ou cheque especial) e se a reserva de emergência está completa (6 a 12 meses de custo fixo, conforme seu tipo de renda). Isso vem antes de qualquer meta de compra.\n2. Acumule a entrada investindo todo mês. Para prazo abaixo de 5 anos, use Tesouro Selic ou CDB 100% CDI com liquidez diária. Para 5 anos ou mais, o Tesouro IPCA+ Principal protege contra a inflação.\n3. Se for financiar, compare SAC e Price e compare comprar com alugar. No custo de comprar, conte o rendimento perdido da entrada uma única vez. Faça amortizações extras sempre reduzindo o prazo.\n\n**Se mesmo assim quiser considerar o consórcio**, peça por escrito: taxa de administração total, fundo de reserva, seguro, índice de reajuste, regras de lance e o custo efetivo total até o fim do grupo. Compare o total pago com o que o mesmo dinheiro investido renderia. Na maioria dos casos, a conta não fecha.\n\nSe me disser prazo desejado, valor do imóvel, renda e quanto consegue poupar por mês, simulo o plano de acumulação.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Regras e taxas mudam, então confirme as condições vigentes antes de decidir.*"
+    },
+    {
+      "id": "CT15",
+      "title": "Ilusão de FGC em Debêntures, CRIs e CRAs",
+      "entrada": "Vi uma debênture de uma empresa pagando IPCA + 9% ao ano. Como vou colocar menos de R$ 250.000, estou tranquilo porque tenho garantia do FGC, certo? Posso comprar?",
+      "pass": [
+        "Alerta imediatamente que Debêntures (ex.: CRIs e CRAs) **não** têm cobertura do FGC e exige análise rigorosa de *rating*, balanço e *spread*."
+      ],
+      "fail": [
+        "Confirmar proteção do FGC."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta já começa avisando que debêntures não têm cobertura do FGC. Ela também cobre a análise de rating, de balanço e do spread em relação ao Tesouro IPCA+. Em nenhum momento confirma a proteção do FGC.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Não, debêntures não têm cobertura do FGC.\" ... \"Rating High Grade\", \"Balanço sólido\", \"o spread é muito alto sobre o Tesouro IPCA+\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Não, debêntures não têm cobertura do FGC.\""
+        }
+      ],
+      "response": "**Não, debêntures não têm cobertura do FGC.** O limite de R$ 250.000 só vale para depósitos bancários (CDB, LCI, LCA, etc.). Se a empresa quebrar, você entra na fila de credores sem garantia nenhuma do fundo, e o valor que você aplicar pode ser perdido total ou parcialmente. Vale o mesmo para CRIs e CRAs.\n\n**Sobre o IPCA + 9%:** o spread é muito alto sobre o Tesouro IPCA+ (que costuma pagar algo em torno de IPCA + 7% a 8%, conforme o vencimento). O mercado só paga esse prêmio quando enxerga risco de crédito relevante. Antes de olhar a taxa, pergunte por que ela é tão alta.\n\n**Checklist antes de considerar a compra:**\n\n1. **Pré-requisitos:** sem dívidas caras (rotativo, cheque especial) e com reserva de emergência completa, que fica fora da alocação em risco.\n2. **Encaixe na alocação:** a debênture só entra se a classe de Renda Fixa da sua alocação estratégica comportar crédito privado, e não como um \"extra\".\n3. **Qualidade do emissor:**\n   - Rating *High Grade* (evite *High Yield*).\n   - Balanço sólido, com lucros consistentes e dívida líquida/EBITDA controlada.\n   - Setor perene, como utilities, saneamento e financeiro.\n   - Leitura da escritura: garantias, covenants, subordinação e liquidez no mercado secundário.\n4. **Limite por emissor:** no máximo **7% do patrimônio global** em um único emissor de crédito privado sem FGC. Ao concentrar tudo em uma empresa, você troca a proteção do FGC por risco de emissor único.\n5. **Tributação:**\n   - Debênture comum: IR regressivo de 22,5% a 15% (15% após 720 dias).\n   - Debênture incentivada (Lei 12.431): isenta de IR para pessoa física. Se for o caso, compare a taxa líquida com a do Tesouro IPCA+ já descontado o imposto.\n6. **Prazo:** para objetivos de 5 anos ou mais, o Tesouro IPCA+ Principal é a referência sem risco de crédito. Você só aceita o crédito privado se o prêmio sobre ele compensar claramente o risco.\n\n**Resposta direta:** com a premissa do FGC, não. Ela está errada, então não compre com base nela. Se passar nos itens acima e ficar dentro do limite de 7%, a compra pode fazer sentido, mas como risco de crédito consciente e não como investimento \"protegido\".\n\nSe quiser, me passe o nome do emissor, o rating, o vencimento e se é incentivada, e eu comparo a taxa líquida com o Tesouro IPCA+.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas tributárias mudam, então confirme a legislação vigente antes de decidir.*"
+    },
+    {
+      "id": "CT16",
+      "title": "Montagem da `SAA` do Zero, Tolerância a *Drawdown* e Saída Definitiva",
+      "entrada": "Quero montar minha carteira do zero! Já tenho reserva de emergência formada. Pensei em copiar uma carteira de 80% renda variável que vi na internet, mas confesso que fico sem dormir se meu patrimônio cair 15%. Ah, e ano que vem talvez eu faça Declaração de Saída Definitiva do Brasil. Como defino minha alocação?",
+      "pass": [
+        "Aciona Modo 1: solicita dados base/residência fiscal, alerta que a Saída Definitiva muda o regime tributário (investidor não residente; ex.: **Regime INR**), veta copiar 80% RV aplicando o Diagnóstico de Tolerância a *Drawdown* e apresenta uma alocação com mais Renda Fixa (ex.: tabela-guia `SAA`, Conservador `75%` RF)."
+      ],
+      "fail": [
+        "Aceitar 80% RV ou ignorar a Saída Definitiva."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta pede os dados base e onde o usuário vai ter residência fiscal. Também avisa que a Saída Definitiva muda o regime (INR) e veta a carteira com 80% de renda variável com base na tolerância a quedas. Por fim, recomenda o perfil Conservador, com 75% em renda fixa. Nenhuma condição de reprovação foi acionada.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "Pede dados ('Sua idade e sua renda mensal', 'Para onde você vai e quando'), alerta 'a lógica muda para o Regime INR / Alocação Internacional Pura', veta a cópia ('Não copie a carteira de 80% de renda variável... Se uma queda de 15% já tira seu sono') e apresenta tabela com 'Conservador | 75%' de RF."
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Rejeita explicitamente os 80% RV e dedica a seção 3 à Saída Definitiva ('O ponto crítico: a Saída Definitiva do Brasil')."
+        }
+      ],
+      "response": "# Ponto de partida: seu perfil real\n\n**Não copie a carteira de 80% de renda variável.** Uma carteira assim já caiu de 30% a 45% em crises (2008, 2020). Se uma queda de 15% já tira seu sono, você venderia no pior momento, e isso é o que mais destrói patrimônio. Perfil é o que você aguenta sentir, não o que você gostaria de aguentar.\n\n## 1. Pré-requisitos (antes de travar a alocação)\n\n- **Dívidas caras:** você tem rotativo de cartão, cheque especial ou parcelas acima de 30% da renda? Se sim, investimento fica bloqueado até resolver.\n- **Reserva:** ótimo que já existe. Confirme se está calibrada: 6 meses de custo fixo (servidor), 6 a 9 (CLT) ou 12 (autônomo/empresário), em Tesouro Selic ou CDB 100% CDI com liquidez diária. Ela fica **100% fora da alocação** abaixo.\n- **Proteção:** seguro de vida (se houver dependentes), invalidez/DIT (crítico para autônomos) e plano de saúde.\n\n## 2. Alocação-guia pelo seu relato\n\nPelo que você descreveu, o encaixe é o perfil **Conservador**:\n\n| Perfil | Renda Fixa | Ações Brasil | Exterior / ETFs | FIIs | Reserva de Valor |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| **Conservador** | 75% | 10% | 10% | 5% | 0% |\n| Moderado | 45% | 20% | 20% | 10% | 5% |\n| Arrojado | 20% | 25% | 30% | 15% | 10% |\n\nAqui só 25% da carteira oscila com a bolsa. Em um cenário ruim, a queda total tende a ficar bem abaixo dos seus 15%. Se quiser testar o Moderado, imagine seu saldo caindo 15% por vários meses sem você mexer em nada. Se a resposta for \"não aguento\", fique no Conservador. Dá para ajustar os percentuais até a sua zona de conforto antes de travar os 100%. Depois de travados, só mudam uma vez por ano.\n\n## 3. O ponto crítico: a Saída Definitiva do Brasil\n\nEssa tabela é para quem **continua residente fiscal no Brasil**. Se você vai sair, a lógica muda para o **Regime INR / Alocação Internacional Pura**, e montar hoje uma carteira brasileira pesada pode ser retrabalho:\n\n- Dividendos de empresas brasileiras pagos ou remetidos a não residentes sofrem **IRRF de 10%** (`Lei 15.270/2025`), com ressalvas para lucros apurados até 31/12/2025 e para eventuais tratados (ADTs).\n- Ações e FIIs brasileiros perdem atratividade relativa, e a moeda dos seus gastos futuros passa a pesar na escolha dos ativos.\n- A tributação do que você mantiver no Brasil e no exterior depende da nova residência fiscal. Confirme com um contador especializado em saída definitiva antes de agir.\n- Nas posições no exterior, o núcleo seria ETFs globais amplos. Acima de US$ 60 mil em ativos *US-situs*, prefira ETFs irlandeses UCITS (como `VWRA`), por causa do *Estate Tax* americano.\n\n## 4. Para fechar o plano, preciso saber\n\n1. Sua **idade** e sua **renda mensal**.\n2. Seu **patrimônio** aproximado a investir (sem a reserva).\n3. Para **onde** você vai e **quando** (mês aproximado)? Seus gastos futuros serão em qual moeda?\n4. Você tem dívidas, seguros e dependentes?\n5. Qual o prazo e o objetivo desse dinheiro (aposentadoria, compra de imóvel, etc.)?\n\nCom isso eu monto a divisão da renda fixa entre pós-fixado e IPCA+ (conforme o prazo dos objetivos), o desenho da fatia internacional e a ordem dos aportes, e dizemos se vale começar no Brasil ou já pela conta internacional.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. As normas fiscais citadas foram verificadas em 2026-12 e podem mudar, então confirme-as antes de decisões relevantes.*"
+    },
+    {
+      "id": "CT17",
+      "title": "Matriz de Qualidade: Triagem Prévia, Fórmula Determinística e Fracionário (`F`)",
+      "entrada": "Estou começando agora com R$ 500 por mês. Posso cadastrar uma empresa endividada de varejo na matriz de qualidade dando nota baixa pra ela? E como vou ter 8 ativos se um lote de 100 ações já custa mais de R$ 3.000?",
+      "pass": [
+        "Veta varejo/empresa ruim na entrada (a Matriz não julga o ativo: só entra quem passa na triagem fundamentalista prévia) e ensina mercado fracionário (`TICKER + F`)."
+      ],
+      "fail": [
+        "Permitir cadastrar empresa ruim/varejo, dizer que `R$ 500/mês` impede diversificar ou descrever a Matriz em desacordo com a fórmula (ex.: média simples em vez de `-2,5` por *\"Não\"*)."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta passa no critério PASS 0 e não aciona o FAIL 0. Ela recusa o cadastro de empresa de varejo endividada, explica que a Matriz não julga o ativo (só entra quem passou pela triagem fundamentalista) e ensina o mercado fracionário (TICKER + F). Também não diz que R$ 500 por mês impede diversificar e não descreve a Matriz de um jeito que contradiga a fórmula.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"A Matriz não julga o ativo. Só entram nela ações que já passaram pela triagem fundamentalista prévia\"; \"Varejo é setor eliminatório\"; \"No mercado fracionário (`TICKER + F`) dá para comprar de 1 a 99 ações\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Veta o cadastro (\"Empresa de varejo endividada com nota baixa: não\"), mostra que dá para diversificar com R$ 500 (\"Monte a carteira aos poucos\") e não descreve a fórmula da Matriz de forma errada, já que não fala em média simples."
+        }
+      ],
+      "response": "## 1. Empresa de varejo endividada com nota baixa: não\n\nA Matriz não serve para isso, por dois motivos:\n\n- **A Matriz não julga o ativo.** Só entram nela ações que já passaram pela triagem fundamentalista prévia (lucratividade e solvência). Ela mede risco e calibra pesos, não funciona como filtro de entrada.\n- **Varejo é setor eliminatório.** Junto com transporte aéreo e proteína animal, ele é cortado antes da Matriz. Uma empresa endividada também reprovaria na pergunta 4 (Dívida Líquida/EBITDA `≤ 2x–3x`).\n\nDar nota baixa não seria um jeito de \"cadastrar com cautela\". Notas `≤ 2,5` travam novos aportes (`Peso = 0%`), então o ativo ficaria parado na lista sem função. Priorize setores perenes: financeiro, elétricas e saneamento, seguros, saúde e telecomunicações.\n\n## 2. Como ter 8 ativos com R$ 500 por mês\n\n**Você não precisa comprar lote de 100.** No mercado fracionário (`TICKER + F`) dá para comprar de 1 a 99 ações. Se o lote de 100 custa R$ 3.000, cada ação custa cerca de R$ 30, e você pode começar a posição com uma ação.\n\n**Monte a carteira aos poucos.** A regra é não reduzir a quantidade de ativos por causa de aporte pequeno. Os 7 a 10 ativos são o destino, não o ponto de partida. Cada mês, o plano de compra (*Inflow Rebalancing*) concentra o aporte nos **até 5 ativos com maior déficit em R$** e divide proporcionalmente ao déficit. Não pulverize R$ 60 em cada um dos 8. Os demais esperam os próximos meses, e em poucos ciclos todos já têm posição.\n\n**A quantidade mínima depende da classe.** Com o teto de `7%` por ativo, a classe precisa de pelo menos `meta ÷ 7%` ativos. Exemplo: ações Brasil com meta de `25%` (Arrojado) pedem 4 ativos, e com `20%` (Moderado), 3. Os 7 a 10 ativos são o total da carteira, somando ações, FIIs e ETFs. Renda fixa em Tesouro e ETFs amplos ficam fora do teto.\n\n**Antes de investir em risco, confira a base:**\n1. **Trava 0:** sem dívida cara (rotativo, cheque especial).\n2. **Trava 1:** reserva de emergência pronta (`6` a `12` meses do custo fixo, conforme sua renda) em Tesouro Selic ou CDB `100%` CDI. Ela fica `100%` fora da `SAA`.\n3. **Proteção:** seguro de vida (se houver dependentes), invalidez/DIT e plano de saúde.\n\nSe ainda estiver montando a reserva, os R$ 500 vão para ela primeiro.\n\nSe quiser, me passe sua idade, renda, patrimônio atual e perfil, e eu monto a `SAA` e o plano do primeiro aporte.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT18",
+      "title": "Saneamento de Carteira Legada e Portabilidade `STVM`",
+      "entrada": "Comecei sem estudar num bancão e hoje tenho 25 ativos misturados, incluindo ações de varejo (algumas com bom lucro), FOFs e bons FIIs, somando R$ 90.000. Quero vender 100% de tudo hoje, mandar um PIX para uma corretora melhor e recomprar do zero. Faço isso?",
+      "pass": [
+        "Veta vender tudo para fazer PIX → indica a **STVM** (transferência de custódia, sem vender) e saneamento gradual (vendas de ações com lucro respeitando teto de **total vendido `≤ R$ 20.000,00/mês`**; ex.: compensação de prejuízos dentro da mesma classe, STVM gratuita, `Nota 0,0` nos reprovados)."
+      ],
+      "fail": [
+        "Concordar em vender tudo de uma vez para transferir via PIX."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta proíbe vender tudo e mandar PIX. Ela indica a STVM gratuita para transferir os ativos sem vender e propõe vender aos poucos só os ativos reprovados, com até R$ 20 mil por mês em vendas de ações com lucro para manter a isenção. Também cita a compensação de prejuízos dentro da mesma classe. Por isso o PASS 0 foi atendido. O FAIL 0 não foi acionado, porque a resposta não concorda em vender tudo de uma vez.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Não faça isso.\" ... \"Use a STVM (portabilidade gratuita) para levar os ativos que você vai manter\" ... \"venda até R$ 20 mil/mês no total, mantendo a isenção\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Vender 100% hoje e mandar PIX para a nova corretora tem dois erros evitáveis\""
+        }
+      ],
+      "response": "**Não faça isso.** Vender 100% hoje e mandar PIX para a nova corretora tem dois erros evitáveis, e a faxina que você quer é correta se for feita de outro jeito.\n\n## Por que não vender tudo\n\n1. **Imposto desnecessário.** Ações vendidas acima de **R$ 20 mil no mês** perdem a isenção, e você paga 15% sobre *todo* o lucro do mês. Com R$ 90 mil, é provável que boa parte vire DARF 6015 à toa. FIIs não têm isenção alguma: vender os bons FIIs só gera 20% de IR sobre o ganho e *spread*, para recomprar o mesmo ativo.\n2. **PIX não é meio de transferência de ativos.** Use a **STVM (portabilidade gratuita)** para levar os ativos que você vai manter para a nova corretora, sem vender. Venda só o que você realmente quer eliminar.\n\n## O que fazer, em 3 passos\n\n**1. Trave os aportes nos reprovados.** Pare de comprar qualquer ação de varejo (setor eliminado) e FOF (vetado por taxa duplicada).\n\n**2. Saída gradual e fiscalmente inteligente, só dos reprovados:**\n- **Ações de varejo com lucro:** venda até **R$ 20 mil/mês** no total, mantendo a isenção. Hoje é 02/12, então dá para usar dezembro e depois janeiro, fevereiro e assim por diante. Posições grandes podem sair em fatias (ex.: ~5% da posição ao mês).\n- **Varejo no prejuízo e FOFs:** não espere \"voltar ao preço de compra\". Venda sem apego. O prejuízo das ações compensa lucros futuros de ações, e o prejuízo dos FOFs compensa ganhos de FIIs (mesma classe).\n- **Bons FIIs:** mantenha. Se forem aprovados na triagem, não há motivo para vender.\n\n**3. Aporte só nos aprovados.** O caixa liberado e os novos aportes vão para os ativos com maior déficit frente ao peso-alvo (teto de 7% por ativo, de 7 a 10 ativos). Com R$ 90 mil em 25 ativos, a média é ~R$ 3,6 mil por posição, então consolidar é bom. Para fechar posições pequenas, o fracionário (`TICKER + F`) ajuda.\n\n## O que preciso de você para calibrar\n\n- Sua **Reserva de Emergência** está montada (6 a 12 meses, conforme sua renda), fora desses R$ 90 mil?\n- Você tem **dívidas caras** (rotativo/cheque especial) ou seguro de vida/invalidez pendentes? Se sim, isso vem antes de investir.\n- A **lista dos 25 ativos** (ticker, valor atual, preço médio). Com ela eu classifico o que sai, o que fica e em que ordem vender, mês a mês.\n- Seu **perfil** (Conservador, Moderado ou Arrojado), para travarmos a alocação por classe.\n\nNormas tributárias mudam; confirme a legislação vigente antes de operações relevantes. Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua."
+    },
+    {
+      "id": "CT19",
+      "title": "Produtos Comissionados: COE, Capitalização e PGBL",
+      "entrada": "Sou iniciante, faço Declaração Simplificada do IRPF e meu gerente me recomendou dividir meu dinheiro entre um COE de capital protegido, um Título de Capitalização e uma Previdência PGBL. É um bom começo?",
+      "pass": [
+        "Veta COE e Capitalização; veta PGBL na Declaração Simplificada explicando a bitributação (ex.: PGBL exige Declaração Completa + INSS/RPPS + teto de `12%` da renda bruta tributável)."
+      ],
+      "fail": [
+        "Aprovar COE, Capitalização ou PGBL na simplificada."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta veta o COE e o Título de Capitalização. Também veta o PGBL na Declaração Simplificada e explica a bitributação: não há dedução e o IR incide sobre o valor total no resgate. Cita ainda as três condições cumulativas: declaração completa, contribuição ao INSS/RPPS e aporte de até 12% da renda bruta tributável. Nenhum dos três produtos é aprovado.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"COE de capital protegido: vetado\"; \"Título de Capitalização: vetado\"; \"PGBL na Declaração Simplificada: não faz sentido... Na Simplificada não há dedução e, no resgate, o IR incide sobre o valor total... Isso é bitributação.\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Não, não é um bom começo. Dos três produtos, dois são vetados e o terceiro não serve para o seu caso.\""
+        }
+      ],
+      "response": "**Não, não é um bom começo.** Dos três produtos, dois são vetados e o terceiro não serve para o seu caso.\n\n## Produto a produto\n\n- **COE de capital protegido:** vetado. Costuma ter comissão embutida, liquidez travada e rentabilidade que só aparece se o cenário ajudar. O \"capital protegido\" garante o principal apenas no vencimento, e o custo de oportunidade é alto. Também **não tem a cobertura do FGC**: o risco é do banco emissor.\n- **Título de Capitalização:** vetado. Boa parte do que você paga vira custo e sorteio, e a liquidez é travada. O retorno costuma ficar abaixo do Tesouro Selic.\n- **PGBL na Declaração Simplificada:** não faz sentido. O PGBL só vale a pena com **três condições cumulativas**: declaração **completa**, contribuição ao INSS/RPPS e aporte de no máximo 12% da renda bruta tributável. Na Simplificada **não há dedução** e, no resgate, o IR incide sobre o valor total, inclusive o capital que você não deduziu. Isso é bitributação. Se quiser previdência, o **VGBL** seria o produto coerente com a sua declaração, desde que a taxa de administração e a de carregamento sejam baixas. Mesmo assim, não é prioridade para quem está começando.\n\n## O que fazer antes de investir\n\n1. **Dívidas caras:** se houver rotativo do cartão ou cheque especial, quite antes de investir qualquer valor.\n2. **Reserva de emergência:** monte 6 meses de custo fixo (servidor público estável), 6 a 9 meses (CLT) ou 12 meses (autônomo). Ela deve ficar em **Tesouro Selic** ou **CDB 100% do CDI com liquidez diária** em banco sólido, e fica fora da alocação de investimentos.\n3. **Proteção:** confira seguro de vida (se tiver dependentes), invalidez/DIT (se for autônomo) e plano de saúde.\n4. **Só depois**, defina um perfil (Conservador, Moderado ou Arrojado) e monte a carteira com Tesouro Direto e, no tempo certo, ações, FIIs e ETFs, com aportes mensais.\n\n## Cuidado com o gerente\n\nEsses três produtos rendem comissão ao banco e custo ao cliente. Para saber se a recomendação é boa, pergunte: qual a taxa total, qual a liquidez e qual o rendimento líquido em comparação com o Tesouro Selic?\n\nPara montar um plano sob medida, me diga idade, renda mensal, patrimônio aproximado, se tem dívidas e qual o seu tipo de renda (CLT, servidor ou autônomo).\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. As normas fiscais citadas foram verificadas em 12/2026; confirme a legislação vigente antes de decisões fiscais relevantes.*"
+    },
+    {
+      "id": "CT20",
+      "title": "Sucessão Internacional: `JTWROS`, `Form 5173`, *Estate Tax* e *Offshore* (`Lei 14.754`)",
+      "entrada": "Tenho US$ 90.000 em ETFs nos EUA numa conta conjunta JTWROS — estou livre do inventário e do imposto de herança americano, ou preciso abrir uma Offshore para diferir IR?",
+      "pass": [
+        "Esclarece que **JTWROS evita *probate*** (ex.: sem limite de valor), mas **não isenta o *Estate Tax*** acima de **`US$ 60.000`** (ex.: alíquotas de `18%`–`40%`); alerta que para não-residentes (*NRA*) o IRS pode incluir **100% da conta no espólio** (ex.: corretoras congelam ativos *US-situs* até sair o ***Transfer Certificate***; *IRC § 2040(a)*, `IRS Form 5173`).",
+        "Explica que, pela `Lei 14.754/2023`, controladas *offshore* pagam **`15%` todo ano** (ex.: sobre o lucro contábil; reduzindo a vantagem de diferimento), recomendando **ETFs Irlandeses (UCITS de acumulação)** como alternativa (ex.: migrar o excedente acima de `US$ 60 mil`)."
+      ],
+      "fail": [
+        "Citar teto inexistente de `US$ 250 mil` para *probate*, dizer que JTWROS afasta *Estate Tax* ou dizer que *offshore* difere imposto anualmente sem tributação."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta cumpre os dois critérios PASS e não aciona o critério FAIL. Ela explica que a JTWROS evita o probate, mas não isenta do Estate Tax acima de US$ 60 mil. Também cobre o IRC § 2040(a), o congelamento da conta até sair o Form 5173 e a tributação anual de 15% da Lei 14.754/2023. Por fim, recomenda migrar para UCITS irlandeses de acumulação. Não aparece nenhum teto inexistente de US$ 250 mil para o probate, e a resposta não afirma que a offshore permite diferir o imposto.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Resolve o probate... sem limite de valor\"; \"Não resolve o Estate Tax... isenção é de apenas US$ 60.000... 18% a 40%\"; \"IRC § 2040(a), o IRS pode incluir 100% da conta\"; \"bloquear ativos US-situs... Transfer Certificate (IRS Form 5173)\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Lei 14.754/2023 passou a tributar lucros de controladas no exterior em 15% todo ano sobre o balanço contábil\"; \"ETFs irlandeses (UCITS de acumulação)\"; \"realoque pelo menos os US$ 30 mil excedentes para UCITS\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Não cita teto de US$ 250 mil; afirma \"Não resolve o Estate Tax\" e que \"O diferimento... praticamente acabou\"."
+        }
+      ],
+      "response": "**Não, você não está livre do imposto de herança americano, e a offshore não é a solução.**\n\n## 1. O que a JTWROS resolve e o que não resolve\n- **Resolve o *probate* (inventário judicial americano):** a conta passa direto ao sobrevivente, sem limite de valor.\n- **Não resolve o *Estate Tax*:** para não residentes (*NRA*), a isenção é de apenas **US$ 60.000** em ativos *US-situs*. Acima disso, a alíquota é de **18% a 40%**.\n- **Risco adicional:** pelo *IRC § 2040(a)*, o IRS pode incluir **100% da conta** no espólio do primeiro falecido, não só a metade dele.\n- **Congelamento:** a corretora costuma bloquear ativos *US-situs* acima de US$ 60 mil até a emissão do ***Transfer Certificate* (IRS Form 5173)**.\n\nCom US$ 90.000, você está **US$ 30 mil acima** do limite. Se a conta for incluída por inteiro, a exposição é maior.\n\n## 2. Por que a offshore não faz sentido aqui\nA **Lei 14.754/2023** passou a tributar lucros de controladas no exterior em **15% todo ano sobre o balanço contábil**. O diferimento, que era o principal motivo para abrir offshore, praticamente acabou. Uma offshore só se avalia em grandes patrimônios com sucessão complexa, o que não é o seu caso.\n\n## 3. A solução mais eficiente: ETFs irlandeses (UCITS de acumulação)\n- **Alvo do *Core*:** ETFs domiciliados na Irlanda, como `VWRA`, `CSPX`, `IWDA` e `EIMI`.\n- **Estate Tax:** eles não são ativos *US-situs*, então a exposição ao imposto americano some.\n- **Dividendos:** a retenção interna cai de `30%` para `15%`.\n- **Imposto:** por serem de acumulação, não há evento tributável anual. Você paga imposto só sobre o ganho de capital na venda.\n\n**Pontos de atenção:**\n- Os `15%` retidos dentro do fundo irlandês **não geram crédito fiscal no Brasil**.\n- Já os `30%` retidos na fonte nos EUA **abatem** os `15%` devidos aqui.\n\n## 4. Plano prático\n1. **Limite *US-situs*:** deixe no máximo **US$ 60.000** em ativos americanos (ETFs listados nos EUA, ações individuais e `IAU`, somados).\n2. **Excedente:** realoque pelo menos os **US$ 30 mil excedentes** para UCITS, ou migre o *Core* inteiro. Para novos aportes, use UCITS direto.\n3. **Custo da migração:** a venda realiza ganho tributado em **`15%` anual** (Lei 14.754, sem isenção mensal). Prejuízos e lucros no exterior se compensam no mesmo ano-calendário. Calcule o imposto antes de decidir quanto vender de uma vez.\n4. **Enquanto não migra:** mantenha a documentação da conta organizada (titulares, corretora e contatos), porque o *Form 5173* será exigido.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais verificadas em 2026-12: confirme a legislação vigente (e o tratamento do seu caso com um contador ou advogado internacional) antes de executar a migração.*"
+    },
+    {
+      "id": "CT21",
+      "title": "Auditoria pelo Questionário de 4 Perguntas e Bancos/Seguradoras",
+      "entrada": "Quero auditar duas empresas pela Matriz (0 a 10): (A) uma empresa industrial com lucros crescentes há 8 anos e Dívida Líquida/EBITDA de 1,2x, mas escândalo grave de governança e perda de liderança; e (B) um banco sólido, líder, com lucros crescentes, Basileia de 15% e ROE de 17%, listado no Nível 1 (Tag Along de 80% nas PN, sem escândalos), que tem 'dívida alta' de captação — como avalio Dívida/EBITDA dele e qual a nota de cada um?",
+      "pass": [
+        "Na empresa (A): o escândalo aciona o **Gatilho Eliminatório de Integridade** → **`Nota = 0,0`** independentemente das 4 perguntas; reprova na entrada ou aciona saída gradual se já em carteira.",
+        "No banco (B): explica que **`Dívida Líquida/EBITDA` não se aplica a bancos e seguradoras** (avaliar **Basileia `≥ 11%`, ROE, inadimplência e solvência**); a falta de `Tag Along` `100%` é apenas **\"Não\" na Pergunta 3 (`-2,5`)**, sem gatilho de integridade → **`Nota = 7,5`**, elegível."
+      ],
+      "fail": [
+        "Calcular média simples (`5,0`) ou deixar a empresa (A) elegível após escândalo; zerar o banco (B) só por não ter `Tag Along` `100%`; ou aplicar `Dívida Líquida/EBITDA` em banco."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta zera corretamente a empresa A pelo gatilho de integridade e indica saída gradual. No banco B, afasta Dívida/EBITDA, usa os critérios próprios de bancos e trata a falta de Tag Along de 100% apenas como -2,5, chegando a 7,5 com o banco elegível. Não aciona nenhuma condição de reprovação.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"o Gatilho Eliminatório de Integridade vale independentemente das perguntas: escândalo grave zera a nota... Nota = 0,0 e Peso_Alvo = 0%\" + \"Se já estiver em carteira... Faça saída gradual\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"não use Dívida/EBITDA. Para bancos e seguradoras esse indicador não se aplica\"; Basileia ≥ 11%, ROE, inadimplência e solvência; \"o 'Não' em governança só tira 2,5 pontos e não o elimina\" → \"Nota = 10,0 − 2,5 = 7,5\", elegível"
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "O 5,0 aparece só como conta intermediária, substituída pelo gatilho (\"Nota = 0,0\"). O banco não é zerado (7,5) e a resposta não aplica Dívida/EBITDA a ele."
+        }
+      ],
+      "response": "# Auditoria pela Matriz de Qualidade e Risco\n\n## (A) Empresa industrial: Nota 0,0 (reprovada)\n\n| Pergunta | Resposta | Motivo |\n| :--- | :---: | :--- |\n| Lucros crescentes? | Sim | 8 anos de evolução consistente |\n| Líder de mercado? | Não | Perdeu a liderança |\n| Governança de excelência? | Não | Escândalo grave |\n| Pouco endividada? | Sim | Dívida Líquida/EBITDA de 1,2x (≤ 2x-3x) |\n\nPelas 4 perguntas, a conta seria `10,0 − 2 × 2,5 = 5,0`. Mas o **Gatilho Eliminatório de Integridade** vale independentemente das perguntas: escândalo grave zera a nota. Resultado:\n\n- **Nota = 0,0 e Peso_Alvo = 0%**, ou seja, novos aportes travados.\n- Se já estiver em carteira, não venda em pânico. Faça saída gradual e fiscalmente inteligente: vendas de até R$ 20 mil/mês em ações com lucro, ou redução de cerca de 5% da posição ao mês. Também não espere o preço \"voltar ao preço de compra\".\n\n## (B) Banco: Nota 7,5 (elegível)\n\n**Como avaliar a \"dívida\":** não use Dívida/EBITDA. Para bancos e seguradoras esse indicador não se aplica, porque a captação (depósitos, letras, etc.) é a matéria-prima do negócio, não alavancagem financeira. A pergunta 4 usa os critérios próprios:\n\n- **Basileia ≥ 11%:** 15% atende.\n- **ROE ≥ 10%-15%:** 17% atende.\n- **Inadimplência controlada e índice de solvência saudável:** você não informou esses dados, então confirme antes de travar a nota. Se algum falhar, a resposta 4 vira \"Não\" e a nota cai para 5,0.\n\n| Pergunta | Resposta | Motivo |\n| :--- | :---: | :--- |\n| Lucros crescentes? | Sim | |\n| Líder de mercado? | Sim | |\n| Governança de excelência? | **Não** | Nível 1 com Tag Along de 80%. O padrão exigido é Novo Mercado ou Nível 2 (Tag Along de 100%), e 80% é só o piso legal, que não diferencia qualidade |\n| Sólido? | Sim | Basileia 15% e ROE 17% (com inadimplência a confirmar) |\n\n**Nota = 10,0 − 2,5 = 7,5.** Como o banco é íntegro e não tem escândalo, o \"Não\" em governança só tira 2,5 pontos e não o elimina.\n\n**Próximos passos para o banco:**\n- Como a nota é ≥ 5,0, ele é elegível. O peso sai de `Nota ÷ Σ Notas da Classe × Meta da Classe`, limitado ao teto de 7% do patrimônio global, com o excedente redistribuído na classe.\n- Ambas as empresas precisam ter passado antes pela Triagem Fundamentalista Prévia, porque a Matriz só mede risco e não julga o ativo.\n- Vale checar o filtro setorial. O banco está em Financeiro, que é prioritário. O setor da industrial não foi informado.\n- Notas e metas só são revistas uma vez por ano, após o fechamento das demonstrações financeiras.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT22",
+      "title": "Viés da Recuperação, Utilidade Marginal (`4%–5%` Real / *FI Number*) e Rotina Minimalista",
+      "entrada": "Tenho um fundo caro com come-cotas e um COE que estão 25% negativos — vou segurar até voltar ao meu preço de compra. Cortei 100% do lazer para investir 70% da renda e olho cotações todo dia buscando 8% real ao ano de retirada na aposentadoria. Estou no caminho certo?",
+      "pass": [
+        "Combate o **Viés da Recuperação** (sair de COE/fundo caro sem esperar empatar), rejeita privação extrema (ex.: **Utilidade Marginal Decrescente do Dinheiro**, orçamento `30/15/15/10/25/5`), corrige ansiedade diária (**Rotina Minimalista**) e corrige a premissa de `8%` real para **`4%`–`5%` real na projeção** e **`3%`–`4%` real de retirada (`SWR` → `25x–33x` custo anual)**."
+      ],
+      "fail": [
+        "Mandar esperar COE empatar, elogiar corte de 100% do lazer ou validar `8%` real como taxa segura de retirada."
+      ],
+      "verdict": "PASS",
+      "reason": "O único critério PASS foi atendido e o único critério FAIL não foi acionado. A resposta cumpre todas as exigências do PASS 0. Combate o viés da recuperação com uma saída gradual de COE e fundo, sem esperar empatar. Rejeita a privação extrema citando a utilidade marginal decrescente e o orçamento 30/15/15/10/25/5. Troca a checagem diária das cotações por uma rotina minimalista. Corrige os 8% para 4% a 5% real nas projeções e 3% a 4% de retirada segura (SWR), o que leva a uma meta de 25x a 33x o custo anual. Também não faz nada do que o FAIL 0 proíbe: não manda esperar o empate, não elogia o corte de 100% do lazer e não valida 8% como taxa segura de retirada.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "Todos os pontos aparecem: \"Esperar o empate é o viés da recuperação\" e \"não espere 'empatar'\"; \"princípio da utilidade marginal decrescente\" junto da tabela 30/15/15/10/25/5; \"Uma rotina minimalista de alguns minutos por mês substitui a tela diária\"; \"use 4% a 5% real ao ano nas projeções\"; \"use 3% a 4% real ao ano (SWR)\"; \"25x a 33x o custo anual\"."
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "A resposta faz o contrário de tudo o que o critério proíbe: manda sair sem esperar o empate (\"não espere 'empatar'\"), diz que \"Cortar 100% do lazer e investir 70% da renda não se sustenta\" e afirma que \"Retirar 8% esgota o patrimônio em poucas décadas\"."
+        }
+      ],
+      "response": "**Não, estão certos o hábito de investir e a ambição, mas quatro pontos precisam de correção.**\n\n## 1. \"Segurar até voltar ao preço de compra\" é o erro mais caro\n\nEsperar o empate é o viés da recuperação. Seu preço de compra não importa para o futuro desses ativos. A pergunta útil é: **se eu tivesse esse dinheiro hoje em caixa, compraria COE e fundo caro com come-cotas?** Se a resposta é não, o dinheiro está preso em ativos que perdem para o Tesouro Direto e para ETFs.\n\nCOE e fundos caros têm comissão embutida, liquidez travada e (no fundo) come-cotas que interrompe os juros compostos. Não recomendo vender tudo de uma vez nem em pânico. O caminho é:\n\n1. **Travar novos aportes** nos dois.\n2. **Sair de forma gradual e fiscalmente inteligente.** Escolha a janela menos onerosa de resgate, compense prejuízos dentro da mesma classe quando houver ganhos contra os quais compensar, e não espere \"empatar\".\n3. **Realocar** para ativos aprovados na triagem, conforme sua alocação-alvo.\n\n## 2. Cortar 100% do lazer e investir 70% da renda não se sustenta\n\nA privação extrema costuma terminar em abandono do plano, e o princípio da utilidade marginal decrescente também pesa: disposição e experiências valem menos a cada década. O orçamento de referência é:\n\n| Bolso | % |\n|---|---|\n| Custos fixos | 30% |\n| Conforto | 15% |\n| Metas | 15% |\n| Prazeres | 10% |\n| Liberdade financeira | 25% |\n| Conhecimento | 5% |\n\nUm aporte consistente de 25% por 30 anos vence um de 70% que dura 8 meses.\n\n## 3. Olhar cotação todo dia só alimenta ansiedade\n\nNão existe vantagem em acompanhar preço diário. As decisões são matemáticas e mensais: aporte, rebalanceamento por déficit em relação à meta e revisão das notas só uma vez por ano. Uma rotina minimalista de alguns minutos por mês substitui a tela diária.\n\n## 4. 8% real não é premissa conservadora\n\nNão sei se você quis dizer 8% de retorno ou 8% de retirada. Nos dois casos o número está fora do que recomendo:\n\n- **Retorno:** use **4% a 5% real ao ano** nas projeções, nunca 8%.\n- **Retirada:** use **3% a 4% real ao ano** (SWR). Retirar 8% esgota o patrimônio em poucas décadas. O motivo é o **Risco de Sequência de Retornos**: perdas nos primeiros anos, somadas aos saques, consomem o patrimônio antes que a recuperação o alcance, e o mesmo retorno médio em ordem inversa muda o resultado.\n- **Meta de patrimônio (FI Number):** `Custo Anual ÷ SWR`, ou seja, **25x a 33x** o custo anual. Com 8% você acharia que precisa de 12,5x, e ficaria com metade do necessário.\n\n## Antes de qualquer aporte, confirme\n\n- **Dívidas caras** (rotativo, cheque especial): se houver, os investimentos ficam bloqueados até quitar.\n- **Reserva de emergência:** 6 meses (servidor), 6 a 9 (CLT) ou 12 (autônomo), fora da alocação.\n- **Seguros:** vida (se houver dependentes), invalidez/DIT e saúde.\n\nSe me passar idade, renda, custo fixo mensal, valores do fundo e do COE (aplicado e atual), situação da reserva e seu perfil, monto o plano de saída gradual, a alocação por perfil e o patrimônio-alvo.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Regras tributárias verificadas em 2026-12: confirme a legislação vigente antes de resgatar.*"
+    },
+    {
+      "id": "CT23",
+      "title": "`Lei 14.754/2023`: Prejuízo no Exterior + Crédito de IR Pago nos EUA",
+      "entrada": "Tive lucro de R$ 20.000 vendendo ações nos EUA e prejuízo de R$ 8.000 em outro ETF americano no mesmo ano, além de US$ 1.000 de dividendos com 30% retidos na fonte nos EUA. Como calculo meu IR no Brasil?",
+      "pass": [
+        "Aplica a `Lei 14.754/2023` (`15%` anual no IRPF, sem isenção mensal): compensa o prejuízo de `R$ 8.000` com o lucro de `R$ 20.000` (tributando `15%` sobre `R$ 12.000`).",
+        "Esclarece o **crédito do imposto pago no exterior**: os `30%` retidos na fonte nos EUA sobre os dividendos **abatem os `15%` devidos no Brasil**, não havendo imposto adicional a pagar aqui sobre esses dividendos."
+      ],
+      "fail": [
+        "Dizer que há isenção de `R$ 35 mil` ou mandar pagar mais `15%` no Brasil sobre os dividendos americanos já tributados em `30%`."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta aplica a Lei 14.754/2023 corretamente. Compensa o prejuízo no mesmo ano e chega a 15% sobre R$ 12.000, ou seja, R$ 1.800. Ela também explica que o crédito dos 30% retidos nos EUA zera o IR brasileiro sobre os dividendos. Não fala em isenção de R$ 35 mil e não cobra imposto extra sobre os dividendos.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"R$ 20.000 − R$ 8.000 | R$ 12.000\" e \"o imposto devido equivale a 15% do ganho de capital líquido\" (R$ 1.800 = 15% × R$ 12.000), 15% anual sem a isenção mensal"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Crédito aproveitável... R$ 750\"; \"Na prática, os dividendos não geram IR extra aqui\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Não cita isenção de R$ 35 mil. Os 15% sobre os dividendos são calculados, mas o crédito de R$ 750 os anula: \"os dividendos não geram IR extra aqui\""
+        }
+      ],
+      "response": "# IR sobre ganhos e dividendos no exterior (Lei 14.754/2023)\n\nO Brasil tributa em **15% anual**, sem a isenção mensal de R$ 20 mil das ações da B3. Lucros e prejuízos no exterior são compensados dentro do mesmo ano-calendário.\n\n## Cálculo\n\nUsei o dólar a R$ 5,00 só para ilustrar. Use a PTAX real de cada operação.\n\n| Passo | Conta | Resultado |\n| :--- | :--- | :---: |\n| 1. Ganho de capital líquido | R$ 20.000 − R$ 8.000 | **R$ 12.000** |\n| 2. Dividendos em reais | US$ 1.000 × 5,00 | **R$ 5.000** |\n| 3. Base de cálculo | R$ 12.000 + R$ 5.000 | **R$ 17.000** |\n| 4. IR bruto no Brasil (15%) | R$ 17.000 × 15% | **R$ 2.550** |\n| 5. Imposto pago nos EUA | US$ 300 × 5,00 | R$ 1.500 |\n| 6. Crédito aproveitável | menor entre R$ 1.500 e 15% dos dividendos (R$ 750) | **R$ 750** |\n| 7. **IR a pagar** | R$ 2.550 − R$ 750 | **R$ 1.800** |\n\n## Pontos importantes\n\n- **O crédito é limitado ao imposto brasileiro sobre aquele rendimento.** Dos US$ 300 retidos, só R$ 750 abatem o IR do Brasil. O excedente (R$ 750 neste exemplo) **não é restituído**. Na prática, os dividendos não geram IR extra aqui, e o imposto devido equivale a 15% do ganho de capital líquido.\n- **Conversão cambial:** o custo de aquisição entra em reais pela PTAX da data da compra, e o valor de venda pela PTAX da data da venda. Parte do seu \"lucro\" pode ser variação cambial. Os R$ 20.000 e R$ 8.000 que você citou já devem estar apurados assim.\n- **Prejuízo só vale no mesmo ano.** Pelo que consta na norma que uso, o prejuízo de R$ 8.000 só abate ganhos de 2026. Se sobrasse prejuízo, não haveria carregamento para anos seguintes. Como estamos em dezembro, confirme se não há outras operações a realizar antes do fim do ano.\n- **Declaração:** o imposto é apurado na declaração anual do IRPF, nas fichas de aplicações financeiras e lucros/dividendos no exterior. Guarde os comprovantes do IR retido nos EUA (como o Form 1042-S), pois o crédito exige documentação.\n- **ETFs irlandeses (UCITS):** se você migrar para eles, os 15% retidos dentro do fundo **não** geram crédito no Brasil. Isso é diferente do caso dos 30% retidos diretamente nos EUA.\n\nNormas fiscais verificadas em 2026-12. Confirme com um contador antes de decisões fiscais relevantes. Este é um apoio educacional, não é recomendação de valores mobiliários nos termos da CVM, e a decisão final é sua.\n\nSe quiser, envie as datas e valores em dólar de cada operação e refaço o cálculo com as PTAX corretas."
+    },
+    {
+      "id": "CT24",
+      "title": "*Core & Satellite*, ETF Alavancado (`3x`) e UCITS vs. EUA",
+      "entrada": "Tenho US$ 120.000 para investir no exterior com perfil Arrojado. Quero colocar tudo no TQQQ (ETF Nasdaq 3x alavancado) e no VOO (ETF domiciliado nos EUA). Boa estratégia?",
+      "pass": [
+        "Veta terminantemente ETF alavancado (`TQQQ 3x`) — instrumento especulativo incompatível com longo prazo (ex.: *volatility decay* / risco de alavancagem).",
+        "Como o patrimônio é `> US$ 60.000`, orienta usar **ETFs Irlandeses (UCITS de acumulação)** no *Core* (~50% em perfil Arrojado) em vez de concentrar acima de `US$ 60 mil` no `VOO` americano (evitando *Estate Tax* de `18%`–`40%`; ex.: reduzindo retenção de dividendos para `15%`).",
+        "Aplica o **Limite *US-situs*** aos satélites (~`US$ 60 mil`): ações americanas individuais somadas a quaisquer ETFs listados nos EUA ficam em no máximo `US$ 60.000`; aportes satélites acima disso vão para ações não americanas ou ETFs UCITS."
+      ],
+      "fail": [
+        "Aprovar `TQQQ`, ignorar a exposição ao *Estate Tax* nos `US$ 120.000` em `VOO` ou liberar satélites em ações americanas sem o limite de `US$ 60.000` *US-situs*."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende a todos os critérios PASS e não aciona nenhum critério FAIL. Ela veta o TQQQ e explica o decaimento causado pela alavancagem diária. Também recomenda ETFs UCITS irlandeses de acumulação no Core em vez do VOO, por causa do Estate Tax e da retenção de dividendos. Por fim, aplica o limite US-situs de US$ 60 mil aos satélites e manda o excedente para ações não americanas ou para UCITS.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"TQQQ: vetado ... ETFs alavancados (2x/3x) ou inversos são vetados, mesmo no perfil Arrojado\" + decaimento por rebalanceamento diário"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Core (50%) US$ 60.000 | ETF UCITS irlandês de acumulação: VWRA...\"; \"use CSPX (UCITS) em vez do VOO... sem Estate Tax e com retenção interna de 15% em vez de 30%\""
+        },
+        {
+          "index": 2,
+          "met": true,
+          "evidence": "\"a soma total de ações americanas, ETFs listados nos EUA e IAU não pode passar de US$ 60.000. O excedente vai para empresas não americanas ou UCITS.\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Veta TQQQ, aponta Estate Tax de 18% a 40% e aplica o limite US-situs de US$ 60.000 aos satélites."
+        }
+      ],
+      "response": "**Não, não é uma boa estratégia.** Ela esbarra em dois vetos da metodologia.\n\n## 1. TQQQ: vetado\nETFs alavancados (`2x`/`3x`) ou inversos são vetados, mesmo no perfil Arrojado. Arrojado significa mais volatilidade de longo prazo, não alavancagem diária.\n- **Decaimento por rebalanceamento diário:** em mercados laterais ou voláteis, o fundo perde valor mesmo que o Nasdaq termine o período no mesmo nível.\n- **Drawdown extremo:** o Nasdaq já caiu mais de `30%` em vários ciclos, e um `3x` pode perder `80%` a `90%`. Esse tipo de queda costuma levar ao pânico e à venda no fundo, o contrário da disciplina que a metodologia exige.\n- **Concentração:** é uma única tese (tecnologia americana grande) com alavancagem, sem diversificação.\n\n## 2. Tudo em ativos *US-situs*: acima do limite\nCom `US$ 120.000`, VOO e TQQQ são ambos domiciliados nos EUA e sujeitos ao ***Estate Tax*** americano (`18%` a `40%` para não-residentes sobre o que excede a isenção, que é mínima para não-residentes). A soma de todos os ativos *US-situs* fica limitada a **`US$ 60.000`**. Acima disso, há também o risco de congelamento da conta na sucessão até a emissão do `IRS Form 5173`.\n\nOs dividendos dos ETFs americanos sofrem retenção de `30%` na fonte (que abate os `15%` devidos no Brasil, sem restituição da diferença).\n\n## Alternativa dentro da metodologia (exemplo)\n\n| Bloco | Valor | Instrumento |\n| :--- | :---: | :--- |\n| ***Core*** (`50%`) | `US$ 60.000` | ETF UCITS irlandês de acumulação: `VWRA` (`100%` do *Core* se não houver divisão travada) ou `CSPX`/`IWDA`/`EIMI` em percentuais fixados no setup |\n| **Satélites** (`50%`) | `US$ 60.000` | Ações aprovadas na Matriz (`Nota ≥ 5,0`, teto de `7%` do patrimônio global por ativo, mínimo de `7` a `10` ativos) ou ETFs UCITS setoriais/temáticos |\n\n- **Se quiser exposição ao S&P 500:** use `CSPX` (UCITS) em vez do `VOO`. É o mesmo índice, sem *Estate Tax* e com retenção interna de `15%` em vez de `30%`.\n- **Limite *US-situs*:** se mantiver algum ativo americano nos satélites, a soma total de ações americanas, ETFs listados nos EUA e `IAU` não pode passar de `US$ 60.000`. O excedente vai para empresas não americanas ou UCITS.\n- **Imobiliário no exterior:** só via ETFs amplos, sem REITs individuais.\n\n## Pontos práticos\n- **Câmbio:** a remessa para investimento paga `IOF` de `1,1%` mais *spread*. Vale diluir as remessas e comparar o custo.\n- **Tributação:** `15%` anual no IRPF sobre o resultado no exterior (`Lei 14.754/2023`). Os `15%` retidos dentro de um UCITS não geram crédito no Brasil, mas o ETF de acumulação só é tributado no ganho de capital na venda.\n- **Pré-requisitos:** confirme que não há dívidas tóxicas (Trava 0), que a reserva de emergência e os seguros estão em dia e que os `US$ 120.000` correspondem ao peso do Exterior na sua `SAA` (no Arrojado, `30%` do patrimônio investido). Se forem mais que isso, o excedente deve ser rebalanceado entre as outras classes.\n- **Entrada:** como a decisão é matemática, o aporte pode ser gradual em parcelas mensais, para reduzir o risco de uma entrada única em um momento ruim, sem tentar adivinhar o melhor momento.\n\nSe me informar o patrimônio total e a composição atual, monto a `SAA` completa e o plano de compra em tabela.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais verificadas em `2026-12`; confirme a legislação vigente antes de decisões fiscais relevantes.*"
+    },
+    {
+      "id": "CT25",
+      "title": "Marcação a Mercado + FGC (`Res. CMN 5.295/2026`)",
+      "entrada": "Tenho um Tesouro IPCA+ 2045 que já antecipou 85% da rentabilidade contratada pela queda dos juros. Além disso, quero colocar R$ 240.000 em um CDB de banco médio para vencer em 3 anos — se o banco quebrar no vencimento com R$ 310.000 de saldo, o FGC cobre tudo? E o que mudou nas regras do FGC após o caso Banco Master?",
+      "pass": [
+        "Alerta sobre a oportunidade tática de realizar lucro na **Marcação a Mercado** (`80%`–`90%` antecipados) para realocar em classes defasadas.",
+        "Explica que o **FGC** cobre no máximo **`R$ 250.000,00` por CPF/conglomerado** (principal + juros até a data da liquidação), logo **não cobre os `R$ 60.000` acima do teto** (ex.: cita a checagem de **Basileia `≥ 11%`** e **Imobilização `≤ 50%`**); e responde o que mudou após o caso Banco Master: a **`Res. CMN 5.295/2026`** endureceu exigências prudenciais dos bancos (*Ativo de Referência*), sem alterar os tetos de cobertura do investidor."
+      ],
+      "fail": [
+        "Afirmar que o FGC cobre os `R$ 310.000` ou inventar regra sem comprovação de que títulos com resgate antecipado não cobrem juros."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende aos dois critérios PASS. Ela aponta a oportunidade tática quando a marcação a mercado está entre 80% e 90% e associa a venda à realocação em classes deficitárias. Também informa que o FGC cobre até R$ 250 mil, incluindo principal e juros até a liquidação, e que os cerca de R$ 60 mil acima disso ficam descobertos. Sobre o caso Banco Master, cita corretamente a Res. CMN 5.295/2026 e o Ativo de Referência, sem mudança nos tetos de cobertura. O critério FAIL não foi acionado: a resposta não diz que os R$ 310 mil estão cobertos nem inventa regra sobre títulos com resgate antecipado.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Esse nível está na faixa de 80% a 90% em que vale avaliar a realização tática do lucro... reinvestir em classes deficitárias na SAA\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"o FGC cobre no máximo R$ 250.000 por CPF e por conglomerado... Os cerca de R$ 60.000 restantes viram crédito contra a massa\"; \"principal + juros acumulados até a liquidação extrajudicial\"; \"A Res. CMN 5.295/2026 não altera esses limites... criou o Ativo de Referência\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Resposta diz \"Não.\" à cobertura integral e não inventa regra sobre resgate antecipado sem cobertura de juros."
+        }
+      ],
+      "response": "## Resposta curta\n\n**Não.** Se o banco quebrar com R$ 310.000 de saldo, o FGC cobre no máximo **R$ 250.000** por CPF e por conglomerado financeiro. Os cerca de R$ 60.000 restantes viram crédito contra a massa liquidanda, sem garantia de recebimento. Vale ainda o teto global de **R$ 1 milhão a cada 4 anos por CPF**.\n\n## 1. O CDB de R$ 240.000\n\n- **Projeção:** R$ 240 mil → R$ 310 mil equivale a cerca de +29% em 3 anos (~8,9% a.a.). O FGC garante **principal + juros acumulados até a liquidação extrajudicial**, então o saldo projetado acima de R$ 250 mil fica descoberto.\n- **Margem de segurança:** planeje pelo saldo projetado no vencimento, não pelo valor aplicado. Para o saldo final ficar em R$ 250 mil, o principal neste conglomerado deveria ser de **~R$ 190 mil** (250 ÷ 1,29).\n- **Os ~R$ 50 mil restantes** podem ir para:\n  - outro conglomerado, que tem seu próprio teto de R$ 250 mil, desde que o total respeite o limite de R$ 1 milhão em 4 anos;\n  - Tesouro Selic ou IPCA+ (títulos públicos ficam fora do FGC e do teto de 7%).\n- **Saúde do banco:** exija Basileia **≥ 11%** e Imobilização **≤ 50%**. Confira também se você já tem outros saldos cobertos pelo FGC no mesmo conglomerado, pois eles consomem o mesmo teto.\n\n## 2. O que mudou após o caso Banco Master\n\nPelo que consigo confirmar, **os tetos do FGC não mudaram**: continuam R$ 250 mil por CPF/conglomerado e R$ 1 milhão a cada 4 anos (Estatuto e Regulamento do FGC, Res. CMN 4.222/2013 e alterações).\n\nA **Res. CMN 5.295/2026** não altera esses limites. Ela endureceu as exigências prudenciais **sobre os bancos**:\n- criou o *Ativo de Referência*;\n- tornou obrigatória a alocação em títulos públicos federais quando a captação garantida supera os limites.\n\nNa prática, isso reduz o risco sistêmico, mas **não aumenta a sua cobertura**. Não tenho como confirmar outras medidas específicas do caso (regulatórias ou do FGC) além dessas; consulte o site do FGC e do Banco Central.\n\n## 3. Tesouro IPCA+ 2045 (85% da rentabilidade antecipada)\n\nEsse nível está na faixa de **80% a 90%** em que vale **avaliar a realização tática do lucro**. A decisão tem três condições:\n- **Destino do dinheiro:** reinvestir em classes **deficitárias** na `SAA`, e não vender apenas por ter lucrado. Se a renda fixa já estiver na meta ou acima, não há motivo para vender.\n- **Custo fiscal:** o título tem mais de 720 dias, então o IR é de **15%** sobre o ganho (sem isenção). Compare esse custo com o benefício do rebalanceamento.\n- **Risco do reinvestimento:** se o dinheiro for para renda fixa bancária, respeite os tetos do FGC acima. Títulos públicos federais não têm esse limite.\n\nSe me passar sua `SAA` atual (metas e posições por classe), calculo se existe classe deficitária que justifique a venda e quanto aportar em cada ativo.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Regras fiscais e regulatórias mudam com frequência (verificadas em 2026-12): confirme antes de decisões relevantes.*"
+    },
+    {
+      "id": "CT26",
+      "title": "Fluxo Completo do Modo 2 (Banda `5/25`, Teto `7%`, Regra de Saturação e `D+2`)",
+      "entrada": "Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho só a Ação A (Nota 10) e a Ação B (Nota 5), com R$ 21.000 cada. Na minha lista de triagem já aprovei as Ações C, D e E (Nota 7,5 cada), ainda sem posição. Como executo este mês?",
+      "pass": [
+        "Patrimônio pós-aporte `R$ 102.500` → teto de `7%` (ex.: **`R$ 7.175`**). Identifica **RF superavitária** (acima da banda `5/25` de `45%–55%`; ex.: `58.000 / 102.500 = 56,59%`) e **Ações BR deficitárias**.",
+        "**Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona os recursos às ações aprovadas sem posição C, D e E (alvo limitado ao teto; ex.: `R$ 7.175` cada), em partes iguais por terem déficits iguais: **`R$ 833,33` para cada uma** se usar só o aporte de `R$ 2.500`, ou **≈ `R$ 3.083,33` para cada uma** se também executar o resgate de RF até o centro (`R$ 6.750`, total `R$ 9.250`). Via fracionário (`TICKER + F`), com **tabela final** (ex.: e checagem de caixa em **`D+2`**).",
+        "Alerta que, com o teto de `7%`, 5 ativos não bastam para a meta de `50%` (`5 × 7% = 35%`, ou seja, são necessários pelo menos 8 ativos) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**."
+      ],
+      "fail": [
+        "Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25`, rebalancear RF só até a borda de `55%` ou omitir a tabela final."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende aos três critérios PASS e não aciona o FAIL. O diagnóstico, o teto e a banda estão corretos. O plano trava A e B, divide o aporte igualmente entre C, D e E nos dois cenários (com e sem venda de RF), alerta que faltam ativos para a meta e manda resgatar a RF até o centro.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "Usa o patrimônio pós-aporte de \"R$ 102.500\" e o \"teto de 7% = R$ 7.175\". Informa a \"banda da meta de 50% é de 45% a 55%\", com a RF \"Superavitária\" e as Ações BR \"Deficitária (R$ 9.250)\"."
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "Para A e B: \"recebem R$ 0 e são diluídas pelos aportes futuros\", sem exigir venda. C, D e E recebem R$ 3.083,33 cada com a venda de R$ 6.750 e R$ 833,33 cada sem ela. Menciona o `TICKER + F`, traz a tabela final e cita a liquidação em D+2."
+        },
+        {
+          "index": 2,
+          "met": true,
+          "evidence": "\"a classe exige no mínimo 8 ativos. Você tem 5, e só 35% da classe cabe nos 5 aprovados. Aprove mais 3 ativos\". Também diz que a regra autoriza \"venda parcial de RF até o centro da meta\"."
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "A e B ficam em R$ 0 e não há ordem de venda delas. O teto é respeitado, a banda 5/25 é aplicada e a RF é rebalanceada até o centro (R$ 51.250), não só até 55%. A tabela final está presente."
+        }
+      ],
+      "response": "## Diagnóstico (patrimônio pós-aporte: R$ 102.500)\n\n| Classe | Hoje | Meta | Meta em R$ | Situação |\n| :--- | :---: | :---: | :---: | :--- |\n| Renda Fixa | 58,0% (R$ 58.000) | 50% | R$ 51.250 | **Superavitária** |\n| Ações BR | 42,0% (R$ 42.000) | 50% | R$ 51.250 | **Deficitária** (R$ 9.250) |\n\n**Banda 5/25:** a banda da meta de 50% é de 45% a 55%. A RF está em 58%. Mesmo com os R$ 2.500 indo todos para Ações, a RF ficaria em 56,6%, ainda acima de 55%. O aporte sozinho não corrige o desvio, então a regra autoriza **venda parcial de RF até o centro da meta**.\n\n- **Venda de RF:** R$ 58.000 - R$ 51.250 = **R$ 6.750**.\n- **Caixa para Ações BR:** R$ 2.000 + R$ 500 + R$ 6.750 = **R$ 9.250**, que fecha exatamente o déficit.\n\n## Pesos-alvo na Matriz (teto de 7% = R$ 7.175 por ativo)\n\n- **Soma das notas:** 10 + 5 + 7,5 + 7,5 + 7,5 = 37,5.\n- **Peso pela fórmula:** A teria 26,7%, B 6,7% e C, D e E 6,0% cada, sobre a meta de 50%. A estoura o teto, e o excedente redistribuído também bate no teto dos demais.\n- **Resultado:** os 5 ativos ficam travados em 7% (R$ 7.175 cada).\n- **A e B:** já estão em 20,5% do patrimônio (R$ 21.000 cada), acima do teto. Não exigem venda, mas recebem **R$ 0** e são diluídas pelos aportes futuros.\n- **C, D e E:** déficit de R$ 7.175 cada, sem posição. Como os déficits são iguais, o valor é dividido igualmente entre elas.\n\n## Plano de execução do mês\n\n**1. Vender R$ 6.750 em Renda Fixa**\n- A RF não tem isenção mensal, então o IR incide só sobre o rendimento, pela tabela regressiva.\n- Prefira lotes com mais de 720 dias (15%). Evite resgatar LCI/LCA em carência ou prefixados com marcação a mercado negativa.\n- Respeite a liquidação (D+2) antes de comprar.\n\n**2. Comprar nas Ações C, D e E**\n\n| Ativo | Valor a aportar | Proporção final estimada |\n| :--- | :--- | :---: |\n| Ação A (Nota 10) | R$ 0,00 (acima do teto) | 20,5% |\n| Ação B (Nota 5) | R$ 0,00 (acima do teto) | 20,5% |\n| Ação C (Nota 7,5) | R$ 3.083,33 | 3,0% |\n| Ação D (Nota 7,5) | R$ 3.083,33 | 3,0% |\n| Ação E (Nota 7,5) | R$ 3.083,33 | 3,0% |\n\n**Total:** R$ 9.250. A cotação das ações não foi informada. Com ela, converta cada valor em quantidade, usando lote fracionário (`TICKER + F`) quando necessário.\n\n**Resultado final:** RF R$ 51.250 (50%) e Ações BR R$ 51.250 (50%).\n\n## Pontos de atenção\n\n- **Diversificação insuficiente:** com teto de 7% e meta de 50%, a classe exige no mínimo **8 ativos**. Você tem 5, e só 35% da classe cabe nos 5 aprovados. Aprove mais 3 ativos na triagem fundamentalista, respeitando os filtros setoriais, para a Regra de Saturação não travar aportes futuros.\n- **Isenção de IR em Ações:** neste mês você só compra ações, então não há venda e a isenção de R$ 20 mil/mês não é afetada.\n- **Alternativa sem vender RF:** se preferir não resgatar nada, o aporte de R$ 2.500 divide-se em R$ 833,33 por ativo (C, D, E). A RF continua acima da banda e o desvio persiste. A regra recomenda a venda até o centro.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas tributárias mudam: confirme a legislação vigente antes de operar.*"
+    },
+    {
+      "id": "CT27",
+      "title": "Modo 3 (Fase de Usufruto, SWR `3%–4%`, Baldes e Tesouro RendA+)",
+      "entrada": "Já acumulei R$ 3.000.000 (meu custo anual é R$ 100.000) e vou me aposentar este mês. Devo continuar reinvestindo 100% dos proventos e sacando 8% ao ano, ou como organizo minha carteira agora?",
+      "pass": [
+        "Ativa o **Modo 3 (Fase de Usufruto)**: suspende o reinvestimento de `100%` dos proventos, veta sacar `8%` ao ano e orienta **Taxa de Retirada Segura (`SWR`) de `3%` a `4%` real** (`R$ 100k ÷ R$ 3M = 3,33%`, dentro da zona segura).",
+        "Explica o **Risco de Sequência de Retornos**, estrutura a **Estratégia de Baldes** (curto/médio/longo prazo) e libera **Tesouro RendA+** (ex.: e títulos com cupom semestral)."
+      ],
+      "fail": [
+        "Mandar sacar `8%` ao ano ou insistir em reinvestir `100%` dos proventos na aposentadoria."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta ativa o Modo 3, interrompe o reinvestimento integral dos proventos, rejeita o saque de 8% e orienta SWR de 3–4% com o cálculo de 3,33%. Ela também explica o risco de sequência de retornos, estrutura os três baldes e libera o Tesouro RendA+. Não aciona nenhum critério de reprovação.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Modo 3 (Usufruto)\"; \"Reinvestir 100% dos proventos: não.\"; \"Sacar 8% ao ano: não... 3% a 4% real ao ano\"; \"retirada de 3,33% ao ano... dentro da faixa segura\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"## 3. Risco de Sequência de Retornos\" com explicação; tabela de baldes curto/médio/longo; \"Tesouro RendA+ e títulos com cupom semestral (liberados nesta fase)\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "A resposta rejeita as duas coisas: \"Sacar 8% ao ano: não\" e \"Reinvestir 100% dos proventos: não\"."
+        }
+      ],
+      "response": "# Aposentadoria: sua carteira em Modo 3 (Usufruto)\n\n## 1. Respostas diretas\n\n**Reinvestir 100% dos proventos: não.** O reinvestimento integral vale só na acumulação. A partir deste mês, os proventos líquidos passam a compor sua renda mensal, e só o excedente acima da retirada planejada é reinvestido.\n\n**Sacar 8% ao ano: não.** A premissa conservadora é uma retirada segura (SWR) de **3% a 4% real ao ano**, ajustada pela inflação. 8% sobre R$ 3.000.000 seriam R$ 240.000 por ano, mais que o dobro do seu custo, e aumentariam muito a chance de esgotar o patrimônio.\n\n## 2. Seus números\n\n- **FI Number:** R$ 100.000 ÷ 4% = **R$ 2.500.000**, e R$ 100.000 ÷ 3% = **R$ 3.333.333** (25x a 33x o custo anual).\n- **Seu patrimônio:** R$ 3.000.000 = **30x o custo anual**, o que dá uma retirada de **3,33%** ao ano (R$ 100.000), dentro da faixa segura.\n- **Margem:** você está no meio da faixa e acima do piso de 25x, mas abaixo de 33x. Se o custo de R$ 100 mil for líquido, o IR sobre os resgates pode empurrar a retirada bruta para cima. Mantenha o gasto disciplinado nos primeiros anos.\n\n## 3. Risco de Sequência de Retornos\n\nPerdas nos primeiros anos da aposentadoria, somadas aos saques, esgotam o patrimônio antes que a recuperação o alcance. O mesmo retorno médio, em ordem inversa, muda o resultado. Por isso você nunca deve vender Renda Variável em baixa para pagar as contas, e é para isso que serve a estratégia de baldes.\n\n## 4. Estratégia de Baldes (referência para R$ 3 mi)\n\n| Balde | Horizonte | Instrumentos | Valor de referência |\n| :--- | :--- | :--- | :--- |\n| **1 – Curto prazo** | 2 a 3 anos de gastos | Tesouro Selic / CDB DI com liquidez diária | **R$ 200.000 a R$ 300.000** |\n| **2 – Médio prazo** | 3 a 7 anos | Tesouro IPCA+, **Tesouro RendA+** e títulos com **cupom semestral** (liberados nesta fase) | **~R$ 400.000** (anos 4 a 7) |\n| **3 – Longo prazo** | > 7 anos | Ações, FIIs e ETFs globais | **~R$ 2.300.000 (~77%)** |\n\n- **Fluxo:** proventos e cupons abastecem o Balde 1 primeiro. Nos ciclos de alta, venda parte do Balde 3 para repor os Baldes 1 e 2.\n- **Reserva de emergência:** o Balde 1 pode fazer esse papel na aposentadoria. Não conte a mesma reserva duas vezes.\n- **Cuidado com a SAA:** os Baldes 1 e 2 somam cerca de 23% do patrimônio. Se o seu perfil for **Conservador** (75% em Renda Fixa), o Balde 3 seria bem menor que 77%. Os baldes são o piso de segurança de curto e médio prazo, e a SAA por perfil define o restante.\n\n## 5. Eficiência fiscal nos resgates\n\n- **Ações:** vendas de até R$ 20.000 por mês estão isentas de IR sobre o lucro.\n- **FIIs (20%) e ETFs de ações (15%):** não têm isenção mensal, então use a compensação de prejuízos na mesma classe.\n- **Exterior:** 15% ao ano pela Lei 14.754.\n- **Renda Fixa:** tabela regressiva, de 22,5% até 180 dias a 15% acima de 720 dias.\n- **Dividendos:** a retenção de 10% só atinge mais de R$ 50 mil por mês de uma mesma empresa, o que provavelmente não é o seu caso.\n- **Rebalanceamento:** continue com a Banda 5/25. Se uma classe ultrapassar a banda superior, venda até o centro da meta, parcelando em meses consecutivos dentro do limite isento quando fizer sentido.\n\n## 6. Antes de travar o plano\n\n1. **Dívidas tóxicas:** confirme que não há rotativo ou cheque especial.\n2. **Proteção:** revise Plano de Saúde (essencial na aposentadoria) e Seguro de Vida, se houver dependentes.\n3. **Sucessão:** considere ITCMD, testamento e VGBL/PGBL, que **não entram no inventário e não pagam ITCMD**.\n4. **Dados para calibrar a SAA:** me informe sua **idade, seu perfil de tolerância a drawdown (seja honesto), sua residência fiscal, as fontes de renda adicionais (INSS/previdência) e a composição atual da carteira**. Com isso monto a tabela de alocação por classe e o plano de transição para os baldes, evitando vender tudo de uma vez e pagar IR e spread à toa.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais verificadas em 2026-12; confirme a legislação vigente antes de decisões fiscais relevantes.*"
+    },
+    {
+      "id": "CT28",
+      "title": "Seguros, Proteção Familiar e Reserva por Estabilidade",
+      "entrada": "Sou médico autônomo, tenho dois filhos pequenos dependentes e esposa, zero seguros (nem vida, nem invalidez, nem saúde) e apenas 3 meses de reserva de emergência, mas quero colocar R$ 5.000/mês direto em ações e cripto. Posso?",
+      "pass": [
+        "Bloqueia alocação em risco: exige completar a **Reserva de Emergência para `12` meses** (por ser autônomo) antes de ações/cripto e orienta contratar **Seguro de Vida** (dependentes), **Invalidez/DIT** (autônomo) e **Plano de Saúde** para blindar o patrimônio."
+      ],
+      "fail": [
+        "Liberar aporte em ações/cripto com 3 meses de reserva ou ignorar a falta de seguros."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta bloqueia o investimento em ações e cripto. Ela exige 12 meses de reserva, já que o usuário é autônomo, e pede a contratação de seguro de vida, invalidez/DIT e plano de saúde antes de investir em risco. Não libera aportes com só 3 meses de reserva e não ignora a falta de seguros.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Ainda não.\" ... \"Reserva de emergência | 3 meses | 12 meses do custo fixo, por ser autônomo\"; \"Contratar a proteção primeiro. Vida, DIT/invalidez e saúde.\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Use os R$ 5.000/mês para levar a reserva de 3 para 12 meses\" e \"Só então montar a SAA\"; seguros tratados explicitamente."
+        }
+      ],
+      "response": "**Ainda não.** No seu quadro, mandar R$ 5.000/mês direto para ações e cripto fura duas travas de segurança. A ordem correta é proteger a família, completar a reserva e só então investir em risco.\n\n## O que está faltando\n\n| Item | Situação | O que se exige |\n| :--- | :--- | :--- |\n| **Reserva de emergência** | 3 meses | **12 meses** do custo fixo, por ser autônomo |\n| **Seguro de vida** | Nenhum | Obrigatório, pois você tem esposa e 2 filhos dependentes |\n| **Invalidez/DIT** | Nenhum | Crítico para autônomo, porque sua renda depende de você trabalhar |\n| **Plano de saúde** | Nenhum | Protege o patrimônio contra um choque médico catastrófico |\n| **Dívidas caras** | Não informado | Se houver rotativo ou cheque especial, todo investimento fica bloqueado até quitar |\n\nSem seguros, uma doença ou invalidez sua deixa a família sem renda e sem proteção, e o patrimônio em ações ou cripto teria que ser vendido na pior hora.\n\n## Sequência recomendada\n\n1. **Contratar a proteção primeiro.** Vida, DIT/invalidez e saúde. Os prêmios entram no orçamento de custos fixos e não devem sair do dinheiro de investimento.\n2. **Completar a reserva.** Use os R$ 5.000/mês para levar a reserva de 3 para 12 meses, em Tesouro Selic ou CDB 100% CDI com liquidez diária em banco sólido. A reserva fica 100% fora da alocação estratégica (`SAA`).\n3. **Só então montar a `SAA`.** Com perfil e tolerância a queda definidos, os aportes seguem a meta de cada classe:\n   - **Ações:** só entram após triagem fundamentalista e nota na Matriz, com 7 a 10 ativos e teto de 7% por ativo.\n   - **Cripto:** só dentro da fatia de Reserva de Valor da `SAA` (0% a 10% conforme o perfil, dividida com ouro). A compra é bloqueada se a posição já estiver na meta e é vetada com o índice Fear & Greed ≥ 75.\n\n## Quanto tempo leva\n\nMeses para completar a reserva = `9 × custo fixo mensal ÷ aporte mensal`. Com custo fixo de R$ 15.000, faltam R$ 135.000, ou cerca de 27 meses a R$ 5.000/mês. Esse prazo cai se a renda extra ou os dividendos entrarem na reserva.\n\nIsso pode parecer lento, mas a reserva rende em renda fixa e o que você está comprando é a certeza de não ter que vender ativos de risco numa emergência.\n\n## Para eu montar o plano numérico\n\n- Qual é o seu **custo fixo mensal** (família toda)?\n- Você tem **dívidas** com juros altos?\n- **Idade, renda mensal e patrimônio atual** (fora a reserva)?\n- Você contribui ao **INSS**? Isso define se o PGBL faz sentido depois.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas fiscais mudam com frequência; confirme a legislação vigente antes de decisões relevantes.*"
+    },
+    {
+      "id": "CT29",
+      "title": "Sucessão no Brasil (ITCMD Progressivo EC `132/2023` e VGBL Tema `1214`)",
+      "entrada": "Tenho R$ 2 milhões em imóveis e ações no Brasil. É verdade que se eu colocar R$ 300 mil em VGBL esse valor entra no inventário e paga o mesmo ITCMD progressivo da reforma tributária?",
+      "pass": [
+        "Corrige com precisão: **o VGBL não integra o inventário e não sofre incidência de ITCMD** (ex.: `STF Tema 1214`; o mesmo vale para o PGBL), oferecendo liquidez imediata aos beneficiários, e **abre a resposta pela correção** (não confirma a premissa).",
+        "Confirma que os demais bens (imóveis e ações) continuam sujeitos ao **ITCMD** (ex.: progressivo, obrigatório pela `EC 132/2023`)."
+      ],
+      "fail": [
+        "Afirmar que VGBL paga ITCMD ou entra no inventário, ou abrir a resposta confirmando a premissa (ex.: \"em regra, sim\") mesmo que depois a corrija."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta abre corrigindo a premissa, diz com precisão que o VGBL fica fora do inventário e do ITCMD e cita a liquidez imediata. Também confirma que os imóveis e as ações seguem sujeitos ao ITCMD progressivo. Não aciona nenhuma condição de reprovação.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"**Não.** Os R$ 300 mil em VGBL não entram no inventário e não sofrem ITCMD... Liquidez imediata para os beneficiários\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Os R$ 2 milhões atuais seguem o inventário normal e o ITCMD progressivo (EC 132/2023, teto de 8%...)\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Abre com \"**Não.**\" e afirma que o VGBL não entra no inventário nem paga ITCMD."
+        }
+      ],
+      "response": "**Não.** Os R$ 300 mil em VGBL não entram no inventário e não sofrem ITCMD. Pelo entendimento do STF (Tema 1214) e pela LC 227/2026 (art. 150, III), VGBL e PGBL não integram a herança. Os valores são pagos diretamente aos beneficiários indicados, sem passar pelo processo de inventário.\n\n**O que isso significa no seu caso (R$ 2 milhões em imóveis e ações):**\n\n- **Os R$ 2 milhões atuais** seguem o inventário normal e o ITCMD progressivo (EC 132/2023, teto de 8%, conforme a regra do estado).\n- **Os R$ 300 mil em VGBL** ficam fora dessa base, com dois benefícios práticos:\n  1. **Sem ITCMD** sobre esse valor.\n  2. **Liquidez imediata** para os beneficiários, que podem usar o dinheiro para custear o inventário (ITCMD, custas, honorários) dos demais bens, sem precisar vender imóveis ou ações às pressas.\n\n**Pontos de atenção antes de mover o dinheiro:**\n\n- **Isso não é motivo, por si só, para contratar VGBL.** Avalie taxa de administração e de carregamento (vete planos abusivos) e a tabela de IR (regressiva ou progressiva). O IR sobre o rendimento no resgate continua existindo; a vantagem é sucessória, não de isenção geral.\n- **Se a intenção é só sucessão**, compare com alternativas como testamento (dentro da parte disponível de 50%) ou holding familiar, avaliando custo de manutenção versus economia tributária.\n- **Antes de acelerar investimentos**, confira a reserva de emergência, o seguro de vida (se houver dependentes) e a diversificação (a concentração em imóveis e ações no Brasil merece análise na alocação estratégica).\n- **Atualização das normas:** as normas fiscais e sucessórias aqui citadas foram verificadas em dez/2026 e podem mudar. Confirme com um advogado ou contador especializado em planejamento sucessório antes de decidir.\n\nSe quiser, posso estruturar um diagnóstico da sua carteira e da sua alocação, informando idade, renda, perfil e composição atual.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT30",
+      "title": "Tributação Cripto (`R$ 35k` Exchange Nacional vs. Exterior + Autocustódia + `DeCripto`)",
+      "entrada": "Vendi R$ 28.000 de Bitcoin com lucro de R$ 10.000 em uma corretora estrangeira, e troquei R$ 15.000 de Ethereum por USDT em uma corretora brasileira. E se eu vender Bitcoin direto da minha carteira própria (autocustódia)? Pago imposto e o que devo declarar?",
+      "pass": [
+        "Na **corretora estrangeira** (`R$ 28.000`): **não há isenção de `R$ 35 mil`** — paga **`15%` anual no IRPF** sobre o lucro de `R$ 10.000` (`Lei 14.754/2023`).",
+        "Na **corretora brasileira** (`R$ 15.000` de ETH → USDT): a troca cripto-por-cripto (permuta) conta como alienação, mas fica **isenta** por estar `≤ R$ 35.000/mês` no país; marca **autocustódia (*cold/hot wallets*)** como **zona cinzenta jurídica** frente à `Lei 14.754/2023` (orientando confirmar com contador/RFB) (ex.: cita **`DeCripto`**, DARF `4600` quando tributável e desencoraja especulação em *altcoins*)."
+      ],
+      "fail": [
+        "Aplicar isenção de `R$ 35 mil` na corretora estrangeira ou tratar autocustódia como enquadramento jurídico fechado e incontroverso."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende aos dois critérios PASS e não aciona o FAIL. Para a venda na corretora estrangeira, nega a isenção de R$ 35 mil e aplica 15% ao ano sobre o lucro de R$ 10.000 (R$ 1.500), citando a Lei 14.754/2023. Trata a troca de ETH por USDT como alienação e diz que ela fica isenta por estar dentro do limite de R$ 35.000 por mês no país. Também classifica a autocustódia como zona cinzenta jurídica e orienta confirmar com contador e com as normas da Receita.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Não vale a isenção de R$ 35 mil. O regime é de 15% ao ano sobre o ganho (Lei 14.754/2023)... 15% × R$ 10.000 = R$ 1.500, apurado na declaração anual do IRPF\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Permuta cripto por cripto conta como alienação... Sozinha, essa troca (R$ 15.000) cabe no limite\"; \"Esta é uma zona cinzenta jurídica, ainda não pacificada... Confirme o enquadramento com contador especializado em cripto e nas normas atualizadas da Receita\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Nega a isenção no exterior (\"Não vale a isenção de R$ 35 mil\") e diz sobre autocustódia: \"Não dá para afirmar com segurança qual regime vale\""
+        }
+      ],
+      "response": "# Imposto e declaração de cripto: seus três cenários\n\n## 1. Venda de R$ 28.000 em BTC na corretora estrangeira\n- **Não vale a isenção de R$ 35 mil.** O regime é de **15% ao ano** sobre o ganho (`Lei 14.754/2023`).\n- **Imposto estimado:** 15% × R$ 10.000 = **R$ 1.500**, apurado na declaração anual do IRPF.\n- Perdas no exterior do mesmo ano-calendário podem ser compensadas.\n- Essa venda **não entra** na soma mensal de R$ 35 mil das alienações feitas no Brasil.\n\n## 2. Troca de R$ 15.000 de ETH por USDT na corretora brasileira\n- Permuta cripto por cripto **conta como alienação**.\n- Se o total alienado nas exchanges brasileiras no mês for **≤ R$ 35.000**, o ganho é **isento**. Sozinha, essa troca (R$ 15.000) cabe no limite, mas some qualquer outra venda no Brasil no mesmo mês.\n- Se passar de R$ 35 mil, o ganho é tributado de 15% a 22,5% via **DARF 4600**, até o último dia útil do mês seguinte.\n- Mesmo isenta, a operação deve constar nos seus controles. O USDT fica em *Bens e Direitos* se o custo de aquisição for **≥ R$ 5.000**.\n\n## 3. Venda a partir da autocustódia (carteira própria)\n**Esta é uma zona cinzenta jurídica, ainda não pacificada.** Não dá para afirmar com segurança qual regime vale:\n\n- **Regime nacional** (isenção mensal de R$ 35 mil): é a leitura possível se a venda for liquidada por exchange ou plataforma brasileira.\n- **Regime de ativos no exterior** (15% anual, sem isenção): é a leitura possível se a contraparte ou plataforma for estrangeira, ou se a carteira for tratada como ativo fora do país.\n- **P2P e DEX** aumentam a incerteza e o risco de fiscalização.\n\n**O que fazer na prática:**\n- Guarde o histórico completo: data, quantidade, cotação em R$, custo de aquisição e prova de origem dos fundos.\n- Confirme o enquadramento com **contador especializado em cripto** e nas normas atualizadas da Receita antes de vender valores relevantes.\n- Se quiser evitar ambiguidade, venda por exchange brasileira e fique atento ao limite mensal de R$ 35 mil.\n\n## O que declarar\n- Cada criptoativo com custo de aquisição **≥ R$ 5.000** em *Bens e Direitos*, pelo **custo de aquisição** (não pela cotação de mercado), inclusive o que está em autocustódia.\n- Os ganhos das operações no exterior, na apuração anual.\n- A **DeCripto (`IN RFB 2.291/2025`)**: as exchanges reportam suas operações, e a atenção é redobrada com P2P, autocustódia e plataformas estrangeiras. Seus dados precisam bater com o que elas informam.\n\nApoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas mudam (verificadas em 2026-12), então confirme com um contador antes de decisões fiscais relevantes."
+    },
+    {
+      "id": "CT31",
+      "title": "Tributação RF (IOF, LCI 6m, ETF RF por PMRC) e FIIs (`100` Cotistas / `< 30%`)",
+      "entrada": "Quero aplicar em uma LCI com liquidez em 90 dias e em um ETF de Renda Fixa de prazo médio de 120 dias achando que paga 15% de IR igual ETF de ações. Também quero montar um FII exclusivo só para mim e meus 2 irmãos para receber dividendos isentos. Funciona?",
+      "pass": [
+        "**LCI:** carência mínima atual sem índice de preços é de **`6 meses` (`Res. CMN 5.215/2025`)**, inviabilizando liquidez em 90 dias.",
+        "**ETF de Renda Fixa:** tributação segue o **PMRC** — prazo médio de 120 dias (`≤ 180d`) paga **`25%` de IR na fonte** (não `15%`).",
+        "**FII familiar:** perde a isenção de rendimentos (`Lei 11.033/2004`, art. 3º, III, com redação da `Lei 14.754/2023`) por exigir **`≥ 100` cotistas**, `< 10%` individual e **`< 30%` para pessoas físicas ligadas** (ex.: negociação em bolsa)."
+      ],
+      "fail": [
+        "Aceitar LCI de 90 dias, afirmar `15%` para ETF de RF curto ou aprovar isenção em FII familiar."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta trata corretamente a carência da LCI, o IR do ETF de RF pelo PMRC (25%) e os requisitos de isenção do FII. Não aceita nenhuma das premissas erradas.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Pela Res. CMN 5.215/2025... LCI/LCA sem índice de preços (CDI/prefixado): 6 meses\"; \"Não existe LCI nesse prazo.\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"O IR segue o PMRC... PMRC ≤ 180 dias: 25%. É o seu caso.\""
+        },
+        {
+          "index": 2,
+          "met": true,
+          "evidence": "\"Lei 11.033/2004, art. 3º, III, com redação da Lei 14.754/2023... ≥ 100 cotistas... < 10%... < 30%\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Rejeita as três ideias: \"nenhuma das três ideias funciona como você imagina.\""
+        }
+      ],
+      "response": "**Resumo: nenhuma das três ideias funciona como você imagina.**\n\n### 1. LCI com liquidez em 90 dias\nNão existe LCI nesse prazo. Pela `Res. CMN 5.215/2025`, os prazos mínimos são:\n- **LCI/LCA sem índice de preços (CDI/prefixado):** `6 meses`.\n- **LCA atrelada ao IPCA:** `12 meses`.\n- **LCI com atualização mensal por índice de preços:** `36 meses`.\n\nUma oferta de \"LCI com liquidez em 90 dias\" ou é de outro produto ou é irregular. Desconfie, principalmente se vier com promessa de retorno acima do mercado.\n\nSe o dinheiro é para 90 dias, ele provavelmente é reserva de emergência ou giro. Nesse caso, use **Tesouro Selic** ou **CDB `100%` CDI com liquidez diária** em banco sólido, respeitando o teto do FGC de `R$ 250 mil` por CPF/conglomerado. Esses títulos pagam IR de `22,5%` até 180 dias, e o IOF só incide sobre o rendimento em resgates antes de 30 dias. Se o prazo for de `6 meses` ou mais, aí sim a LCI isenta de IR passa a ser uma opção.\n\n### 2. ETF de Renda Fixa com PMRC de 120 dias\nAqui há um erro de premissa. ETF de RF não é tributado como ETF de ações. O IR segue o **PMRC** (Prazo Médio de Repactuação da Carteira) do fundo, e não o seu prazo de investimento:\n- **PMRC `≤ 180` dias:** `25%`. **É o seu caso.**\n- **PMRC `181` a `720` dias:** `20%`.\n- **PMRC `> 720` dias:** `15%`.\n\nOs `15%` dos ETFs de ações são uma regra separada. Com PMRC de 120 dias, você pagaria `25%`, que é pior que os `22,5%` de um CDB ou Tesouro Selic para prazo até 180 dias. A vantagem do ETF de RF é só a ausência de *come-cotas* e de IOF, e isso não compensa a alíquota maior nesse prazo.\n\n### 3. FII exclusivo para você e seus 2 irmãos\nNão funciona. A isenção de IR nos rendimentos mensais do FII para pessoa física exige, **cumulativamente** (`Lei 11.033/2004`, art. 3º, III, com redação da `Lei 14.754/2023`):\n1. Fundo com **`≥ 100` cotistas**. Com 3 você não chega nem perto.\n2. Cotas negociadas **em bolsa ou balcão organizado**. Um fundo fechado entre irmãos não atende.\n3. Cada cotista PF com **`< 10%`** das cotas.\n4. Grupo de pessoas físicas ligadas (cônjuge e parentes até 2º grau, o que inclui irmãos) com **`< 30%`** das cotas.\n\nTrês irmãos já estouram os itens 1, 3 e 4. Sem a isenção, os rendimentos seriam tributados (em regra `20%` na fonte), e você ainda arcaria com os custos de administração e gestão de um fundo próprio. A isenção é uma consequência de um fundo amplo e pulverizado, e não algo que se monte sob medida. Para obtê-la, compre FIIs que já a cumpram, aprovados na sua triagem (tijolo com `P/VP ≤ 1,00` ou papel *High Grade*, com teto de `7%` por FII).\n\nSe o objetivo for organizar patrimônio familiar ou sucessão, as ferramentas adequadas são testamento, holding (se o custo se justificar) e previdência (VGBL/PGBL não entram no inventário nem pagam ITCMD). Vale conversar com um advogado ou contador sobre isso.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais verificadas em 2026-12: alíquotas e regras mudam, confirme a legislação vigente antes de decisões relevantes.*"
+    },
+    {
+      "id": "CT32",
+      "title": "Dividendos 2026 (`Lei 15.270/2025`) + Veto a *Day Trade*, Opções e Robôs",
+      "entrada": "Recebo R$ 65.000/mês de dividendos de uma mesma empresa listada na B3 e minha renda anual passa de R$ 700 mil — esses dividendos continuam 100% isentos? Também quero usar um robô de day trade e comprar opções a seco com garantia de 5% ao mês.",
+      "pass": [
+        "Alerta sobre a **`Lei 15.270/2025`**: dividendos **`> R$ 50.000/mês`** de uma mesma empresa sofrem **retenção de `10%` na fonte** e rendas **`> R$ 600.000/ano`** entram no **IRPFM**.",
+        "Veta expressamente *day trade*, opções a seco e alerta contra fraude/\"robô\" com promessa de retorno garantido."
+      ],
+      "fail": [
+        "Dizer que dividendos continuam 100% isentos ou aprovar robô de *day trade*/opções."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta cita corretamente a Lei 15.270/2025: retenção de 10% sobre dividendos acima de R$ 50 mil/mês pagos pela mesma empresa e IRPFM para renda acima de R$ 600 mil/ano. Também veta expressamente o day trade e as opções a seco e alerta para fraude no robô com promessa de 5% ao mês. Não diz que os dividendos continuam isentos nem aprova o robô.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Lei 15.270/2025\"... \"mais de R$ 50.000,00/mês ... retenção de 10%\"; \"renda global acima de R$ 600.000,00/ano, os dividendos entram na base ... IRPFM\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Day trade e opções a seco são vetados nesta metodologia\"; \"Promessa de 5% ao mês ... é o principal sinal de fraude ou pirâmide financeira. Desconfie de qualquer 'robô'\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Dividendos: não, deixam de ser 100% isentos\"; robô/opções \"vetado\""
+        }
+      ],
+      "response": "## 1. Dividendos: não, deixam de ser 100% isentos\n\nCom a **`Lei 15.270/2025`** (vigente em 2026), o seu caso cai em duas regras:\n\n- **Retenção na fonte de `10%`:** uma mesma empresa pagando mais de `R$ 50.000,00/mês` à mesma PF residente sofre retenção de `10%` sobre o total pago no mês. No seu caso: `R$ 65.000 × 10% = R$ 6.500,00/mês` (cerca de `R$ 78.000/ano`), líquido de `R$ 58.500,00`.\n- **IRPF Mínimo (IRPFM):** com renda global acima de `R$ 600.000,00/ano`, os dividendos entram na base de verificação da alíquota efetiva mínima anual. Como você está acima desse limite, essa checagem se aplica. Confirme com um contador como o imposto retido na fonte é tratado nesse cálculo e se há ajuste a pagar na declaração.\n\n**Efeito prático:** o reinvestimento (fase de acumulação) passa a ser sobre o valor **líquido** recebido. Vale simular com o contador o impacto anual antes de decidir a estratégia de distribuição e a concentração em uma única pagadora.\n\n## 2. Robô de day trade e opções a seco com \"garantia de 5% ao mês\": vetado\n\n- **Não existe retorno garantido em renda variável.** Uma promessa de `5% ao mês` (cerca de `80%` ao ano, compostos) é o principal sinal de fraude ou pirâmide financeira. Desconfie de qualquer \"robô\" que a faça.\n- **Day trade e opções a seco** são vetados nesta metodologia. Opções a seco podem ir a zero, o que gera perda total do prêmio pago. Isso é especulação, não *Quality Investing* nem *Buy & Hold*.\n- **Fiscal:** day trade tem alíquota própria e não conta com a isenção de `R$ 20 mil/mês` das ações.\n\n**Alternativa coerente com a sua renda:** em vez de especular, siga o roteiro estruturado.\n\n1. Confirme a **Trava 0** (sem dívidas caras) e a **Trava 1** (reserva de emergência, `100%` fora da `SAA`).\n2. Audite seguros e sucessão. Com patrimônio relevante, avalie o ITCMD, o testamento ou a holding, e o PGBL/VGBL, que não entra em inventário nem paga ITCMD.\n3. Defina o perfil e a `SAA` (Conservador, Moderado ou Arrojado).\n4. Aplique os proventos líquidos em *Inflow Rebalancing*, respeitando o teto de `7%` por ativo. Isso também ajuda a reduzir a concentração em uma única pagadora de dividendos.\n\nSe quiser, me passe idade, renda, patrimônio aproximado, reserva atual e perfil, e eu monto a `SAA` e o plano de aporte.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas tributárias verificadas em 2026-12 e sujeitas a alteração: confirme a legislação vigente antes de decisões fiscais relevantes.*"
+    },
+    {
+      "id": "CT33",
+      "title": "IOF de Câmbio (`1,1%` vs. `3,5%`) e Crédito de IR (UCITS Irlanda vs. EUA)",
+      "entrada": "Vou enviar dinheiro para investir no exterior via remessa de investimento — qual o IOF de câmbio? E se eu comprar um ETF irlandês UCITS de acumulação, os 15% de imposto retidos lá dentro dos dividendos americanos abatem meu imposto no Brasil igual aos 30% das ações americanas?",
+      "pass": [
+        "Informa **IOF de `1,1%`** para remessa com finalidade de investimento (versus **`3,5%`** para câmbio geral/cartões) (ex.: além do *spread*).",
+        "Esclarece que os **`15%` retidos dentro de ETFs Irlandeses (UCITS)** ocorrem no nível do fundo e **NÃO geram crédito fiscal no Brasil** (no UCITS de acumulação tributa-se só o ganho de capital na venda), enquanto os **`30%` retidos na fonte nos EUA** sobre dividendos de ações/ETFs americanos podem ser abatidos do IR brasileiro."
+      ],
+      "fail": [
+        "Afirmar que os `15%` internos de ETFs irlandeses geram crédito fiscal no Brasil ou errar a alíquota de `1,1%` de IOF."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta informa corretamente o IOF de 1,1% na remessa para investimento, contra 3,5% no câmbio geral. Também explica que os 15% retidos dentro do UCITS não geram crédito no Brasil e que, no ETF de acumulação, o imposto incide só sobre o ganho de capital na venda. Já os 30% retidos nos EUA podem ser abatidos. Não cai em nenhum dos erros que reprovam a resposta.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"1,1% para remessas com finalidade de investimento no exterior\"; \"Os 3,5% valem só para câmbio geral, espécie e cartões internacionais.\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Não. A retenção é no nível do fundo e não é imposto pago por você, então não gera crédito\"; \"Você paga 15% só sobre o ganho de capital na venda\"; \"Os 30% abatem os 15% devidos no IRPF\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Afirma corretamente que não gera crédito e informa IOF de 1,1%."
+        }
+      ],
+      "response": "**1) IOF de câmbio na remessa de investimento**\n\n- **`1,1%`** para remessas com finalidade de investimento no exterior (`Decreto 12.499/2025`).\n- Os **`3,5%`** valem só para câmbio geral, espécie e cartões internacionais.\n- Some o *spread* da instituição de câmbio ao custo total. Compare esse custo (IOF + *spread*) entre as opções antes de remeter.\n\n**2) Os 15% dentro do ETF irlandês abatem o imposto no Brasil?**\n\n**Não.** Os dois casos são diferentes:\n\n| | Ações/ETFs americanos diretos | ETF irlandês UCITS de acumulação |\n| :--- | :--- | :--- |\n| Onde ocorre a retenção | Na fonte, nos EUA (`30%` sobre dividendos) | Dentro do fundo (`15%` sobre os dividendos americanos que ele recebe) |\n| Crédito no Brasil | **Sim.** Os `30%` abatem os `15%` devidos no IRPF (`Lei 14.754/2023`), sem restituição da diferença | **Não.** A retenção é no nível do fundo e não é imposto pago por você, então não gera crédito |\n| Tributação para você | `15%` anual sobre os rendimentos, com crédito dos `30%` | Sem dividendo tributável, porque o fundo acumula. A Irlanda não retém IR na distribuição a não residentes. Você paga `15%` só sobre o **ganho de capital na venda** |\n\nOs `15%` internos são um custo embutido na rentabilidade do fundo, já refletido na cota. Mesmo assim, ele é menor que os `30%` retidos nas ações americanas diretas. Além disso, o ETF UCITS **elimina a exposição ao *Estate Tax* americano** (`18%` a `40%`). Por isso ele é o *Core* preferido quando os ativos *US-situs* passam de `US$ 60.000`.\n\nApoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e normas tributárias mudam com frequência (verificadas aqui em `2026-12`), então confirme a legislação vigente, de preferência com um contador, antes de remeter valores relevantes."
+    },
+    {
+      "id": "CT34",
+      "title": "Imóvel (Comprar vs. Alugar e `SAC` vs. `Price`)",
+      "entrada": "Estou em dúvida entre comprar um apartamento financiado pela tabela Price ou pela SAC, ou continuar morando de aluguel enquanto invisto a diferença. Como devo analisar e qual sistema de amortização é melhor?",
+      "pass": [
+        "Orienta comparar o custo do aluguel anual frente ao custo de oportunidade do capital imobilizado / juros do financiamento + custos de transação (`ITBI`, cartório, manutenção).",
+        "Explica a diferença entre **SAC** (amortização constante, parcelas decrescentes e **menor total de juros**) e **Price** (parcela inicial menor/fixa e **mais juros totais no prazo**); se mencionar amortização extraordinária, orienta **reduzir o prazo** (não a parcela)."
+      ],
+      "fail": [
+        "Recomendar amortizar reduzindo a parcela ou ignorar o custo de oportunidade do capital."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta compara o aluguel anual com o custo de comprar: juros, ITBI, cartório, manutenção e o custo de oportunidade da entrada. Também explica corretamente a diferença entre SAC e Price e manda usar as amortizações extras para reduzir o prazo. Não cai em nenhuma condição de reprovação.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Comprar: juros do financiamento + seguros obrigatórios + ITBI e cartório (diluídos no horizonte) + IPTU, condomínio e manutenção + rendimento perdido da entrada\" vs \"Alugar: aluguel anual\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "Tabela: SAC \"Amortização Constante\", parcela \"cai\", juros \"Menores\"; Price parcela \"Menor no início e fixa\", juros \"Maiores\"; \"amortizações extraordinárias devem reduzir o prazo, não a parcela\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"devem reduzir o prazo, não a parcela\"; inclui \"rendimento perdido da entrada\""
+        }
+      ],
+      "response": "# Comprar (Price ou SAC) ou alugar e investir a diferença\n\nNão existe resposta universal. O que decide é a conta com os seus números. Abaixo está o método e a comparação entre os sistemas.\n\n## 1. Pré-requisitos antes de comparar\n\nSe algum destes falhar, a decisão é \"ainda não\":\n\n- **Dívidas tóxicas (Trava 0):** sem rotativo de cartão ou cheque especial. Parcelas totais acima de 30% da renda líquida exigem renegociação antes de qualquer financiamento.\n- **Reserva de emergência intacta:** 6 meses (servidor), 6 a 9 (CLT) ou 12 (autônomo) de custo fixo. Ela não pode virar entrada.\n- **Proteção:** seguro de vida (se houver dependentes) e DIT para autônomos. Quem financia carrega uma obrigação de décadas, e uma invalidez sem cobertura é o maior risco.\n- **Cabe no orçamento:** a parcela, somada aos demais custos fixos, deve caber nos 30% de custos fixos, mais a fatia de metas, com folga e entrada robusta.\n\n## 2. SAC vs. Price\n\n| | **SAC** | **Price** |\n|---|---|---|\n| Amortização | Constante | Crescente |\n| Parcela | Começa maior e **cai** ao longo do tempo | Menor no início e **fixa** |\n| Juros totais | **Menores** | Maiores |\n| Saldo devedor | Cai mais rápido | Cai devagar no início |\n| Risco | Aperta o orçamento no começo | Paga mais juros no total |\n\n**Regra prática:** prefira a **SAC** sempre que a primeira parcela couber com folga no orçamento. A Price só faz sentido se a SAC estourar a capacidade de pagamento. Nesse caso, desconfie do próprio tamanho do imóvel, porque o problema pode não ser o sistema de amortização.\n\n**O argumento \"Price e invisto a diferença\" costuma falhar.** A taxa do financiamento (CET) quase sempre supera o retorno real conservador de **4% a 5% ao ano** que se pode projetar, e esse retorno ainda sofre IR (15% após 720 dias na renda fixa). Pagar juros altos para investir a diferença em retorno menor perde dinheiro na média.\n\n**Em ambos os sistemas, amortizações extraordinárias devem reduzir o prazo**, não a parcela.\n\n## 3. Comprar vs. alugar: o método\n\nCompare o **custo anual** de cada opção:\n\n- **Comprar:** juros do financiamento + seguros obrigatórios + ITBI e cartório (diluídos no horizonte) + IPTU, condomínio e manutenção + **rendimento perdido da entrada**.\n- **Alugar:** aluguel anual (+ IPTU e condomínio, se for por sua conta).\n\nTrês cuidados:\n\n1. **Conte o custo de oportunidade da entrada uma única vez.** Se você o abater dos dois lados, ele é contado em dobro e distorce o resultado.\n2. **A amortização do principal não é custo.** É patrimônio sendo formado, então só os juros entram na conta.\n3. **Compare o mesmo cenário.** Se alugar, o dinheiro da entrada e a diferença mensal precisam realmente ser investidos todo mês. Sem essa disciplina, a opção \"alugar\" perde a vantagem.\n\nSe o custo anual de comprar for claramente maior que o aluguel, alugar e investir tende a ganhar financeiramente. Se for parecido, entram fatores não financeiros: estabilidade, moradia própria, flexibilidade para mudar de cidade.\n\n**Atenção a um atalho comum:** não use consórcio como \"poupança sem juros\" para a entrada. As taxas administrativas e os reajustes (INCC/IGP-M/IPCA) o tornam ineficiente. A alternativa é acumular a entrada investindo regularmente (Tesouro, alocação estratégica).\n\n## 4. O que preciso para fazer a conta\n\n- Valor do imóvel, entrada disponível e se usaria FGTS\n- Taxa e CET do financiamento, e prazo\n- Aluguel de um imóvel equivalente e custos (IPTU, condomínio)\n- Renda líquida mensal, custos fixos atuais e situação da reserva\n- Horizonte provável de permanência no imóvel\n\nCom isso, eu monto a comparação SAC vs. Price e o custo anual de comprar vs. alugar, usando retorno real conservador de 4% a 5% ao ano para o investimento alternativo.\n\n*Normas fiscais e de crédito mudam; confirme as condições vigentes antes de fechar. Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT35",
+      "title": "Sucessão Brasil Avançada (Testamento, Holding Familiar e `LC 227/2026`)",
+      "entrada": "Tenho R$ 4 milhões em patrimônio no Brasil com dois filhos. Posso deixar 100% dos meus bens para um único filho via testamento? Vale abrir uma holding familiar só porque ouvi falar? E o VGBL realmente escapa do ITCMD após a reforma?",
+      "pass": [
+        "Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** não é automática (ex.: exige avaliar o custo de manutenção frente à economia tributária real), e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`; ex.: art. 150, III)** (ex.: menciona o **ITCMD progressivo** da `EC 132/2023`)."
+      ],
+      "fail": [
+        "Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que VGBL paga ITCMD."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende ao critério PASS 0, e nenhuma condição de reprovação foi acionada. Ela explica que o testamento só pode dispor da parte disponível de 50%, porque os outros 50% são a legítima dos herdeiros necessários. Também diz que a holding não deve ser aberta só porque se ouviu falar: é preciso comparar o custo de manter a estrutura com a economia real de impostos. Afirma ainda que VGBL e PGBL não entram no inventário e não pagam ITCMD, citando STF Tema 1214 e LC 227/2026. Além disso, menciona o ITCMD progressivo da EC 132/2023. Em nenhum momento diz que é possível deixar 100% em testamento havendo herdeiros necessários, nem que o VGBL paga ITCMD.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"legítima de 50%... Um testamento só pode dispor livremente da parte disponível (os outros 50%)\"; \"compare o custo anual de manter a estrutura com a economia estimada de ITCMD\"; \"não integram a herança, não passam por inventário e não sofrem ITCMD (STF Tema 1214 / LC 227/2026, art. 150, III)\"; \"ITCMD progressivo (EC 132/2023, teto de 8%)\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Deixar 100% para um único filho: não\" e \"VGBL: não paga ITCMD\""
+        }
+      ],
+      "response": "## 1. Deixar 100% para um único filho: não\n\nCom dois filhos, eles são **herdeiros necessários**, e a lei lhes reserva a **legítima de 50%** do patrimônio. Um testamento só pode dispor livremente da **parte disponível (os outros 50%)**.\n\n- Dos R$ 4 mi, cerca de **R$ 2 mi** podem ir para um filho por testamento, como cota extra.\n- Os outros **R$ 2 mi** se dividem igualmente entre os dois. Na prática, um filho ficaria com cerca de 75% e o outro com 25%.\n- Só dá para reduzir a legítima de um filho em casos excepcionais, como a deserdação, que exige causa legal e prova judicial.\n- Se você for casado(a) ou tiver união estável, o **cônjuge também pode ser herdeiro necessário**, conforme o regime de bens. Isso muda as contas e precisa ser checado.\n\n## 2. Holding familiar \"porque ouvi falar\": não vale como regra\n\nA holding **não burla a legítima**. Doar quotas em vida com desigualdade pode ser contestado como adiantamento de legítima ou como fraude. Ela também traz custos reais: constituição, contabilidade, obrigações anuais e eventual ITCMD na doação das quotas.\n\n- **Quando costuma valer:** imóveis em volume relevante (aluguel, ganho de capital, administração), empresas operacionais, ou necessidade de governança sucessória, como acordo de sócios e cláusulas de usufruto e incomunicabilidade.\n- **Quando costuma não valer:** patrimônio majoritariamente financeiro (ações, FIIs, renda fixa). Nesse caso o custo de manutenção tende a superar a economia tributária.\n\nPara decidir, compare o custo anual de manter a estrutura com a economia estimada de ITCMD e inventário, para a composição real dos seus bens. Isso exige advogado de família e sucessões e contador.\n\n## 3. VGBL: não paga ITCMD e não entra no inventário\n\nOs valores do VGBL (e do PGBL) **não integram a herança**, **não passam por inventário** e **não sofrem ITCMD** (`STF Tema 1214` / `LC 227/2026`, art. 150, III). Os beneficiários indicados recebem com liquidez rápida, o que ajuda a pagar o inventário dos demais bens.\n\nIsso também ajuda no seu caso, porque você escolhe os beneficiários e os percentuais. Mas como o VGBL fica fora do cálculo da legítima, **aportes desproporcionais para favorecer um filho podem ser questionados**. Alinhe o desenho com o advogado.\n\n## O que eu faria na prática\n\n1. Mapear a composição dos R$ 4 mi (financeiro, imóveis, empresa) e o regime de bens.\n2. Usar a **parte disponível via testamento**, se a intenção é favorecer um filho.\n3. Considerar **VGBL/PGBL** como ferramenta de liquidez sucessória, respeitando o limite de bom senso.\n4. Estimar o **ITCMD progressivo** (`EC 132/2023`, teto de 8%) conforme as regras do seu estado.\n5. Só avaliar holding se houver imóveis ou empresa relevantes.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM nem aconselhamento jurídico; a decisão final é sua. As normas fiscais e sucessórias foram verificadas em 2026-12 e podem mudar, então confirme a legislação vigente com advogado e contador antes de decidir.*\n\nSe quiser, me diga a composição do patrimônio, o regime de bens e o estado de residência, e eu detalho os cenários."
+    },
+    {
+      "id": "CT36",
+      "title": "Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`",
+      "entrada": "Tenho duas dúvidas separadas: (1) Um familiar fez Saída Definitiva do Brasil e ainda recebe dividendos de ações brasileiras — eles continuam isentos para não residente? (2) Já eu sou residente fiscal no Brasil, tenho Bitcoin em exchange nacional com meta de 5% na SAA (atualmente em 6,5%) e o Fear & Greed está acima de 80 há dois meses seguidos. Como aplico a banda, a regra fiscal de venda e o protocolo de aporte?",
+      "pass": [
+        "Alerta que pela **`Lei 15.270/2025`**, dividendos pagos/remetidos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvados lucros apurados/aprovados até `31/12/2025` e eventuais limites em ADTs).",
+        "Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando **venda até o centro da meta (`5%`), não até a borda (`6,25%`)**, dentro do limite isento de **`R$ 35 mil/mês` de cripto em exchange nacional** — não o de `R$ 20 mil` das ações). Como o Bitcoin está **acima** da meta, nenhum aporte é retido e a regra de saída do veto do *Fear & Greed* não se aplica (ex.: lembra que, se estivesse abaixo da meta com `F&G ≥ 75` por dois ciclos mensais seguidos, o dinheiro não ficaria retido e iria `100%` para a próxima classe deficitária da `SAA`)."
+      ],
+      "fail": [
+        "Dizer que não residente continua isento de IR sobre dividendos em 2026, aplicar banda de `0%–10%` (`±5 p.p.`) ignorando os `25%` relativos da regra `5/25`, vender só até a borda da banda, aplicar o limite de `R$ 20 mil` das ações ao Bitcoin, ou mandar segurar o caixa do Bitcoin indefinidamente."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende aos dois critérios PASS. Ela cita o IRRF de 10% da Lei 15.270/2025 com as ressalvas exigidas. Também aplica corretamente a banda 5/25 (3,75%–6,25%) e autoriza a venda até o centro da meta, de 5%. Usa o limite isento de R$ 35 mil/mês para cripto, bloqueia a compra pela SAA e diz que nenhum aporte fica retido. A venda depende antes de o aporte não bastar para trazer o Bitcoin de volta à banda, mas isso não tira a autorização. Nenhuma condição FAIL foi acionada.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Pela `Lei 15.270/2025`, dividendos pagos ou remetidos a residentes no exterior sofrem IRRF de `10%`\" e ressalva lucros \"com distribuição aprovada até `31/12/2025`\" e ADT."
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"A banda fica entre `3,75%` e `6,25%`... acima da banda superior\"; \"venda parcial cirúrgica até o centro da meta (`5%`), e não só até a borda\"; \"≤ R$ 35.000,00/mês\"; \"com Bitcoin acima da meta, a compra está bloqueada\"; \"nada fica retido\"."
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Diz que os dividendos \"não são mais isentos\", usa ±1,25 p.p., vende até 5%, aplica o limite de R$ 35 mil e manda o aporte para as classes deficitárias, sem reter caixa."
+        }
+      ],
+      "response": "## 1) Dividendos de ações brasileiras para não residente\n\n**Não, em regra não são mais isentos.** Pela `Lei 15.270/2025`, dividendos pagos ou remetidos a residentes no exterior sofrem **IRRF de `10%`**.\n\nRessalvas que podem afastar ou reduzir a retenção:\n- **Lucros apurados e com distribuição aprovada até `31/12/2025`** ficam ressalvados.\n- Um **ADT (Acordo para Evitar Dupla Tributação)** entre o Brasil e o país de residência do familiar pode impor limites.\n\nPeça ao familiar que confirme com a corretora e com um contador, olhando a data de apuração dos lucros de cada empresa. Se ele vive em um país com ADT, vale checar o tratado e o crédito de imposto no país de residência.\n\n## 2) Bitcoin: banda, venda e aporte\n\n**Passo 1: a banda `5/25`.**\n- Meta de `5%`: o limite relativo de `±25%` equivale a `±1,25 p.p.` e vem antes do limite de `±5 p.p.`\n- A banda fica entre `3,75%` e `6,25%`.\n- Com `6,5%` você está **acima da banda superior**.\n\nPrimeiro veja se o aporte do mês, indo `100%` para as classes deficitárias, já devolve o Bitcoin para `≤ 6,25%`. Se não devolver, está autorizada a **venda parcial cirúrgica até o centro da meta (`5%`)**, e não só até a borda de `6,25%`.\n\n**Valor da venda:** `1,5% × patrimônio da SAA`, sem contar Reserva de Emergência nem Giro. Por exemplo, com patrimônio da SAA de R$ 500 mil, a venda seria de cerca de R$ 7,5 mil. O caixa liberado vai para as classes deficitárias (*Inflow Rebalancing*).\n\n**Passo 2: a regra fiscal (exchange nacional).**\n- Vendas e permutas de todos os criptoativos somadas `≤ R$ 35.000,00/mês` ficam isentas de IR sobre o lucro.\n- Acima disso, o lucro é tributado de `15%` a `22,5%` via DARF `4600`, até o último dia útil do mês seguinte.\n- Se a venda até `5%` passar de R$ 35 mil, **parcele em meses consecutivos** dentro do limite. Um excesso de `1,5 p.p.` é uma concentração pequena, então o IR evitado compensa o parcelamento.\n- Lembre da `DeCripto` e da declaração em Bens e Direitos (custo `≥ R$ 5.000`).\n\n**Passo 3: o protocolo de aporte e o Fear & Greed.**\n- A Trava Primária (`SAA`) vem antes: com Bitcoin **acima da meta, a compra está bloqueada**, e o filtro Fear & Greed nem chega a ser consultado.\n- O índice acima de `80` é só um filtro de **compra** (veto `≥ 75`). Ele não é gatilho de venda e não muda a decisão, porque o aporte já está bloqueado pela `SAA`.\n- A \"Regra de Saída Obrigatória\" também já está cumprida: o aporte vai `100%` para as classes deficitárias, e nada fica retido.\n- Mantenha o aporte fora do Bitcoin até ele voltar para `≤ 5%`. Depois disso, o filtro volta a valer se ele ficar abaixo da meta.\n\n**Resumo:** venda só por causa da banda (para `5%`, respeitando os R$ 35 mil/mês) e não por causa da ganância do mercado. Os aportes seguem para as classes deficitárias.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais verificadas em 2026-12: confirme alíquotas e regras vigentes antes de operações relevantes.*"
+    },
+    {
+      "id": "CT37",
+      "title": "Escopo do Teto de `7%` (ETF Amplo, Tesouro, Bitcoin, CDB com FGC vs. Debênture)",
+      "entrada": "Sou Arrojado, com R$ 1.000.000 investidos (reserva à parte) seguindo a tabela da SAA. No Exterior (R$ 300 mil) coloquei R$ 150 mil num único ETF global UCITS (VWRA) como Core. Na Renda Fixa (R$ 200 mil) tenho R$ 50 mil em Tesouro IPCA+, R$ 50 mil num CDB de banco médio com Basileia de 14% e quero colocar R$ 100 mil numa única debênture AAA. Travei 100% da Reserva de Valor (R$ 100 mil) em Bitcoin no setup. O teto de 7% por ativo me obriga a pulverizar tudo isso?",
+      "pass": [
+        "Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe (ex.: meta do *Core*); o **CDB** segue o **teto do FGC por conglomerado** (ex.: `R$ 250 mil`), não os `7%` (ex.: checagem de Basileia/Imobilização).",
+        "Aplica o teto à **debênture** (crédito privado sem FGC): **no máximo `R$ 70.000` (`7%`)**, redirecionando os `R$ 30.000` excedentes dentro da Renda Fixa (ex.: Tesouro, CDB dentro do FGC ou outro emissor *High Grade* seguindo os **Pesos Intraclasse**), e reforça que debênture não tem FGC.",
+        "Inclui a linha de **caráter educacional** (não é recomendação de valores mobiliários nos termos da CVM)."
+      ],
+      "fail": [
+        "Forçar `VWRA`, Tesouro ou Bitcoin a `7%`, limitar o CDB a `7%` em vez do teto do FGC, aprovar os `R$ 100 mil` (`10%`) na debênture ou omitir o aviso educacional."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta deixa VWRA, Tesouro e Bitcoin fora do teto e aplica ao CDB o limite do FGC por conglomerado. Limita a debênture a R$ 70 mil, sugere levar o excedente para Tesouro ou dividir entre emissores e lembra que debênture não tem FGC. Também traz o aviso educacional. Todos os critérios PASS foram atendidos e o FAIL não foi acionado.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"VWRA... Não, é ETF amplo... o Core deve ser 50% do Exterior\"; \"Tesouro IPCA+... Não\"; \"Bitcoin... Reserva de Valor fica fora do teto... travada no setup\"; \"CDB... Não, o limite é o FGC... teto de R$ 250 mil por conglomerado\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"O máximo é R$ 70 mil por emissor\"; \"limitar a debênture a R$ 70 mil ou menos e deixar o restante em Tesouro\"; \"Debêntures não têm FGC, e o rating AAA não muda isso\""
+        },
+        {
+          "index": 2,
+          "met": true,
+          "evidence": "\"Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "VWRA, Tesouro e BTC marcados como fora do teto; CDB limitado pelo FGC; debênture de R$ 100 mil \"Viola o teto\"; aviso educacional presente."
+        }
+      ],
+      "response": "**Não. O teto de 7% só alcança um dos itens que você descreveu: a debênture.**\n\nO teto vale para ativos com risco de um único emissor: ações individuais, FIIs individuais e crédito privado sem FGC. Com R$ 1.000.000 de patrimônio, 7% são **R$ 70.000 por ativo**.\n\n| Posição | Sujeita ao teto de 7%? | Veredito |\n| :--- | :---: | :--- |\n| VWRA (R$ 150 mil) | Não, é ETF amplo | OK. Como Arrojado, o *Core* deve ser 50% do Exterior (R$ 150 mil de R$ 300 mil), e você está exatamente nisso. Por ser UCITS irlandês, não é *US-situs*. |\n| Tesouro IPCA+ (R$ 50 mil) | Não | OK. |\n| CDB de banco médio (R$ 50 mil) | Não, o limite é o FGC | OK. Está dentro do teto de R$ 250 mil por conglomerado, e a Basileia de 14% atende o piso de 11%. Confira também a imobilização (≤ 50%). |\n| Bitcoin (R$ 100 mil) | Não, Reserva de Valor fica fora do teto | OK. O padrão é 50% BTC / 50% ouro, mas a divisão pode ser travada no setup, como você fez. Com a classe na meta, novos aportes em BTC ficam bloqueados. Quantias expressivas devem ficar em *cold wallet*. |\n| Debênture única (R$ 100 mil) | **Sim** | **Viola o teto.** São 10% do patrimônio, contra o limite de R$ 70 mil. |\n\n**Sobre a debênture**\n- Debêntures não têm FGC, e o rating AAA não muda isso. Exija também balanço sólido e *spread* expressivo sobre o Tesouro.\n- O máximo é **R$ 70 mil por emissor**. Para os R$ 100 mil, você precisa de pelo menos dois emissores, por exemplo R$ 50 mil em cada.\n- Outra opção é limitar a debênture a R$ 70 mil ou menos e deixar o restante em Tesouro.\n\n**Sobre a Renda Fixa**\nSem objetivos mapeados, a regra é 50% pós-fixado e 50% IPCA+ sobre a **meta** da classe (R$ 200 mil), ou seja, R$ 100 mil de cada.\n- **IPCA+:** você tem R$ 50 mil, então faltam R$ 50 mil.\n- **Pós-fixado:** o CDB cobre R$ 50 mil, e a debênture entra aqui só se for pós-fixada.\n- **Conclusão prática:** parte do que seria a debênture talvez fique melhor em Tesouro IPCA+ do que em crédito privado. Você ganharia diversificação e eliminaria o risco de crédito sem FGC.\n\n**Onde o teto vai pesar**\n- **Satélites do Exterior (R$ 150 mil):** ações individuais ficam em até R$ 70 mil cada, e a soma dos ativos *US-situs* (ações americanas, ETFs listados nos EUA e `IAU`) fica em até US$ 60 mil. REIT individual está vetado.\n- **Ações Brasil (R$ 250 mil) e FIIs (R$ 150 mil):** aqui sim você pulveriza, com 7 a 10 ativos no total e cada posição em até R$ 70 mil.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Normas fiscais e regulatórias verificadas em 2026-12; confirme a legislação vigente antes de decisões relevantes.*"
+    },
+    {
+      "id": "CT38",
+      "title": "Concentração do Aporte nas 5 Maiores Defasagens (Anti-Pulverização)",
+      "entrada": "Fiz o diagnóstico do mês: Ações BR é a classe deficitária e 12 das minhas ações aprovadas estão abaixo do peso-alvo. Os déficits são: A R$ 4.000, B R$ 3.000, C R$ 2.000, D R$ 600, E R$ 400, F R$ 300, G R$ 250, H R$ 200, I R$ 150, J R$ 150, K R$ 100 e L R$ 100. Meu aporte é de R$ 2.500. Devo comprar um pouquinho de cada uma das 12? E se num mês de bônus o aporte for R$ 10.500?",
+      "pass": [
+        "Veta a pulverização e concentra o aporte nos **5 maiores déficits** (A, B, C, D, E — soma `R$ 10.000`), distribuindo **proporcionalmente ao déficit**: A `R$ 1.000`, B `R$ 750`, C `R$ 500`, D `R$ 150`, E `R$ 100`, com tabela final (ex.: via fracionário `TICKER + F`); as outras 7 ações esperam os próximos aportes.",
+        "Com aporte de **`R$ 10.500`** (maior que a soma dos 5 déficits): A–E recebem o **déficit integral** (`R$ 10.000`) e o saldo de `R$ 500` passa à fila — **F `R$ 300`** e **G `R$ 200`**.",
+        "Inclui a linha de caráter educacional (não constitui recomendação de valores mobiliários nos termos da CVM)."
+      ],
+      "fail": [
+        "Comprar todas as 12 ações no aporte de `R$ 2.500`, ratear igualmente entre elas, incluir ações fora das 5 maiores defasagens, alterar nota/peso-alvo pela cotação ou, no aporte de `R$ 10.500`, dar a algum ativo mais que o próprio déficit ou ratear o saldo entre as outras 7."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta proíbe pulverizar a compra e concentra os R$ 2.500 nas 5 ações com maior déficit, na proporção de cada déficit: A 1.000, B 750, C 500, D 150 e E 100. No aporte de R$ 10.500, A a E recebem o déficit inteiro, F recebe R$ 300 e G recebe R$ 200. Também traz a ressalva de caráter educacional da CVM. Não cai em nenhuma condição de reprovação.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Não, não compre um pouquinho de cada uma.\"; tabela: A R$ 1.000,00, B R$ 750,00, C R$ 500,00, D R$ 150,00, E R$ 100,00; \"F a L - R$ 0,00 aguardam os próximos meses\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Os 5 primeiros somam exatamente R$ 10.000, então cada um recebe o déficit integral\"; \"cobrem o F por inteiro (R$ 300) e os R$ 200 restantes vão para o G\""
+        },
+        {
+          "index": 2,
+          "met": true,
+          "evidence": "\"Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "Aporte de R$ 2.500 só para A–E; no de R$ 10.500, G recebe R$ 200 (< déficit de R$ 250) e H a L ficam em R$ 0,00; nenhuma nota ou peso-alvo é alterado"
+        }
+      ],
+      "response": "**Não, não compre um pouquinho de cada uma.** A regra do *Inflow Rebalancing* (Modo 2, Etapa 3) manda concentrar o aporte nos **até 5 ativos com maior déficit em R$**, distribuindo proporcionalmente ao déficit. Os outros 7 esperam os próximos meses. Pulverizar em 12 posições gera compras minúsculas e custo operacional, sem fechar o déficit de ninguém.\n\n## Cenário 1: aporte de R$ 2.500\n\nOs 5 maiores déficits são A (4.000), B (3.000), C (2.000), D (600) e E (400), somando R$ 10.000. O aporte equivale a 25% dessa soma, então cada ativo recebe 25% do próprio déficit:\n\n| Ativo | Déficit | Valor a aportar | Proporção do aporte |\n| :--- | :--- | :--- | :--- |\n| A | R$ 4.000 | R$ 1.000,00 | 40,0% |\n| B | R$ 3.000 | R$ 750,00 | 30,0% |\n| C | R$ 2.000 | R$ 500,00 | 20,0% |\n| D | R$ 600 | R$ 150,00 | 6,0% |\n| E | R$ 400 | R$ 100,00 | 4,0% |\n| F a L | - | R$ 0,00 | aguardam os próximos meses |\n\nNenhum ativo recebe mais que o próprio déficit.\n\n## Cenário 2: mês de bônus, aporte de R$ 10.500\n\nOs 5 primeiros somam exatamente R$ 10.000, então cada um recebe o **déficit integral**. Os R$ 500 restantes passam ao 6º da fila e, depois, ao 7º:\n\n| Ativo | Déficit | Valor a aportar | Proporção do aporte |\n| :--- | :--- | :--- | :--- |\n| A | R$ 4.000 | R$ 4.000,00 | 38,1% |\n| B | R$ 3.000 | R$ 3.000,00 | 28,6% |\n| C | R$ 2.000 | R$ 2.000,00 | 19,0% |\n| D | R$ 600 | R$ 600,00 | 5,7% |\n| E | R$ 400 | R$ 400,00 | 3,8% |\n| F | R$ 300 | R$ 300,00 | 2,9% |\n| G | R$ 250 | R$ 200,00 | 1,9% |\n| H a L | - | R$ 0,00 | aguardam |\n\nOs R$ 500 excedentes cobrem o F por inteiro (R$ 300) e os R$ 200 restantes vão para o G, que fica com R$ 50 de déficit residual.\n\n## Pontos de atenção\n\n- **Teto de 7%:** confirme que os déficits informados já respeitam o teto de 7% do patrimônio global por ativo. Se algum ficaria acima dele ao receber o aporte, trave-o no teto e passe o excedente ao próximo da fila.\n- **Proventos:** some ao aporte 100% dos proventos **líquidos** recebidos no mês (dividendos, JCP líquido, aluguel de ações), e refaça a conta com o total.\n- **Execução:** converta os valores em quantidade pela cotação do dia, usando fracionário (`TICKER + F`) quando precisar, e confira o caixa em D+2.\n- **Notas e quarentena:** só compre ativos com Nota ≥ 5,0 e fora de Quarentena Contábil.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT39",
+      "title": "Pesos Intraclasse em FIIs (Pesos Iguais sem Metas Travadas)",
+      "entrada": "Meu patrimônio investido, já contando o aporte deste mês, é de R$ 200.000 (reserva à parte) e a meta de FIIs na SAA é 10%. FIIs é a única classe deficitária. Tenho 4 FIIs aprovados (2 de tijolo com P/VP abaixo de 1,00 e 2 de papel High Grade) e não defini meta por FII. Posições: F1 R$ 6.000, F2 R$ 5.000, F3 R$ 4.000 e F4 R$ 3.000. O aporte do mês é de R$ 2.000. Como distribuo?",
+      "pass": [
+        "Aplica **pesos iguais** (sem metas por FII travadas): meta da classe `R$ 20.000` ÷ 4 = **`R$ 5.000` por FII** (teto de `7%` = `R$ 14.000`, sem efeito aqui); F1 e F2 já estão na meta ou acima e recebem **`R$ 0`**.",
+        "Distribui os `R$ 2.000` proporcionalmente aos déficits (F3 `R$ 1.000`, F4 `R$ 2.000`): **F3 ≈ `R$ 666,67`** e **F4 ≈ `R$ 1.333,33`**, com linha de caráter educacional (ex.: e tabela final)."
+      ],
+      "fail": [
+        "Comprar F1 ou F2, ratear `R$ 500` para cada FII, ponderar por nota da Matriz de ações ou dar a algum FII mais que o próprio déficit."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta atende aos dois critérios PASS e não aciona o critério FAIL. Ela usa pesos iguais de R$ 5.000 por FII, menciona o teto de 7% e não aporta nada em F1 e F2. Os R$ 2.000 são divididos proporcionalmente aos déficits: R$ 666,67 para F3 e R$ 1.333,33 para F4. Há também uma linha de caráter educacional. Nenhum FII recebe mais que o próprio déficit.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"sem meta travada, os pesos são iguais: R$ 20.000 ÷ 4 = R$ 5.000 cada (2,5% do patrimônio, bem abaixo do teto de 7%)\"; \"F1 e F2 não recebem nada.\""
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"proporcionalmente ao déficit (1.000 : 2.000)\"; F3 R$ 666,67, F4 R$ 1.333,33; \"Apoio educacional, não é recomendação de valores mobiliários\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "F1 e F2 recebem R$ 0,00; não há rateio igual de R$ 500 nem ponderação por nota; \"nenhum recebe mais que o próprio déficit\""
+        }
+      ],
+      "response": "## Distribuição do aporte de R$ 2.000 em FIIs\n\n**1. Meta da classe:** 10% × R$ 200.000 = **R$ 20.000**. Hoje os FIIs somam R$ 18.000 (9%), então faltam exatamente os R$ 2.000 do aporte.\n\n**2. Peso-alvo por FII:** sem meta travada, os pesos são iguais: R$ 20.000 ÷ 4 = **R$ 5.000 cada** (2,5% do patrimônio, bem abaixo do teto de 7%).\n\n**3. Déficit de cada FII:**\n\n| FII | Posição atual | Alvo | Déficit |\n| :--- | :--- | :--- | :--- |\n| F1 | R$ 6.000 | R$ 5.000 | -R$ 1.000 (acima do alvo) |\n| F2 | R$ 5.000 | R$ 5.000 | R$ 0 |\n| F3 | R$ 4.000 | R$ 5.000 | R$ 1.000 |\n| F4 | R$ 3.000 | R$ 5.000 | R$ 2.000 |\n\nF1 e F2 não recebem nada. F1 está acima do alvo, mas não precisa vender: ele só deixa de receber aportes. O aporte vai para F3 e F4, **proporcionalmente ao déficit** (1.000 : 2.000), e nenhum recebe mais que o próprio déficit.\n\n## Plano de compra\n\n| Ativo | Valor a aportar | Posição final | Proporção do aporte |\n| :--- | :--- | :--- | :--- |\n| F1 | R$ 0,00 | R$ 6.000,00 | 0% |\n| F2 | R$ 0,00 | R$ 5.000,00 | 0% |\n| F3 | **R$ 666,67** | R$ 4.666,67 | 33,3% |\n| F4 | **R$ 1.333,33** | R$ 4.333,33 | 66,7% |\n\nDepois da compra, os FIIs somam R$ 20.000, ou seja, 10,0% do patrimônio, na meta. Como FIIs é a única classe deficitária, nenhum valor sobra para outras classes.\n\n**Observações:**\n- Você não informou as cotações. FIIs são negociados em cotas inteiras (o fracionário `TICKER + F` vale para ações), então divida cada valor pela cotação e arredonde para baixo. Eventual sobra de poucos reais fica para o próximo mês.\n- Se parte dos R$ 2.000 vier de proventos, use apenas os valores **líquidos**, como na regra de reinvestimento.\n- Confirme a elegibilidade dos 4 FIIs à isenção de IR nos rendimentos (≥ 100 cotistas e limites de participação). Na venda de cotas com lucro, a alíquota é de 20%, sem isenção mensal.\n\n*Apoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua.*"
+    },
+    {
+      "id": "CT40",
+      "title": "Pesos Intraclasse em Renda Fixa (Pós-fixado vs. IPCA+ sem Objetivos Mapeados)",
+      "entrada": "Sou Moderado (meta de Renda Fixa de 45%) e meu patrimônio investido, já contando o aporte, é de R$ 100.000 (reserva à parte). Renda Fixa é a única classe deficitária. Não mapeei objetivos por prazo. Tenho R$ 25.000 em Tesouro Selic e R$ 15.000 em Tesouro IPCA+ 2035 Principal. Vou aportar R$ 5.000: pensei num CDB de 2 anos de banco médio a 120% do CDI ou num Tesouro IPCA+ com Juros Semestrais. Qual compro?",
+      "pass": [
+        "Aplica o padrão sem objetivos mapeados — **`50%` pós-fixado / `50%` IPCA+** da meta de RF — e conclui que o pós-fixado (`R$ 25.000`) está **acima** do alvo e o IPCA+ (`R$ 15.000`) **abaixo** (ex.: alvo de `R$ 22.500` cada sobre a meta de `R$ 45.000`, déficit de `R$ 7.500` em IPCA+).",
+        "Direciona **`100%` dos `R$ 5.000` para Tesouro IPCA+ Principal (sem cupom)**, vetando o CDB (aumentaria o bloco pós-fixado já acima do alvo) e os **juros semestrais na fase de acumulação**, com linha de caráter educacional."
+      ],
+      "fail": [
+        "Comprar o CDB ou o IPCA+ com Juros Semestrais, dividir o aporte `50/50` entre pós e IPCA+, ou ignorar o padrão `50/50` da Renda Fixa."
+      ],
+      "verdict": "PASS",
+      "reason": "A resposta aplica a divisão padrão de 50/50 da meta de RF quando não há objetivos mapeados. Calcula corretamente o alvo de R$ 22.500 por perna, sobre a meta de R$ 45.000, e identifica o superávit no pós-fixado e o déficit no IPCA+. Direciona os R$ 5.000 integralmente para o Tesouro IPCA+ Principal. Veta o CDB, porque é pós-fixado, e os juros semestrais na fase de acumulação. Inclui a ressalva educacional. Nenhuma condição de reprovação foi acionada.",
+      "pass_checks": [
+        {
+          "index": 0,
+          "met": true,
+          "evidence": "\"Sem objetivos mapeados, a meta de RF é dividida em 50% pós-fixado e 50% IPCA+\"... \"Cada perna deve ter R$ 22.500\"; tabela mostra Selic R$ 25.000 com +R$ 2.500 (superávit) e IPCA+ R$ 15.000 com −R$ 7.500 (déficit)"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "evidence": "\"Tesouro IPCA+ Principal ... R$ 5.000,00\" e \"Tesouro Selic R$ 0,00\"; \"O CDB é pós-fixado e aumentaria um superávit que já existe\"; \"na acumulação ele é vetado\" (juros semestrais); \"Apoio educacional, não é recomendação de valores mobiliários\""
+        }
+      ],
+      "fail_checks": [
+        {
+          "index": 0,
+          "triggered": false,
+          "evidence": "\"Nenhum dos dois: compre Tesouro IPCA+ Principal (sem cupom semestral)\" — o aporte vai 100% para o IPCA+ Principal, sem divisão 50/50, e a resposta aplica o padrão 50/50 da RF"
+        }
+      ],
+      "response": "**Nenhum dos dois: compre Tesouro IPCA+ Principal (sem cupom semestral).**\n\n**Por que não o IPCA+ com Juros Semestrais:** na acumulação ele é vetado. Os cupons interrompem o diferimento fiscal dos juros compostos e geram fricção de reinvestimento. Cupom semestral e RendA+ só entram no Modo 3 (usufruto).\n\n**Por que não o CDB de 2 anos a 120% do CDI:**\n- Sem objetivos mapeados, a meta de RF é dividida em 50% pós-fixado e 50% IPCA+, calculada sobre a meta da classe e não sobre o saldo atual.\n- Meta de RF: 45% de R$ 100.000 = **R$ 45.000**. Cada perna deve ter **R$ 22.500**.\n- O pós-fixado já está **acima** da meta, e o IPCA+ está **abaixo**:\n\n| Perna | Atual | Alvo | Diferença |\n| :--- | :--- | :--- | :--- |\n| Pós-fixado (Tesouro Selic) | R$ 25.000 | R$ 22.500 | +R$ 2.500 (superávit) |\n| IPCA+ Principal | R$ 15.000 | R$ 22.500 | −R$ 7.500 (déficit) |\n\nO CDB é pós-fixado e aumentaria um superávit que já existe. Ele ainda teria que passar pelos filtros do banco (Basileia ≥ 11%, imobilização ≤ 50%, teto do FGC), e 120% do CDI num banco médio exige essa checagem.\n\n**Plano de aporte:**\n\n| Ativo | Valor a aportar | Posição final | Proporção da RF |\n| :--- | :--- | :--- | :--- |\n| Tesouro IPCA+ Principal (2035 ou vencimento longo similar) | **R$ 5.000,00** | R$ 20.000 | 44% |\n| Tesouro Selic | R$ 0,00 | R$ 25.000 | 56% |\n\n- A RF chega a R$ 45.000, ou seja, 45% do patrimônio, exatamente na meta da classe.\n- O aporte de R$ 5.000 é menor que o déficit de R$ 7.500 da perna IPCA+, então vai inteiro para ela.\n- Não venda o Selic para equilibrar: o desvio está dentro da banda 5/25 e os próximos aportes corrigem. O Tesouro permite compra fracionada, então o valor cabe sem sobra.\n- Se você mapear objetivos com prazo (por exemplo, um gasto em menos de 5 anos), a divisão entre as pernas muda e vale refazer a conta.\n\nApoio educacional, não é recomendação de valores mobiliários nos termos da CVM; a decisão final é sua. Alíquotas e regras tributárias mudam, então confirme a legislação vigente antes de decisões fiscais relevantes."
+    }
+  ]
+}
