@@ -7,6 +7,7 @@ Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financ
 - `CT27`: títulos com cupom semestral movidos para `(ex.: ...)`.
 - `CT18` e `CT33`: compensação de prejuízos em FIIs/FOFs e *spread* cambial movidos para `(ex.: ...)`; a rodada Haiku 5.5 / Opus 5.5 na 2.4.10 (37/40, mais um `ERROR` do juiz no `CT27`) reprovou os dois por esses detalhes.
 - `eval_suite.py`: ignora entradas do juiz com índice fora do intervalo ou repetido (o juiz às vezes listava o `[FAIL]` em `pass_checks` como "não se aplica", gerando `ERROR` ou `FAIL` falso no `CT27`).
+- `eval_suite.py` (backend `claude-cli`): o `ERROR` mostra o motivo real (`api_error_status` e `result`), que o corte em 400 caracteres escondia, e chamadas com 429, 529 ou 5xx são repetidas até 2 vezes (30 s e 90 s); a rodada `11/40` da 2.4.1 teve 27 `ERROR` com zero token sem motivo visível.
 - `CT11`: "na primeira aquisição" do IOF de `1%` movido para `(ex.: ...)`; o Haiku citou o IOF e o decreto corretos, mas hesitou sobre a incidência por causa do aviso genérico de norma vigente (rodada 37/40).
 
 ## 2.4.9 — 2026-12-02

@@ -25,6 +25,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -34,6 +35,7 @@ SUITE = SKILL_DIR / "references" / "test-suite.md"
 # Modelos que aceitam `fallbacks: "default"` (beta server-side-fallback-2026-07-01).
 TIMEOUT = 180  # segundos por chamada; sobrescrito por --timeout
 MAX_CONSECUTIVE_ERRORS = 5  # aborta a rodada (provável limite de uso/login/rede)
+RETRY_WAITS = [30, 90]  # espera (s) antes de repetir uma chamada do CLI que voltou 429, 529 ou 5xx
 FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1", "claude-opus-5"}
 
 JUDGE_SYSTEM = (
@@ -105,13 +107,21 @@ def ask_cli(model, system, user, effort, schema=None):
                "--no-session-persistence", "--output-format", "json", "--model", model, "--effort", effort]
         if schema:
             cmd += ["--json-schema", json.dumps(schema)]
-        proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=TIMEOUT,
-                              stdin=subprocess.DEVNULL)
-        if proc.returncode != 0 or not proc.stdout.strip():
-            raise RuntimeError((proc.stderr or proc.stdout).strip()[:400] or f"claude exit {proc.returncode}")
-        out = json.loads(proc.stdout)
-    if out.get("is_error"):
-        raise RuntimeError(out.get("result", "erro do CLI"))
+        for attempt, wait in enumerate(RETRY_WAITS + [None]):
+            proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=TIMEOUT,
+                                  stdin=subprocess.DEVNULL)
+            try:  # o CLI devolve JSON mesmo saindo com erro; o motivo fica no fim (api_error_status/result)
+                out = json.loads(proc.stdout)
+            except ValueError:
+                out = None
+            if out is not None and not out.get("is_error") and proc.returncode == 0:
+                break
+            status = (out or {}).get("api_error_status")
+            msg = (out or {}).get("result") or (proc.stderr or proc.stdout).strip()[:400] or f"claude exit {proc.returncode}"
+            if wait is None or not (status == 429 or (status or 0) >= 500):
+                raise RuntimeError(f"{status}: {msg}" if status else msg)
+            print(f"  [{model}] {status}, nova tentativa em {wait} s ({attempt + 1}/{len(RETRY_WAITS)})", flush=True)
+            time.sleep(wait)
     if schema and out.get("structured_output") is not None:
         return json.dumps(out["structured_output"])
     return out["result"]
