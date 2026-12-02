@@ -2,6 +2,10 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.5 — 2026-12-01
+- `SKILL.md`: BDRs vetados (não "desencorajados") e proibidos como meio-termo ou porta de entrada; a rodada completa Haiku 5.5 / Opus 5.5 na 2.4.4 (31/40) mostrou o Haiku oferecendo BDR no `CT4`.
+- `CT10`, `CT15`, `CT22`, `CT29` e `CT35`: detalhes acessórios movidos para `(ex.: ...)`.
+
 ## 2.4.4 — 2026-12-01
 - `SKILL.md`: custódia remunerada sem promessa de "liquidez imediata de venda". Pela FAQ de empréstimo de ativos da B3, as ações ficam na titularidade do tomador e vender exige pedir a devolução antecipada (mínimo de 2 a 3 pregões); proventos são reembolsados na mesma data, ajustados às condições fiscais do doador; o IR regressivo (`22,5%` a `15%`) foi confirmado. O `CT10` falhava com Haiku 5.5 porque a skill afirmava o contrário.
 - `CT10` reescrito de acordo.

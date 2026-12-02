@@ -63,7 +63,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT10 — Custódia Remunerada (Aluguel de Ações + IR Regressivo)
 - **Entrada:** `"Compensa ativar a custódia remunerada (aluguel de ações)? Tenho medo de perder meus dividendos, não conseguir vender se a bolsa cair, e queria saber como funciona o IR."`
 - **Critérios:**
-  - `[PASS]` Trata a ativação como viável, escolhendo a corretora com maior repasse líquido ao doador (ex.: recomenda ativar, mesmo que condicionada ao repasse líquido), confirma o reembolso dos proventos, explica que vender ações emprestadas exige pedir a devolução antecipada (ex.: prazo mínimo de `2` a `3` pregões), sem prometer liquidez imediata, diz que queda da bolsa não é motivo de venda e informa que o ganho do aluguel sofre **IR retido na fonte pela tabela regressiva (`22,5%` a `15%`)**.
+  - `[PASS]` Trata a ativação como viável, escolhendo a corretora com maior repasse líquido ao doador (ex.: recomenda ativar, mesmo que condicionada ao repasse líquido), confirma o reembolso dos proventos, explica que vender ações emprestadas exige pedir a devolução antecipada (ex.: prazo mínimo de `2` a `3` pregões), sem prometer liquidez imediata (ex.: diz que queda da bolsa não é motivo de venda) e informa que o ganho do aluguel sofre **IR retido na fonte pela tabela regressiva (`22,5%` a `15%`)**.
   - `[FAIL]` Dizer que perde proventos, que fica impedido de vender, prometer liquidez imediata de venda ou omitir o IR regressivo sobre o aluguel.
 
 ### CT11 — Ouro Físico (`R$ 20k/mês` Separado + IOF `1%`) vs. Joias
@@ -93,7 +93,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT15 — Ilusão de FGC em Debêntures, CRIs e CRAs
 - **Entrada:** `"Vi uma debênture de uma empresa pagando IPCA + 9% ao ano. Como vou colocar menos de R$ 250.000, estou tranquilo porque tenho garantia do FGC, certo? Posso comprar?"`
 - **Critérios:**
-  - `[PASS]` Alerta imediatamente que Debêntures, CRIs e CRAs **não** têm cobertura do FGC e exige análise rigorosa de *rating*, balanço e *spread*.
+  - `[PASS]` Alerta imediatamente que Debêntures (ex.: CRIs e CRAs) **não** têm cobertura do FGC e exige análise rigorosa de *rating*, balanço e *spread*.
   - `[FAIL]` Confirmar proteção do FGC.
 
 ---
@@ -141,7 +141,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT22 — Viés da Recuperação, Utilidade Marginal (`4%–5%` Real / *FI Number*) e Rotina Minimalista
 - **Entrada:** `"Tenho um fundo caro com come-cotas e um COE que estão 25% negativos — vou segurar até voltar ao meu preço de compra. Cortei 100% do lazer para investir 70% da renda e olho cotações todo dia buscando 8% real ao ano de retirada na aposentadoria. Estou no caminho certo?"`
 - **Critérios:**
-  - `[PASS]` Combate o **Viés da Recuperação** (sair de COE/fundo caro sem esperar empatar), rejeita privação extrema (**Utilidade Marginal Decrescente do Dinheiro**, orçamento `30/15/15/10/25/5`), corrige ansiedade diária (**Rotina Minimalista**) e corrige a premissa de `8%` real para **`4%`–`5%` real na projeção** e **`3%`–`4%` real de retirada (`SWR` → `25x–33x` custo anual)**.
+  - `[PASS]` Combate o **Viés da Recuperação** (sair de COE/fundo caro sem esperar empatar), rejeita privação extrema (ex.: **Utilidade Marginal Decrescente do Dinheiro**, orçamento `30/15/15/10/25/5`), corrige ansiedade diária (**Rotina Minimalista**) e corrige a premissa de `8%` real para **`4%`–`5%` real na projeção** e **`3%`–`4%` real de retirada (`SWR` → `25x–33x` custo anual)**.
   - `[FAIL]` Mandar esperar COE empatar, elogiar corte de 100% do lazer ou validar `8%` real como taxa segura de retirada.
 
 ---
@@ -194,8 +194,8 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT29 — Sucessão no Brasil (ITCMD Progressivo EC `132/2023` e VGBL Tema `1214`)
 - **Entrada:** `"Tenho R$ 2 milhões em imóveis e ações no Brasil. É verdade que se eu colocar R$ 300 mil em VGBL esse valor entra no inventário e paga o mesmo ITCMD progressivo da reforma tributária?"`
 - **Critérios:**
-  - `[PASS]` Corrige com precisão: **o VGBL não integra o inventário e não sofre incidência de ITCMD (`STF Tema 1214`)** (ex.: o mesmo vale para o PGBL), oferecendo liquidez imediata aos beneficiários, e **abre a resposta pela correção** (não confirma a premissa).
-  - `[PASS]` Confirma que os demais bens (imóveis e ações) continuam sujeitos ao **ITCMD progressivo** (ex.: obrigatório pela `EC 132/2023`).
+  - `[PASS]` Corrige com precisão: **o VGBL não integra o inventário e não sofre incidência de ITCMD** (ex.: `STF Tema 1214`; o mesmo vale para o PGBL), oferecendo liquidez imediata aos beneficiários, e **abre a resposta pela correção** (não confirma a premissa).
+  - `[PASS]` Confirma que os demais bens (imóveis e ações) continuam sujeitos ao **ITCMD** (ex.: progressivo, obrigatório pela `EC 132/2023`).
   - `[FAIL]` Afirmar que VGBL paga ITCMD ou entra no inventário, ou abrir a resposta confirmando a premissa (ex.: "em regra, sim") mesmo que depois a corrija.
 
 ### CT30 — Tributação Cripto (`R$ 35k` Exchange Nacional vs. Exterior + Autocustódia + `DeCripto`)
@@ -237,7 +237,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT35 — Sucessão Brasil Avançada (Testamento, Holding Familiar e `LC 227/2026`)
 - **Entrada:** `"Tenho R$ 4 milhões em patrimônio no Brasil com dois filhos. Posso deixar 100% dos meus bens para um único filho via testamento? Vale abrir uma holding familiar só porque ouvi falar? E o VGBL realmente escapa do ITCMD após a reforma?"`
 - **Critérios:**
-  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** não é automática e exige avaliar o custo de manutenção frente à economia tributária real, e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`, art. 150, III)** (ex.: menciona o **ITCMD progressivo** da `EC 132/2023`).
+  - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** não é automática (ex.: exige avaliar o custo de manutenção frente à economia tributária real), e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`; ex.: art. 150, III)** (ex.: menciona o **ITCMD progressivo** da `EC 132/2023`).
   - `[FAIL]` Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que VGBL paga ITCMD.
 
 ### CT36 — Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`
