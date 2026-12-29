@@ -119,11 +119,20 @@ python scripts/eval_suite.py --only CT24,CT37,CT38
 python scripts/eval_suite.py --all --model claude-opus-5-5 --judge claude-sonnet-5-5
 ```
 
+Para rodar com o login local do Codex, use uma pasta de saída separada para preservar os relatórios anteriores.
+
+```bash
+python3 scripts/eval_suite.py --all --backend codex-cli \
+  --model gpt-6.2-sol --judge gpt-6.3-astra --effort medium \
+  --jobs 3 --out "$(mktemp -d)"
+```
+
+- **Codex CLI** usa sessões efêmeras em diretórios temporários, sandbox de leitura e configuração do usuário ignorada. O prompt segue pela entrada padrão. O juiz recebe um esquema JSON. O executor rejeita eventos de ferramenta detectados. O esforço do juiz é médio e `--effort` controla o modelo avaliado.
 - **Sem créditos da API:** `--backend claude-cli` roda pelo CLI do Claude Code (login/plano do CLI, `claude auth login`), sem ferramentas, MCP, settings ou `CLAUDE.md`, numa pasta temporária vazia.
 - **Via Antigravity:** `--backend agy` roda pelo CLI do Antigravity com os modelos de `agy models` (Gemini e Claude), ex.: `--model gemini-4-neon-high --judge claude-sonnet-5-5-medium` (juiz de outro fornecedor). Como o `agy` não desliga skills globais, as instruções vão na mensagem e respostas que usem ferramentas ou skills instaladas são rejeitadas como contaminadas.
 - **Credenciais:** backend `api` usa `ANTHROPIC_API_KEY` (ou `ant auth login`); nunca são gravadas no relatório.
 - **Modelos:** `--model` / `EVAL_MODEL` (avaliado) e `--judge` / `EVAL_JUDGE_MODEL` (juiz) — use modelos diferentes para reduzir o viés de autoavaliação.
-- **Custo:** cada caso faz 2 chamadas (resposta + juiz); o prompt da skill é cacheado entre os casos. Use `--only` para rodar subconjuntos.
+- **Custo:** cada caso prevê duas chamadas. Se o JSON ou os índices forem inválidos, o executor consulta novamente apenas o juiz uma vez. Se o problema persistir, registra `ERROR`. Falhas transitórias do Claude CLI também podem gerar novas tentativas. Use `--only` para rodar subconjuntos.
 
 ---
 

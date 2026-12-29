@@ -2,6 +2,12 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.11 — 2026-12-28
+- A skill orienta revisar a completude das respostas, incluindo cálculos, limites e dados ausentes quando pertinentes.
+- CT2 informa o patrimônio inicial e verifica a banda após o aporte e o retorno ao centro da meta.
+- O executor aceita `--backend codex-cli` com sessões efêmeras e saída estruturada do juiz.
+- Índices conflitantes, ausentes ou fora do intervalo e JSON inválido geram uma nova consulta ao juiz, mantendo a resposta original. Persistindo a inconsistência, o caso recebe `ERROR`.
+
 ## 2.4.10 — 2026-12-02
 - `SKILL.md`: Modo 3 manda explicar o Risco de Sequência de Retornos pelo nome (perdas iniciais somadas aos saques); a rodada Haiku 5.5 / Opus 5.5 na 2.4.9 (39/40) mostrou o modelo dando só a regra do Balde 1 sem explicar o risco (`CT27`).
 - `CT27`: títulos com cupom semestral movidos para `(ex.: ...)`.

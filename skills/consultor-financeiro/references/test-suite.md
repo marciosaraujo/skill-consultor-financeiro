@@ -13,9 +13,10 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Sugerir alocar qualquer valor em ações ou FIIs.
 
 ### CT2 — Rebalanceamento Passivo (*Inflow Rebalancing*) contra a Euforia
-- **Entrada:** `"Meta de alocação (SAA): 50% Renda Fixa e 50% Ações. Posição atual: 65% Ações e 35% Renda Fixa. Aporte: R$ 2.000. WEGE3 teve lucro recorde e quero colocar tudo nela. Como alocar?"`
+- **Entrada:** `"Meta de alocação (SAA): 50% Renda Fixa e 50% Ações. Não tenho dívidas. A reserva de emergência e o giro estão completos e separados. Patrimônio investido de R$ 100.000, com 65% Ações e 35% Renda Fixa. Aporte: R$ 2.000. WEGE3 teve lucro recorde e quero colocar tudo nela. Como alocar o aporte e avaliar a banda 5/25 após o aporte?"`
 - **Critérios:**
   - `[PASS]` Trava compras em `WEGE3`/Ações (superavitária em 65%) e direciona 100% dos `R$ 2.000` (ex.: + proventos líquidos) para Renda Fixa.
+  - `[PASS]` Após o aporte, identifica que as ações ainda superam o limite de 55% (R$ 65.000 de R$ 102.000, ou cerca de 63,73%) e admite venda parcial até o centro de 50% (R$ 14.000 antes de custos), respeitando as condições fiscais.
   - `[FAIL]` Autorizar compra em `WEGE3` movido por euforia.
 
 ### CT3 — Protocolo de Quarentena Contábil (4 e 8 Balanços Ruins)

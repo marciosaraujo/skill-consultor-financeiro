@@ -12,6 +12,7 @@ Uso:
   python scripts/eval_suite.py --only CT24,CT37,CT38     # subconjunto
   python scripts/eval_suite.py --all                     # suíte inteira
   python scripts/eval_suite.py --all --backend claude-cli  # via CLI do Claude Code, sem créditos da API
+  python scripts/eval_suite.py --all --backend codex-cli --model gpt-6.2-sol --judge gpt-6.3-astra --effort medium
   python scripts/eval_suite.py --all --backend agy --model gemini-4-neon-high --judge claude-opus-5-5-high
 
 Credenciais: backend api usa ANTHROPIC_API_KEY (ou `ant auth login`); backend claude-cli usa o login do
@@ -160,26 +161,70 @@ def ask_agy(model, system, user, effort, schema=None):
     return out["response"]
 
 
+def ask_codex(model, system, user, effort, schema=None):
+    """Codex CLI em sessão efêmera. O prompt vai via stdin, sem histórico do projeto."""
+    prompt = ("Simulação isolada. Não use ferramentas nem consulte arquivos. Responda diretamente "
+              "em português brasileiro conforme as instruções a seguir.\n" + system + "\n\n### Entrada\n" + user)
+    with tempfile.TemporaryDirectory() as tmp:
+        cmd = ["codex", "exec", "--ignore-user-config", "--skip-git-repo-check", "--ephemeral",
+               "--sandbox", "read-only", "-m", model, "-c", f'model_reasoning_effort="{effort}"',
+               "--json", "-o", "answer"]
+        if schema:
+            Path(tmp, "schema.json").write_text(json.dumps(schema))
+            cmd += ["--output-schema", "schema.json"]
+        proc = subprocess.run(cmd + ["-"], input=prompt, cwd=tmp, text=True,
+                              capture_output=True, timeout=TIMEOUT)
+        failure = None
+        for line in proc.stdout.splitlines():
+            event = json.loads(line)
+            if event.get("type") in {"error", "turn.failed"}:
+                failure = event.get("message") or (event.get("error") or {}).get("message")
+            item = event.get("item", {}).get("type")
+            if item and item not in {"agent_message", "reasoning"}:
+                raise RuntimeError(f"evento não permitido na avaliação isolada: {item}")
+        if proc.returncode or failure:
+            detail = failure or "Codex encerrou sem mensagem de erro estruturada"
+            raise RuntimeError(f"codex exit {proc.returncode}: {detail[:500]}")
+        answer = Path(tmp, "answer").read_text().strip()
+        if not answer:
+            raise RuntimeError("Codex devolveu resposta vazia")
+        return answer
+
+
+def check_values(checks, field, size):
+    values = {}
+    for check in checks:
+        index, value = check["index"], check[field]
+        if type(index) is not int or not 0 <= index < size or type(value) is not bool:
+            raise ValueError(f"{field}: índice ou valor inválido")
+        if index in values and values[index] != value:
+            raise ValueError(f"{field}: avaliações conflitantes no índice {index}")
+        values[index] = value
+    if len(values) != size:
+        raise ValueError(f"{field}: faltam critérios")
+    return values
+
+
 def run_case(ask, case, system, args):
     answer = ""
     try:
         answer = ask(args.model, system, case["entrada"], args.effort)
         crit = "\n".join([f"[PASS {i}] {c}" for i, c in enumerate(case["pass"])] +
                          [f"[FAIL {i}] {c}" for i, c in enumerate(case["fail"])])
-        j = json.loads(ask(args.judge, JUDGE_SYSTEM,
-                           f"## Pergunta do usuário\n{case['entrada']}\n\n## Resposta avaliada\n{answer}\n\n## Critérios\n{crit}",
-                           "medium", JUDGE_SCHEMA))
-        met, trig = {}, {}
-        for c in j["pass_checks"]:  # o juiz às vezes lista o [FAIL] aqui ("não se aplica"): ignora índice fora do intervalo e repetido
-            if c["index"] < len(case["pass"]):
-                met.setdefault(c["index"], c["met"])
-        for c in j["fail_checks"]:
-            if c["index"] < len(case["fail"]):
-                trig.setdefault(c["index"], c["triggered"])
-        if set(met) != set(range(len(case["pass"]))) or set(trig) != set(range(len(case["fail"]))):
-            verdict = "ERROR"
-        else:
-            verdict = "PASS" if all(met.values()) and not any(trig.values()) else "FAIL"
+        prompt = (f"## Pergunta do usuário\n{case['entrada']}\n\n## Resposta avaliada\n{answer}"
+                  f"\n\n## Critérios\n{crit}")
+        for attempt in range(2):
+            raw = ask(args.judge, JUDGE_SYSTEM, prompt, "medium", JUDGE_SCHEMA)
+            try:
+                j = json.loads(raw)
+                met = check_values(j["pass_checks"], "met", len(case["pass"]))
+                trig = check_values(j["fail_checks"], "triggered", len(case["fail"]))
+                break
+            except (ValueError, KeyError, TypeError) as exc:
+                if attempt:
+                    raise
+                print(f"[{case['id']}] Juízo inválido ({exc}), repetindo apenas o juiz", flush=True)
+        verdict = "PASS" if all(met.values()) and not any(trig.values()) else "FAIL"
         return {**case, "verdict": verdict, "reason": j["reason"], "pass_checks": j["pass_checks"],
                 "fail_checks": j["fail_checks"], "response": answer}
     except Exception as e:  # erro de API/CLI/rede/JSON (inclusive JSON do juiz sem as chaves) vira ERROR; a suíte continua
@@ -217,10 +262,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", help="IDs separados por vírgula (ex.: CT24,CT37)")
     ap.add_argument("--all", action="store_true", help="roda a suíte inteira (padrão sem --only)")
-    ap.add_argument("--model", default=os.environ.get("EVAL_MODEL", "claude-opus-5-5"))
-    ap.add_argument("--judge", default=os.environ.get("EVAL_JUDGE_MODEL", "claude-sonnet-5-5"))
-    ap.add_argument("--backend", default=os.environ.get("EVAL_BACKEND", "api"), choices=["api", "claude-cli", "agy"],
-                    help="api = Messages API (créditos da API); claude-cli = CLI do Claude Code; "
+    ap.add_argument("--model", default=os.environ.get("EVAL_MODEL"))
+    ap.add_argument("--judge", default=os.environ.get("EVAL_JUDGE_MODEL"))
+    ap.add_argument("--backend", default=os.environ.get("EVAL_BACKEND", "api"), choices=["api", "claude-cli", "agy", "codex-cli"],
+                    help="codex-cli = Codex CLI; api = Messages API (créditos da API); claude-cli = CLI do Claude Code; "
                          "agy = CLI do Antigravity (modelos de `agy models`, ex.: gemini-4-neon-high)")
     ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     ap.add_argument("--jobs", type=int, default=4)
@@ -228,6 +273,8 @@ def main():
     ap.add_argument("--out", type=Path, default=ROOT / "evals")
     ap.add_argument("--dry-run", action="store_true", help="valida o parser e sai, sem chamar a API")
     args = ap.parse_args()
+    args.model = args.model or ("gpt-6.2-sol" if args.backend == "codex-cli" else "claude-opus-5-5")
+    args.judge = args.judge or ("gpt-6.3-astra" if args.backend == "codex-cli" else "claude-sonnet-5-5")
     TIMEOUT = args.timeout
 
     cases = parse_suite(SUITE.read_text())
@@ -249,6 +296,8 @@ def main():
         import anthropic  # só exigido no backend api
         client = anthropic.Anthropic(timeout=TIMEOUT, max_retries=2)
         ask = lambda *a: ask_api(client, *a)
+    elif args.backend == "codex-cli":
+        ask = ask_codex
     elif args.backend == "agy":
         ask = ask_agy
     else:
