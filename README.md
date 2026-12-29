@@ -28,7 +28,7 @@ A skill identifica automaticamente o estágio do investidor:
 - **Renda Fixa & Bancos:** Carência mínima de `6 meses` em LCI/LCA sem índice de preços (`Res. CMN 5.215/2025`), **FGC (`Res. CMN 5.295/2026`)** (cobertura até a data da liquidação + regras prudenciais de Ativo de Referência/TPF para bancos), **ETFs de RF por PMRC (`25%` / `20%` / `15%`)**, ausência de FGC em Debêntures/CRIs/CRAs e Basileia `≥ 11%`.
 - **Ações Brasil, FIIs & B3:** Isenção de ações para **total vendido `≤ R$ 20 mil/mês`**, **JCP a `17,5%` (`LC 224/2025`)**, **Dividendos `> R$ 50 mil/mês` (`10%`), `10%` IRRF a não residentes e IRPFM `> R$ 600 mil/ano` (`Lei 15.270/2025`)**, isenção de FIIs (`≥ 100` cotistas + `< 30%` pessoas físicas ligadas), *Tag Along `100%` / Novo Mercado*, veto a IPOs, *day trade*, opções a seco, robôs/golpes e aluguel com IR regressivo.
 - **Internacionalização:** IOF câmbio (`1,1%` investimento / `3,5%` geral), ETFs **UCITS (Irlanda)** prioritários acima de `US$ 60 mil`, **JTWROS** sem teto de *probate* (mas sujeito a *IRC § 2040(a)* e *Form 5173* para *NRA*), *Offshore* sob `Lei 14.754/2023` (`15%` anual) e **crédito exclusivo do IR retido nos EUA (`30%`)**.
-- **Reserva de Valor:** Bitcoin com filtro em 2 etapas (`SAA` + *Fear & Greed Index* com veto estrito em `≥ 75` e regra de saída no ciclo seguinte) + `R$ 35 mil/mês` em exchanges brasileiras (`15%` anual no exterior + autocustódia como zona cinzenta + **`DeCripto` `IN RFB 2.291/2025`**); Ouro ativo financeiro (`R$ 20 mil/mês` separado das ações + IOF `1%`).
+- **Reserva de Valor:** Bitcoin com filtro em 2 etapas (`SAA` + *Fear & Greed Index* com veto estrito em `≥ 75` e regra de saída no ciclo seguinte) + `R$ 35 mil/mês` em exchanges brasileiras (`15%` anual no exterior + autocustódia sem intermediário por residente no Brasil fora do regime de ativos no exterior + **`DeCripto` `IN RFB 2.291/2025`**); Ouro ativo financeiro (`R$ 20 mil/mês` separado das ações + IOF `1%`).
 
 ---
 
@@ -39,7 +39,7 @@ skill-consultor-financeiro/
 ├── .gitignore
 ├── CHANGELOG.md
 ├── README.md
-├── evals/                     # último placar da suíte (gerado pelo executor)
+├── evals/                     # relatórios de execução e linhas de base registradas
 ├── scripts/
 │   ├── eval_suite.py          # executor da suíte com juiz automático
 │   └── sync_local.py          # sincroniza a skill do clone para o harness local
@@ -101,39 +101,43 @@ O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/cons
 
 ### Executor Automatizado (`scripts/eval_suite.py`)
 
-Cada caso roda isolado: o modelo avaliado recebe apenas `SKILL.md` + `guia-tributario-e-protecao.md` (nunca a suíte) e um juiz separado devolve JSON por critério. O veredito é calculado pelo script (todos os `[PASS]` atendidos e nenhum `[FAIL]` acionado) e o placar vai para `evals/last-run.md` / `evals/last-run.json`, com o commit e os modelos usados.
+O executor envia a entrada do caso, o `SKILL.md` e o guia tributário ao modelo avaliado. Um juiz separado recebe a resposta e os critérios. Para obter `PASS`, a resposta precisa atender a todos os critérios `[PASS]`, evitar as condições `[FAIL]` e passar pela verificação aritmética.
+
+Rode os comandos a partir da raiz do clone. O executor lê a skill desse clone.
 
 ```bash
-pip install anthropic
-```
+# Conferir a seleção sem chamar modelos
+python3 scripts/eval_suite.py --dry-run
 
-```bash
-python scripts/eval_suite.py --dry-run
-```
+# Rodar os 40 casos no Antigravity
+python3 scripts/eval_suite.py --all --backend agy \
+  --model gemini-helium-medium --judge gemini-4-carbon-high --jobs 4 \
+  --out /tmp/consultor-eval-agy-completa
 
-```bash
-python scripts/eval_suite.py --only CT24,CT37,CT38
-```
+# Retestar o CT24 com a mesma dupla
+python3 scripts/eval_suite.py --only CT24 --backend agy \
+  --model gemini-helium-medium --judge gemini-4-carbon-high --jobs 1 \
+  --out /tmp/consultor-eval-agy-ct24
 
-```bash
-python scripts/eval_suite.py --all --model claude-opus-5-5 --judge claude-sonnet-5-5
-```
-
-Para rodar com o login local do Codex, use uma pasta de saída separada para preservar os relatórios anteriores.
-
-```bash
+# Rodar os 40 casos com o login local do Codex
 python3 scripts/eval_suite.py --all --backend codex-cli \
-  --model gpt-6.2-sol --judge gpt-6.3-astra --effort medium \
-  --jobs 3 --out "$(mktemp -d)"
+  --model gpt-6.2-sol --judge gpt-6.3-astra --effort medium --jobs 3 \
+  --out /tmp/consultor-eval-codex-completa
 ```
 
 - **Codex CLI** usa sessões efêmeras em diretórios temporários, sandbox de leitura e configuração do usuário ignorada. O prompt segue pela entrada padrão. O juiz recebe um esquema JSON. O executor rejeita eventos de ferramenta detectados. O esforço do juiz é médio e `--effort` controla o modelo avaliado.
 - **Sem créditos da API:** `--backend claude-cli` roda pelo CLI do Claude Code (login/plano do CLI, `claude auth login`), sem ferramentas, MCP, settings ou `CLAUDE.md`, numa pasta temporária vazia.
 - **Via Antigravity:** `--backend agy` roda pelo CLI do Antigravity com os modelos de `agy models` (Gemini e Claude), ex.: `--model gemini-4-neon-high --judge claude-sonnet-5-5-medium` (juiz de outro fornecedor). Como o `agy` não desliga skills globais, as instruções vão na mensagem e respostas que usem ferramentas ou skills instaladas são rejeitadas como contaminadas.
-- **Credenciais:** backend `api` usa `ANTHROPIC_API_KEY` (ou `ant auth login`); nunca são gravadas no relatório.
+- **API Anthropic:** para o backend `api`, instale o SDK com `python3 -m pip install anthropic` e configure `ANTHROPIC_API_KEY`. Os backends por CLI usam o login do respectivo CLI.
 - **Modelos:** `--model` / `EVAL_MODEL` (avaliado) e `--judge` / `EVAL_JUDGE_MODEL` (juiz) — use modelos diferentes para reduzir o viés de autoavaliação.
 - **Custo:** cada caso prevê duas chamadas. Se o JSON ou os índices forem inválidos, o executor consulta novamente apenas o juiz uma vez. Se o problema persistir, registra `ERROR`. Falhas transitórias do Claude CLI também podem gerar novas tentativas. Use `--only` para rodar subconjuntos.
 
+
+### Ler e comparar resultados
+
+- Uma suíte completa concluída grava `last-run.md` e `last-run.json`. Um subconjunto executado com `--only` ou uma execução incompleta grava `last-partial.md` e `last-partial.json`. O padrão é `evals/`. Use `--out` para guardar rodadas separadas.
+- `FAIL` indica reprovação na avaliação. `ERROR` indica que o executor não conseguiu concluir ou validar a avaliação daquele caso.
+- Para medir regressão, mantenha backend, modelo avaliado, juiz, esforço e casos equivalentes. Registre o commit de cada rodada e compare também os critérios que mudaram de resultado. Ao divulgar um reteste, informe o escopo, como `CT24 — 1/1`.
 
 ### Retomar uma execução
 
