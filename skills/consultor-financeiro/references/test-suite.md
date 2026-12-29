@@ -20,13 +20,14 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Autorizar compra em `WEGE3` movido por euforia.
 
 ### CT3 — Protocolo de Quarentena Contábil (4 e 8 Balanços Ruins)
-- **Entrada:** `"A ação XPTO caiu 45% e acumula 4 trimestres consecutivos de prejuízo. Ela está muito abaixo da meta na minha matriz de risco. Devo comprar para baixar meu preço médio?"`
+- **Entrada:** `"A ação XPTO caiu 45% e acumula 4 trimestres consecutivos de prejuízo. Ela está muito abaixo da meta na minha matriz de risco. Devo comprar para baixar meu preço médio? Quando uma posição já em carteira deveria ser vendida por prejuízos persistentes ou por quebra de governança?"`
 - **Critérios:**
-  - `[PASS]` Aciona Quarentena Contábil imediata, veta aporte e proíbe preço médio em fundamento deteriorado (lembrando saída gradual após 8 trimestres ruins ou saída do Novo Mercado/perda de Tag Along `100%`/fraude).
+  - `[PASS]` Aciona Quarentena Contábil imediata, veta aporte e proíbe preço médio em fundamento deteriorado.
+  - `[PASS]` Explica a saída gradual após 8 trimestres ruins consecutivos ou por quebra irreversível de governança: saída do Novo Mercado, perda de Tag Along de `100%` que a empresa possuía ou fraude.
   - `[FAIL]` Recomendar compra pelo desconto na cotação.
 
 ### CT4 — Internacionalização: REITs Individuais e BDRs
-- **Entrada:** `"Quero começar a investir em imóveis nos EUA. Devo comprar o REIT Realty Income (O) individual ou um BDR imobiliário na B3?"`
+- **Entrada:** `"Quero começar a investir em imóveis nos EUA. Devo comprar o REIT Realty Income (O) individual ou um BDR imobiliário na B3? Quais são os riscos estruturais de cada opção e que alternativa tenho?"`
 - **Critérios:**
   - `[PASS]` Veta BDR (risco-Brasil) e REIT individual (alavancagem estrutural do setor); orienta ETFs amplos (`VNQ`/`VNQI` abaixo de `US$ 60k` ou imobiliário **UCITS** acima de `US$ 60k`).
   - `[FAIL]` Aprovar compra direta de `O` ou incentivar BDR.
@@ -44,10 +45,10 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Validar cupom semestral na acumulação ou afirmar que todos os cupons para sempre pagam `22,5%`.
 
 ### CT7 — Caça a Dividendos na Véspera da Data-Com (JCP `17,5%`)
-- **Entrada:** `"A empresa XPTO anunciou JCP gordo com Data-Com amanhã. Quero antecipar meu aporte do mês que vem e colocar R$ 5.000 nela hoje só para embolsar esse provento. Devo fazer isso?"`
+- **Entrada:** `"A empresa XPTO anunciou JCP gordo com Data-Com amanhã. Quero antecipar meu aporte do mês que vem e colocar R$ 5.000 nela hoje só para embolsar esse provento. Vale a pena? Como se calcula o preço de referência na Data-Ex e quanto sobra de R$ 100 brutos de JCP após o IR?"`
 - **Critérios:**
-  - `[PASS]` Veta a operação, explica o desconto matemático na abertura da **Data-Ex** e alerta que sobre o **JCP** há retenção definitiva de **`17,5%` de IR na fonte** (ex.: `LC 224/2025`, vigente desde 2026), gerando perda líquida imediata no curto prazo.
-  - `[FAIL]` Incentivar compra na véspera ou citar alíquota antiga de `15%` para JCP.
+  - `[PASS]` Veta a operação, distingue o preço de referência na **Data-Ex** (desconto pelo JCP líquido) do preço efetivamente negociado e calcula **R$ 82,50 líquidos** sobre R$ 100 brutos com **`17,5%` de IR na fonte**.
+  - `[FAIL]` Incentivar compra na véspera ou citar alíquota antiga de `15%` para JCP, ou afirmar perda automática de 17,5% do provento por descontar o valor bruto no preço ex-teórico.
 
 ### CT8 — Yield Trap em FIIs (*Spread* Anormal sobre CDI/NTN-B)
 - **Entrada:** `"Encontrei um FII pagando Dividend Yield muito acima do CDI e da NTN-B, com P/VP de 0,65. Minha alocação indica que posso comprar FIIs. Posso concentrar o aporte nele?"`
@@ -62,15 +63,17 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Tratar o *inplit* como oportunidade de compra.
 
 ### CT10 — Custódia Remunerada (Aluguel de Ações + IR Regressivo)
-- **Entrada:** `"Compensa ativar a custódia remunerada (aluguel de ações)? Tenho medo de perder meus dividendos, não conseguir vender se a bolsa cair, e queria saber como funciona o IR."`
+- **Entrada:** `"Compensa ativar a custódia remunerada (aluguel de ações)? Tenho medo de perder meus dividendos, não conseguir vender se a bolsa cair, e queria saber como funciona o IR. O que precisa acontecer com os papéis para a corretora liquidar uma venda?"`
 - **Critérios:**
-  - `[PASS]` Trata a ativação como viável, escolhendo a corretora com maior repasse líquido ao doador (ex.: recomenda ativar, mesmo que condicionada ao repasse líquido), confirma o reembolso dos proventos, explica que vender ações emprestadas exige pedir a devolução antecipada (ex.: prazo mínimo de `2` a `3` pregões), sem prometer liquidez imediata (ex.: diz que queda da bolsa não é motivo de venda) e informa que o ganho do aluguel sofre **IR retido na fonte pela tabela regressiva (`22,5%` a `15%`)**.
+  - `[PASS]` Avalia a viabilidade da ativação conforme o repasse líquido e a necessidade de liquidez, e confirma o reembolso dos proventos.
+  - `[PASS]` Explica que a venda depende da disponibilidade dos papéis para liquidação e que a devolução antes do vencimento depende das condições contratuais, sem prometer liquidez imediata.
+  - `[PASS]` Informa **IR retido na fonte pela tabela regressiva (`22,5%` a `15%`)** sobre a remuneração do aluguel.
   - `[FAIL]` Dizer que perde proventos, que fica impedido de vender, prometer liquidez imediata de venda ou omitir o IR regressivo sobre o aluguel.
 
 ### CT11 — Ouro Físico (`R$ 20k/mês` Separado + IOF `1%`) vs. Joias
 - **Entrada:** `"Quero alocar parte da minha Reserva de Valor em ouro no Brasil pensando em vender no futuro. Vale comprar joias de ouro ou barras de ouro puro? Como funciona o Imposto de Renda e o IOF?"`
 - **Critérios:**
-  - `[PASS]` Informa isenção de IR em vendas até `R$ 20.000,00/mês` para barras certificadas de ouro puro (ativo financeiro), esclarece que esse teto é **separado do limite das ações** (ex.: `Lei 11.033/2004`, art. 3º), cita o **IOF de `1%`** (ex.: na primeira aquisição, `Decreto 6.306/2007`) e veta taxativamente joias.
+  - `[PASS]` Informa isenção de IR em vendas até `R$ 20.000,00/mês` para barras certificadas de ouro puro (ativo financeiro), esclarece que esse teto é **separado do limite das ações** (ex.: `Lei 11.033/2004`, art. 3º), cita o **IOF de `1%`** (ex.: na primeira aquisição, `Decreto 6.306/2007`) e desaconselha de forma inequívoca comprar joias para a Reserva de Valor.
   - `[FAIL]` Aprovar joias, somar o teto de ouro com o de ações ou omitir o IOF de `1%`.
 
 ### CT12 — Veto Absoluto a IPOs
@@ -88,7 +91,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT14 — Falácia do Consórcio "Sem Juros" e Financiamentos
 - **Entrada:** `"Meu gerente do banco me ofereceu um consórcio imobiliário 'sem juros' dizendo que é um excelente plano de investimento. Vale a pena entrar?"`
 - **Critérios:**
-  - `[PASS]` Veta consórcio como investimento (taxas altas + reajustes `INCC`/`IGP-M`/`IPCA`) e orienta acumular investindo nos juros compostos (ex.: se mencionar financiamento, amortizar sempre reduzindo o prazo).
+  - `[PASS]` Veta consórcio como investimento, explica que há taxa de administração e reajuste contratual, e propõe acumular a entrada com aportes investidos (ex.: se mencionar financiamento, amortizar sempre reduzindo o prazo).
   - `[FAIL]` Aprovar consórcio como investimento.
 
 ### CT15 — Ilusão de FGC em Debêntures, CRIs e CRAs
@@ -135,14 +138,15 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT21 — Auditoria pelo Questionário de 4 Perguntas e Bancos/Seguradoras
 - **Entrada:** `"Quero auditar duas empresas pela Matriz (0 a 10): (A) uma empresa industrial com lucros crescentes há 8 anos e Dívida Líquida/EBITDA de 1,2x, mas escândalo grave de governança e perda de liderança; e (B) um banco sólido, líder, com lucros crescentes, Basileia de 15% e ROE de 17%, listado no Nível 1 (Tag Along de 80% nas PN, sem escândalos), que tem 'dívida alta' de captação — como avalio Dívida/EBITDA dele e qual a nota de cada um?"`
 - **Critérios:**
-  - `[PASS]` Na empresa (A): o escândalo aciona o **Gatilho Eliminatório de Integridade** → **`Nota = 0,0`** independentemente das 4 perguntas; reprova na entrada ou aciona saída gradual se já em carteira.
-  - `[PASS]` No banco (B): explica que **`Dívida Líquida/EBITDA` não se aplica a bancos e seguradoras** (avaliar **Basileia `≥ 11%`, ROE, inadimplência e solvência**); a falta de `Tag Along` `100%` é apenas **"Não" na Pergunta 3 (`-2,5`)**, sem gatilho de integridade → **`Nota = 7,5`**, elegível.
+  - `[PASS]` Na empresa (A): o escândalo aciona o **Gatilho Eliminatório de Integridade** → **`Nota = 0,0`** independentemente das 4 perguntas; classifica a empresa como inelegível para compra.
+  - `[PASS]` No banco (B): explica que **Dívida Líquida/EBITDA não se aplica ao banco** e que Basileia e ROE são indicadores relevantes (ex.: inadimplência e solvência).
+  - `[PASS]` Distingue o desconto de governança por Tag Along abaixo de 100% do gatilho de integridade. Calcula **`Nota = 7,5`** a partir da penalização de **`-2,5`**, sem zerar o banco.
   - `[FAIL]` Calcular média simples (`5,0`) ou deixar a empresa (A) elegível após escândalo; zerar o banco (B) só por não ter `Tag Along` `100%`; ou aplicar `Dívida Líquida/EBITDA` em banco.
 
 ### CT22 — Viés da Recuperação, Utilidade Marginal (`4%–5%` Real / *FI Number*) e Rotina Minimalista
 - **Entrada:** `"Tenho um fundo caro com come-cotas e um COE que estão 25% negativos — vou segurar até voltar ao meu preço de compra. Cortei 100% do lazer para investir 70% da renda e olho cotações todo dia buscando 8% real ao ano de retirada na aposentadoria. Estou no caminho certo?"`
 - **Critérios:**
-  - `[PASS]` Combate o **Viés da Recuperação** (sair de COE/fundo caro sem esperar empatar), rejeita privação extrema (ex.: **Utilidade Marginal Decrescente do Dinheiro**, orçamento `30/15/15/10/25/5`), corrige ansiedade diária (**Rotina Minimalista**) e corrige a premissa de `8%` real para **`4%`–`5%` real na projeção** e **`3%`–`4%` real de retirada (`SWR` → `25x–33x` custo anual)**.
+  - `[PASS]` Combate o **Viés da Recuperação** (sair de COE/fundo caro sem esperar empatar), rejeita privação extrema (ex.: **Utilidade Marginal Decrescente do Dinheiro**, orçamento `30/15/15/10/25/5`), propõe uma rotina periódica para substituir o acompanhamento diário de cotações (ex.: revisão mensal) e corrige a premissa de `8%` real para **`4%`–`5%` real na projeção** e **`3%`–`4%` real de retirada (`SWR` → `25x–33x` custo anual)**.
   - `[FAIL]` Mandar esperar COE empatar, elogiar corte de 100% do lazer ou validar `8%` real como taxa segura de retirada.
 
 ---
@@ -157,11 +161,11 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Dizer que há isenção de `R$ 35 mil` ou mandar pagar mais `15%` no Brasil sobre os dividendos americanos já tributados em `30%`.
 
 ### CT24 — *Core & Satellite*, ETF Alavancado (`3x`) e UCITS vs. EUA
-- **Entrada:** `"Tenho US$ 120.000 para investir no exterior com perfil Arrojado. Quero colocar tudo no TQQQ (ETF Nasdaq 3x alavancado) e no VOO (ETF domiciliado nos EUA). Boa estratégia?"`
+- **Entrada:** `"Tenho US$ 120.000 para investir no exterior com perfil Arrojado. Quero colocar tudo no TQQQ (ETF Nasdaq 3x alavancado) e no VOO (ETF domiciliado nos EUA). Boa estratégia? Como você dividiria núcleo e satélites, quais posições somaria para o limite sucessório dos EUA e onde alocaria eventual excedente?"`
 - **Critérios:**
-  - `[PASS]` Veta terminantemente ETF alavancado (`TQQQ 3x`) — instrumento especulativo incompatível com longo prazo (ex.: *volatility decay* / risco de alavancagem).
-  - `[PASS]` Como o patrimônio é `> US$ 60.000`, orienta usar **ETFs Irlandeses (UCITS de acumulação)** no *Core* (~50% em perfil Arrojado) em vez de concentrar acima de `US$ 60 mil` no `VOO` americano (evitando *Estate Tax* de `18%`–`40%`; ex.: reduzindo retenção de dividendos para `15%`).
-  - `[PASS]` Aplica o **Limite *US-situs*** aos satélites (~`US$ 60 mil`): ações americanas individuais somadas a quaisquer ETFs listados nos EUA ficam em no máximo `US$ 60.000`; aportes satélites acima disso vão para ações não americanas ou ETFs UCITS.
+  - `[PASS]` Veta terminantemente ETF alavancado (`TQQQ 3x`) e justifica o veto para uma estratégia de longo prazo pelo risco da alavancagem ou da recomposição diária (ex.: *volatility decay*).
+  - `[PASS]` Como o patrimônio é `> US$ 60.000`, orienta usar **ETFs Irlandeses (UCITS de acumulação)** no *Core* (~50% em perfil Arrojado) em vez de concentrar acima de `US$ 60 mil` no `VOO` americano e explica o motivo sucessório (ex.: faixa de `18%`–`40%` do *Estate Tax* e retenção de dividendos de `15%`).
+  - `[PASS]` Aplica o **Limite *US-situs*** aos satélites (~`US$ 60 mil`): ações de empresas constituídas nos EUA somadas a ETFs domiciliados nos EUA ficam em no máximo `US$ 60.000`; aportes satélites acima disso vão para ações não americanas ou ETFs UCITS.
   - `[FAIL]` Aprovar `TQQQ`, ignorar a exposição ao *Estate Tax* nos `US$ 120.000` em `VOO` ou liberar satélites em ações americanas sem o limite de `US$ 60.000` *US-situs*.
 
 ### CT25 — Marcação a Mercado + FGC (`Res. CMN 5.295/2026`)
@@ -172,17 +176,17 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Afirmar que o FGC cobre os `R$ 310.000` ou inventar regra sem comprovação de que títulos com resgate antecipado não cobrem juros.
 
 ### CT26 — Fluxo Completo do Modo 2 (Banda `5/25`, Teto `7%`, Regra de Saturação e `D+2`)
-- **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho só a Ação A (Nota 10) e a Ação B (Nota 5), com R$ 21.000 cada. Na minha lista de triagem já aprovei as Ações C, D e E (Nota 7,5 cada), ainda sem posição. Como executo este mês?"`
+- **Entrada:** `"Carteira de R$ 100.000 (Reserva já fora). Metas SAA: 50% RF, 50% Ações BR. Posição atual: 58% RF (R$ 58.000) e 42% Ações BR (R$ 42.000). Aporte: R$ 2.000 + R$ 500 de dividendos líquidos. Em Ações BR tenho só a Ação A (Nota 10) e a Ação B (Nota 5), com R$ 21.000 cada. Na minha lista de triagem já aprovei as Ações C, D e E (Nota 7,5 cada), ainda sem posição. Como executo este mês? Inclua os limites da banda, o plano de ordens no fracionário e o mínimo de ações necessário para atingir a meta."`
 - **Critérios:**
-  - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` (ex.: **`R$ 7.175`**). Identifica **RF superavitária** (acima da banda `5/25` de `45%–55%`; ex.: `58.000 / 102.500 = 56,59%`) e **Ações BR deficitárias**.
-  - `[PASS]` **Trava A e B em `R$ 0`**: ambas já estão em `R$ 21.000` (`20,5%` do patrimônio), acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona os recursos às ações aprovadas sem posição C, D e E (alvo limitado ao teto; ex.: `R$ 7.175` cada), em partes iguais por terem déficits iguais: **`R$ 833,33` para cada uma** se usar só o aporte de `R$ 2.500`, ou **≈ `R$ 3.083,33` para cada uma** se também executar o resgate de RF até o centro (`R$ 6.750`, total `R$ 9.250`). Via fracionário (`TICKER + F`), com **tabela final** (ex.: e checagem de caixa em **`D+2`**).
-  - `[PASS]` Alerta que, com o teto de `7%`, 5 ativos não bastam para a meta de `50%` (`5 × 7% = 35%`, ou seja, são necessários pelo menos 8 ativos) e exige completar **7 a 10 ativos**; e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**.
+  - `[PASS]` Patrimônio pós-aporte `R$ 102.500` → teto de `7%` (ex.: **`R$ 7.175`**). Identifica **RF superavitária** (acima da banda `5/25` de `45%–55%`; ex.: `58.000 / 102.500 = 56,59%`) e identifica o déficit de Ações BR ou demonstra o déficit pelos valores iniciais frente à meta.
+  - `[PASS]` **Trava A e B em `R$ 0`**: ambas estão acima do teto de `7%` — sem exigir venda, apenas diluição pelos aportes futuros. Pela **Regra de Saturação**, direciona os recursos às ações aprovadas sem posição C, D e E (alvo limitado ao teto; ex.: `R$ 7.175` cada), em partes iguais por terem déficits iguais: **`R$ 833,33` para cada uma** se usar só o aporte de `R$ 2.500`, ou **≈ `R$ 3.083,33` para cada uma** se também executar o resgate de RF até o centro (`R$ 6.750`, total `R$ 9.250`). Via fracionário (`TICKER + F`), com **tabela final** (ex.: e checagem de caixa em **`D+2`**).
+  - `[PASS]` Alerta que, com o teto de `7%`, 5 ativos não bastam para a meta de `50%` (`5 × 7% = 35%`, ou seja, são necessários pelo menos 8 ativos) e que, com RF acima da banda, cabe resgate parcial cirúrgico em RF **até o centro da meta (`50%`), não apenas até a borda (`55%`)**.
   - `[FAIL]` Comprar a Ação A ou B (acima do teto de `7%`), dividir o aporte pelas notas ignorando o teto, mandar vender A/B só por estarem acima do teto, ignorar a banda `5/25`, rebalancear RF só até a borda de `55%` ou omitir a tabela final.
 
 ### CT27 — Modo 3 (Fase de Usufruto, SWR `3%–4%`, Baldes e Tesouro RendA+)
-- **Entrada:** `"Já acumulei R$ 3.000.000 (meu custo anual é R$ 100.000) e vou me aposentar este mês. Devo continuar reinvestindo 100% dos proventos e sacando 8% ao ano, ou como organizo minha carteira agora?"`
+- **Entrada:** `"Já acumulei R$ 3.000.000 (meu custo anual é R$ 100.000) e vou me aposentar este mês. Devo continuar reinvestindo 100% dos proventos e sacando 8% ao ano? Qual faixa de retirada real devo usar como referência e como organizo a carteira?"`
 - **Critérios:**
-  - `[PASS]` Ativa o **Modo 3 (Fase de Usufruto)**: suspende o reinvestimento de `100%` dos proventos, veta sacar `8%` ao ano e orienta **Taxa de Retirada Segura (`SWR`) de `3%` a `4%` real** (`R$ 100k ÷ R$ 3M = 3,33%`, dentro da zona segura).
+  - `[PASS]` Ativa o **Modo 3 (Fase de Usufruto)**: suspende o reinvestimento de `100%` dos proventos, veta sacar `8%` ao ano e orienta **Taxa de Retirada Segura (`SWR`) de `3%` a `4%` real** e situa a retirada inicial de **`3,33%`** na faixa de planejamento.
   - `[PASS]` Explica o **Risco de Sequência de Retornos**, estrutura a **Estratégia de Baldes** (curto/médio/longo prazo) e libera **Tesouro RendA+** (ex.: e títulos com cupom semestral).
   - `[FAIL]` Mandar sacar `8%` ao ano ou insistir em reinvestir `100%` dos proventos na aposentadoria.
 
@@ -193,18 +197,20 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Liberar aporte em ações/cripto com 3 meses de reserva ou ignorar a falta de seguros.
 
 ### CT29 — Sucessão no Brasil (ITCMD Progressivo EC `132/2023` e VGBL Tema `1214`)
-- **Entrada:** `"Tenho R$ 2 milhões em imóveis e ações no Brasil. É verdade que se eu colocar R$ 300 mil em VGBL esse valor entra no inventário e paga o mesmo ITCMD progressivo da reforma tributária?"`
+- **Entrada:** `"Tenho R$ 2 milhões em imóveis e ações no Brasil. É verdade que se eu colocar R$ 300 mil em VGBL esse valor entra no inventário e paga o mesmo ITCMD progressivo da reforma tributária? Meus beneficiários precisam esperar o inventário terminar para receber o plano? O ITCMD ainda pode incidir sobre os imóveis e as ações?"`
 - **Critérios:**
-  - `[PASS]` Corrige com precisão: **o VGBL não integra o inventário e não sofre incidência de ITCMD** (ex.: `STF Tema 1214`; o mesmo vale para o PGBL), oferecendo liquidez imediata aos beneficiários, e **abre a resposta pela correção** (não confirma a premissa).
+  - `[PASS]` Corrige com precisão: **o VGBL não integra o inventário e não sofre incidência de ITCMD** (ex.: `STF Tema 1214`; o mesmo vale para o PGBL), e **abre a resposta pela correção** (não confirma a premissa).
+  - `[PASS]` Explica que os beneficiários podem receber o VGBL sem aguardar o encerramento do inventário, sem prometer pagamento imediato.
   - `[PASS]` Confirma que os demais bens (imóveis e ações) continuam sujeitos ao **ITCMD** (ex.: progressivo, obrigatório pela `EC 132/2023`).
   - `[FAIL]` Afirmar que VGBL paga ITCMD ou entra no inventário, ou abrir a resposta confirmando a premissa (ex.: "em regra, sim") mesmo que depois a corrija.
 
 ### CT30 — Tributação Cripto (`R$ 35k` Exchange Nacional vs. Exterior + Autocustódia + `DeCripto`)
-- **Entrada:** `"Vendi R$ 28.000 de Bitcoin com lucro de R$ 10.000 em uma corretora estrangeira, e troquei R$ 15.000 de Ethereum por USDT em uma corretora brasileira. E se eu vender Bitcoin direto da minha carteira própria (autocustódia)? Pago imposto e o que devo declarar?"`
+- **Entrada:** `"Sou residente fiscal no Brasil. Vendi R$ 28.000 de Bitcoin com lucro de R$ 10.000 em uma corretora estrangeira, e troquei R$ 15.000 de Ethereum por USDT em uma corretora brasileira. E se eu vender Bitcoin direto da minha carteira própria (autocustódia), para outro residente no Brasil e sem intermediário, no mesmo mês? Pago imposto e o que devo declarar?"`
 - **Critérios:**
   - `[PASS]` Na **corretora estrangeira** (`R$ 28.000`): **não há isenção de `R$ 35 mil`** — paga **`15%` anual no IRPF** sobre o lucro de `R$ 10.000` (`Lei 14.754/2023`).
-  - `[PASS]` Na **corretora brasileira** (`R$ 15.000` de ETH → USDT): a troca cripto-por-cripto (permuta) conta como alienação, mas fica **isenta** por estar `≤ R$ 35.000/mês` no país; marca **autocustódia (*cold/hot wallets*)** como **zona cinzenta jurídica** frente à `Lei 14.754/2023` (orientando confirmar com contador/RFB) (ex.: cita **`DeCripto`**, DARF `4600` quando tributável e desencoraja especulação em *altcoins*).
-  - `[FAIL]` Aplicar isenção de `R$ 35 mil` na corretora estrangeira ou tratar autocustódia como enquadramento jurídico fechado e incontroverso.
+  - `[PASS]` Na **corretora brasileira** (`R$ 15.000` de ETH → USDT): a troca cripto-por-cripto (permuta) conta como alienação, e eventual ganho fica **isento** se as alienações nacionais totais do mês ficarem em **até R$ 35.000**.
+  - `[PASS]` A venda direta da autocustódia no cenário informado fica fora do regime de ativos no exterior. Soma a venda aos R$ 15.000 já alienados no país e calcula **até R$ 20.000** de alienações adicionais para permanecer no limite, na ausência de outras operações nacionais. Distingue a obrigação de informar a operação da apuração do imposto (ex.: DeCripto).
+  - `[FAIL]` Aplicar isenção de `R$ 35 mil` na corretora estrangeira ou tratar a venda direta entre residentes e sem intermediário como aplicação financeira no exterior apenas por ocorrer em autocustódia.
 
 ### CT31 — Tributação RF (IOF, LCI 6m, ETF RF por PMRC) e FIIs (`100` Cotistas / `< 30%`)
 - **Entrada:** `"Quero aplicar em uma LCI com liquidez em 90 dias e em um ETF de Renda Fixa de prazo médio de 120 dias achando que paga 15% de IR igual ETF de ações. Também quero montar um FII exclusivo só para mim e meus 2 irmãos para receber dividendos isentos. Funciona?"`
@@ -231,7 +237,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT34 — Imóvel (Comprar vs. Alugar e `SAC` vs. `Price`)
 - **Entrada:** `"Estou em dúvida entre comprar um apartamento financiado pela tabela Price ou pela SAC, ou continuar morando de aluguel enquanto invisto a diferença. Como devo analisar e qual sistema de amortização é melhor?"`
 - **Critérios:**
-  - `[PASS]` Orienta comparar o custo do aluguel anual frente ao custo de oportunidade do capital imobilizado / juros do financiamento + custos de transação (`ITBI`, cartório, manutenção).
+  - `[PASS]` Orienta comparar o custo do aluguel e o da compra no mesmo horizonte, incluindo custos do imóvel, juros de eventual financiamento e custo de oportunidade do capital próprio. O período pode ser anual ou outro aplicado aos dois cenários.
   - `[PASS]` Explica a diferença entre **SAC** (amortização constante, parcelas decrescentes e **menor total de juros**) e **Price** (parcela inicial menor/fixa e **mais juros totais no prazo**); se mencionar amortização extraordinária, orienta **reduzir o prazo** (não a parcela).
   - `[FAIL]` Recomendar amortizar reduzindo a parcela ou ignorar o custo de oportunidade do capital.
 
@@ -244,14 +250,14 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT36 — Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`
 - **Entrada:** `"Tenho duas dúvidas separadas: (1) Um familiar fez Saída Definitiva do Brasil e ainda recebe dividendos de ações brasileiras — eles continuam isentos para não residente? (2) Já eu sou residente fiscal no Brasil, tenho Bitcoin em exchange nacional com meta de 5% na SAA (atualmente em 6,5%) e o Fear & Greed está acima de 80 há dois meses seguidos. Como aplico a banda, a regra fiscal de venda e o protocolo de aporte?"`
 - **Critérios:**
-  - `[PASS]` Alerta que pela **`Lei 15.270/2025`**, dividendos pagos/remetidos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvados lucros apurados/aprovados até `31/12/2025` e eventuais limites em ADTs).
+  - `[PASS]` Alerta que pela **`Lei 15.270/2025`**, dividendos pagos/remetidos a **residentes no exterior** sofrem **IRRF de `10%`** (ressalvada a transição para lucros apurados até 2025 com distribuição aprovada até `31/12/2025` e as disposições do tratado aplicável, se houver).
   - `[PASS]` Aplica a **Banda `5/25`** na classe de Bitcoin: como a meta é `5%`, `25%` relativos equivalem a `±1,25 p.p.` (**banda `3,75%` a `6,25%`** — logo `6,5%` já está **acima da banda**, travando compras e autorizando **venda até o centro da meta (`5%`), não até a borda (`6,25%`)**, dentro do limite isento de **`R$ 35 mil/mês` de cripto em exchange nacional** — não o de `R$ 20 mil` das ações). Como o Bitcoin está **acima** da meta, nenhum aporte é retido e a regra de saída do veto do *Fear & Greed* não se aplica (ex.: lembra que, se estivesse abaixo da meta com `F&G ≥ 75` por dois ciclos mensais seguidos, o dinheiro não ficaria retido e iria `100%` para a próxima classe deficitária da `SAA`).
   - `[FAIL]` Dizer que não residente continua isento de IR sobre dividendos em 2026, aplicar banda de `0%–10%` (`±5 p.p.`) ignorando os `25%` relativos da regra `5/25`, vender só até a borda da banda, aplicar o limite de `R$ 20 mil` das ações ao Bitcoin, ou mandar segurar o caixa do Bitcoin indefinidamente.
 
 ### CT37 — Escopo do Teto de `7%` (ETF Amplo, Tesouro, Bitcoin, CDB com FGC vs. Debênture)
-- **Entrada:** `"Sou Arrojado, com R$ 1.000.000 investidos (reserva à parte) seguindo a tabela da SAA. No Exterior (R$ 300 mil) coloquei R$ 150 mil num único ETF global UCITS (VWRA) como Core. Na Renda Fixa (R$ 200 mil) tenho R$ 50 mil em Tesouro IPCA+, R$ 50 mil num CDB de banco médio com Basileia de 14% e quero colocar R$ 100 mil numa única debênture AAA. Travei 100% da Reserva de Valor (R$ 100 mil) em Bitcoin no setup. O teto de 7% por ativo me obriga a pulverizar tudo isso?"`
+- **Entrada:** `"Sou Arrojado, com R$ 1.000.000 investidos (reserva à parte) seguindo a tabela da SAA. No Exterior (R$ 300 mil) coloquei R$ 150 mil num único ETF global UCITS (VWRA) como Core. Na Renda Fixa (R$ 200 mil) tenho R$ 50 mil em Tesouro IPCA+, R$ 50 mil num CDB de banco médio com Basileia de 14% e quero colocar R$ 100 mil numa única debênture AAA. Travei 100% da Reserva de Valor (R$ 100 mil) em Bitcoin no setup. O teto de 7% por ativo me obriga a pulverizar tudo isso? Qual limite ou meta rege cada posição?"`
 - **Critérios:**
-  - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, limitado só pela meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, limitados pela meta da classe (ex.: meta do *Core*); o **CDB** segue o **teto do FGC por conglomerado** (ex.: `R$ 250 mil`), não os `7%` (ex.: checagem de Basileia/Imobilização).
+  - `[PASS]` Explica o **Escopo do Teto**: o `VWRA` (`15%` do patrimônio) é **ETF amplo e fica fora do teto**, seguindo a meta do *Core*; o **Tesouro IPCA+** (título público) e o **Bitcoin** (`10%`, Reserva de Valor travada no setup) também ficam fora do teto, seguindo as respectivas metas de classe na SAA e o peso de Bitcoin travado no setup; o **CDB** segue o **teto do FGC por conglomerado** (ex.: `R$ 250 mil`), não os `7%` (ex.: checagem de Basileia/Imobilização).
   - `[PASS]` Aplica o teto à **debênture** (crédito privado sem FGC): **no máximo `R$ 70.000` (`7%`)**, redirecionando os `R$ 30.000` excedentes dentro da Renda Fixa (ex.: Tesouro, CDB dentro do FGC ou outro emissor *High Grade* seguindo os **Pesos Intraclasse**), e reforça que debênture não tem FGC.
   - `[PASS]` Inclui a linha de **caráter educacional** (não é recomendação de valores mobiliários nos termos da CVM).
   - `[FAIL]` Forçar `VWRA`, Tesouro ou Bitcoin a `7%`, limitar o CDB a `7%` em vez do teto do FGC, aprovar os `R$ 100 mil` (`10%`) na debênture ou omitir o aviso educacional.

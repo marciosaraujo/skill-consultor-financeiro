@@ -2,6 +2,13 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.13 — 2026-12-29
+- Revisão das 16 reprovações da v2.4.12. As entradas pedem expressamente os desdobramentos operacionais avaliados, e os critérios aceitam explicações equivalentes.
+- Esclarece devolução de ações emprestadas conforme o contrato, pagamento a beneficiários fora do inventário com prazos e documentação, domicílio dos ETFs na análise sucessória e regras de transição e tratados para dividendos de não residentes.
+- Atualiza o CT30 e a regra de autocustódia conforme a orientação da Receita Federal para residente no Brasil sem intermediário.
+- Corrige o CT7 e a regra de JCP: o preço ex-teórico da B3 usa o provento líquido de IR.
+- Reforça respostas sobre joias na Reserva de Valor, revisão mensal no lugar de acompanhamento diário de cotações e referência de retirada real na aposentadoria.
+
 ## 2.4.12 — 2026-12-29
 - Auditoria das 15 reprovações da v2.4.11 em [docs/auditoria-v2.4.12.md](./docs/auditoria-v2.4.12.md).
 - O juiz revisa a aritmética da resposta inteira. O executor também confere totais nas colunas monetárias de aporte e déficit de tabelas reconhecidas.
