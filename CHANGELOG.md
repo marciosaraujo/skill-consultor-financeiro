@@ -2,6 +2,11 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.12 — 2026-12-29
+- Auditoria das 15 reprovações da v2.4.11 em [docs/auditoria-v2.4.12.md](./docs/auditoria-v2.4.12.md).
+- O juiz revisa a aritmética da resposta inteira. O executor também confere totais nas colunas monetárias de aporte e déficit de tabelas reconhecidas.
+- O executor salva respostas e vereditos incrementalmente e retoma rodadas interrompidas ao repetir o comando com o mesmo diretório de saída.
+
 ## 2.4.11 — 2026-12-28
 - A skill orienta revisar a completude das respostas, incluindo cálculos, limites e dados ausentes quando pertinentes.
 - CT2 informa o patrimônio inicial e verifica a banda após o aporte e o retorno ao centro da meta.

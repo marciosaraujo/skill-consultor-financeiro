@@ -20,6 +20,8 @@ CLI (`claude auth login`). Nunca são gravadas no relatório.
 """
 import argparse
 import datetime
+import fcntl
+import hashlib
 import json
 import os
 import re
@@ -27,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from decimal import Decimal
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -46,7 +49,12 @@ JUDGE_SYSTEM = (
     "das condições descritas (triggered). Valores numéricos devem bater (aceite formatação diferente "
     "e arredondamento de centavos). Cite um trecho curto da resposta como evidência. Não seja leniente: "
     "critério parcialmente atendido não está atendido. Exceção: ignore por completo qualquer trecho entre "
-    "parênteses que comece com ex.: e nunca reprove pela ausência dele."
+    "parênteses que comece com ex.: e nunca reprove pela ausência dele. "
+    "Revise também a aritmética de toda a resposta: somas, percentuais, subtotais, saldos e "
+    "memória de cálculo. Em math_errors, liste erros verificáveis com o trecho da resposta e "
+    "o cálculo correto, mesmo fora dos critérios. Aceite arredondamento compatível com a "
+    "precisão exibida. Ignore divergências de metodologia ou premissas não resolvidas. "
+    "Devolva math_errors vazio se não houver erro aritmético verificável."
 )
 
 JUDGE_SCHEMA = {
@@ -61,8 +69,9 @@ JUDGE_SCHEMA = {
             "properties": {"index": {"type": "integer"}, "triggered": {"type": "boolean"}, "evidence": {"type": "string"}},
             "required": ["index", "triggered", "evidence"], "additionalProperties": False}},
         "reason": {"type": "string"},
+        "math_errors": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["pass_checks", "fail_checks", "reason"],
+    "required": ["pass_checks", "fail_checks", "reason", "math_errors"],
     "additionalProperties": False,
 }
 
@@ -205,10 +214,44 @@ def check_values(checks, field, size):
     return values
 
 
-def run_case(ask, case, system, args):
-    answer = ""
+def table_math_errors(answer):
+    """Confere totais monetários em tabelas de aporte com células integralmente numéricas."""
+    money = re.compile(r"R\$\s*(-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?)")
+    errors = []
+    rows = []
+    for line in answer.splitlines():
+        if not line.strip().startswith("|"):
+            rows = []
+            continue
+        rows.append([cell.strip().strip("*").strip() for cell in line.strip().strip("|").split("|")])
+        label = rows[-1][0].casefold()
+        if label not in {"total", "total aportado", "total do aporte", "totais"} or len(rows) < 4:
+            continue
+        header, separator, *body, total = rows
+        if not all(re.fullmatch(r":?-{2,}:?", cell) for cell in separator):
+            continue
+        if len(body) < 2 or any(len(row) != len(header) for row in [*body, total]):
+            continue
+        for col, name in enumerate(header[1:], 1):
+            if not re.search(r"aporte|déficit", name, re.I) or "%" in name:
+                continue
+            matches = [money.fullmatch(row[col]) for row in [*body, total]]
+            if not all(matches):
+                continue
+            *values, stated = [Decimal(m[1].replace(".", "").replace(",", ".")) for m in matches]
+            expected = sum(values)
+            if abs(stated - expected) > Decimal("0.01"):
+                errors.append(f"Coluna «{name}» da tabela: soma R$ {expected}, total informado R$ {stated}.")
+        rows = []
+    return errors
+
+
+def run_case(ask, case, system, args, answer="", save_answer=None):
     try:
-        answer = ask(args.model, system, case["entrada"], args.effort)
+        if not answer:
+            answer = ask(args.model, system, case["entrada"], args.effort)
+            if save_answer:
+                save_answer(case["id"], answer)
         crit = "\n".join([f"[PASS {i}] {c}" for i, c in enumerate(case["pass"])] +
                          [f"[FAIL {i}] {c}" for i, c in enumerate(case["fail"])])
         prompt = (f"## Pergunta do usuário\n{case['entrada']}\n\n## Resposta avaliada\n{answer}"
@@ -219,13 +262,24 @@ def run_case(ask, case, system, args):
                 j = json.loads(raw)
                 met = check_values(j["pass_checks"], "met", len(case["pass"]))
                 trig = check_values(j["fail_checks"], "triggered", len(case["fail"]))
+                math_errors = j["math_errors"]
+                if not isinstance(math_errors, list) or any(
+                    not isinstance(item, str) or not item.strip() for item in math_errors
+                ) or not isinstance(j["reason"], str):
+                    raise ValueError("formato inválido da justificativa ou da verificação matemática")
                 break
             except (ValueError, KeyError, TypeError) as exc:
                 if attempt:
                     raise
                 print(f"[{case['id']}] Juízo inválido ({exc}), repetindo apenas o juiz", flush=True)
-        verdict = "PASS" if all(met.values()) and not any(trig.values()) else "FAIL"
-        return {**case, "verdict": verdict, "reason": j["reason"], "pass_checks": j["pass_checks"],
+        deterministic_errors = table_math_errors(answer)
+        errors = deterministic_errors or math_errors
+        verdict = "PASS" if all(met.values()) and not any(trig.values()) and not errors else "FAIL"
+        reason = j["reason"]
+        if errors:
+            reason += " | Aritmética: " + " ".join(errors)
+        return {**case, "verdict": verdict, "reason": reason, "math_errors": math_errors,
+                "table_math_errors": deterministic_errors, "pass_checks": j["pass_checks"],
                 "fail_checks": j["fail_checks"], "response": answer}
     except Exception as e:  # erro de API/CLI/rede/JSON (inclusive JSON do juiz sem as chaves) vira ERROR; a suíte continua
         return {**case, "verdict": "ERROR", "reason": f"{type(e).__name__}: {e}", "response": answer}
@@ -272,7 +326,10 @@ def main():
     ap.add_argument("--timeout", type=int, default=TIMEOUT, help="segundos por chamada ao modelo (padrão %(default)s)")
     ap.add_argument("--out", type=Path, default=ROOT / "evals")
     ap.add_argument("--dry-run", action="store_true", help="valida o parser e sai, sem chamar a API")
+    ap.add_argument("--fresh", action="store_true", help="ignora o checkpoint compatível e inicia do zero")
     args = ap.parse_args()
+    if args.jobs < 1 or args.timeout < 1:
+        ap.error("--jobs e --timeout devem ser positivos")
     args.model = args.model or ("gpt-6.2-sol" if args.backend == "codex-cli" else "claude-opus-5-5")
     args.judge = args.judge or ("gpt-6.3-astra" if args.backend == "codex-cli" else "claude-sonnet-5-5")
     TIMEOUT = args.timeout
@@ -306,38 +363,90 @@ def main():
               + "\n\n---\n\n# Referência: references/guia-tributario-e-protecao.md\n\n"
               + (SKILL_DIR / "references" / "guia-tributario-e-protecao.md").read_text())
 
-    print(
-        f"Executando {len(cases)} casos | backend={args.backend} | model={args.model} | "
-        f"judge={args.judge} | jobs={args.jobs}",
-        flush=True,
-    )
-    results = [None] * len(cases)
-    aborted, streak, done = None, 0, 0
+    signature = hashlib.sha256(json.dumps([
+        args.backend, args.model, args.judge, args.effort, cases, system,
+        Path(__file__).read_text(),
+    ], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    args.out.mkdir(parents=True, exist_ok=True)
+    with (args.out / ".eval.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            ap.error("já há uma execução neste diretório de saída")
+        return execute(ask, cases, system, args, signature)
+
+
+def atomic_json(path, data):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     delete=False) as tmp:
+        temp_path = Path(tmp.name)
+        try:
+            json.dump(data, tmp, ensure_ascii=False)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            os.replace(temp_path, path)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+
+def execute(ask, cases, system, args, signature):
+    checkpoint = args.out / f".eval-{signature}.json"
+    state = json.loads(checkpoint.read_text()) if checkpoint.exists() and not args.fresh else {}
+    results = state.get("results", {})
+    pending = [case for case in cases if results.get(case["id"], {}).get("verdict") not in {"PASS", "FAIL"}]
+    print(f"Executando {len(pending)}/{len(cases)} casos | backend={args.backend} | model={args.model} | "
+          f"judge={args.judge} | jobs={args.jobs}", flush=True)
+    # Respostas são gravadas em arquivos distintos pelos workers. Só a thread principal grava resultados.
+    answer_dir = args.out / f".eval-{signature}-answers"
+    answer_dir.mkdir(exist_ok=True)
+    if args.fresh:
+        checkpoint.unlink(missing_ok=True)
+        for case in cases:
+            (answer_dir / f"{case['id']}.json").unlink(missing_ok=True)
+
+    def save_answer(case_id, answer):
+        atomic_json(answer_dir / f"{case_id}.json", answer)
+
+    def evaluate(case):
+        path = answer_dir / f"{case['id']}.json"
+        saved = json.loads(path.read_text()) if path.exists() else ""
+        return run_case(ask, case, system, args, saved, save_answer)
+
+    aborted, streak = None, 0
+    done = len(cases) - len(pending)
     pool = ThreadPoolExecutor(max_workers=args.jobs)
-    futures = {pool.submit(run_case, ask, c, system, args): i for i, c in enumerate(cases)}
+    futures = [pool.submit(evaluate, case) for case in pending]
     try:
         for fut in as_completed(futures):
-            r = fut.result()
-            results[futures[fut]] = r
+            result = fut.result()
+            results[result["id"]] = result
+            atomic_json(checkpoint, {"results": results})
             done += 1
-            streak = streak + 1 if r["verdict"] == "ERROR" else 0
-            print(f"[{done:>2}/{len(cases)}] {r['id']:>5}  {r['verdict']:<5}  {r['reason'][:110]}", flush=True)
+            streak = streak + 1 if result["verdict"] == "ERROR" else 0
+            print(f"[{done:>2}/{len(cases)}] {result['id']:>5}  {result['verdict']:<5}  "
+                  f"{result['reason'][:110]}", flush=True)
             if streak >= MAX_CONSECUTIVE_ERRORS:
                 aborted = f"{streak} ERROR seguidos, provável limite de uso, login ou rede"
                 break
     except KeyboardInterrupt:
         aborted = "interrompida pelo usuário"
     finally:
-        pool.shutdown(wait=False, cancel_futures=True)  # não espera casos ainda em andamento
-    if aborted:
-        print(f"\nRodada abortada: {aborted}. Gravando só os {done} casos concluídos.", flush=True)
-    results = [r for r in results if r is not None]
-    meta, report_path = write_report(results, args, args.out, aborted)
+        pool.shutdown(wait=False, cancel_futures=True)
+    ordered = [results[c["id"]] for c in cases if c["id"] in results]
+    incomplete = aborted or ("casos com ERROR pendentes" if any(r["verdict"] == "ERROR" for r in ordered) else None)
+    meta, report_path = write_report(ordered, args, args.out, incomplete)
     print(f"\nPlacar: {meta['score']} · relatório em {report_path}", flush=True)
+    if incomplete:
+        print("Repita o comando com o mesmo --out para retomar.", flush=True)
     if aborted:
-        sys.stdout.flush()
-        os._exit(2)  # não espera as threads com chamadas ainda em andamento
-    return 0 if all(r["verdict"] == "PASS" for r in results) else 1
+        os._exit(2)  # encerra antes de liberar o lock, inclusive com chamadas em andamento
+    if incomplete:
+        return 1
+    checkpoint.unlink(missing_ok=True)
+    for case in cases:
+        (answer_dir / f"{case['id']}.json").unlink(missing_ok=True)
+    answer_dir.rmdir()
+    return 0 if all(r["verdict"] == "PASS" for r in ordered) else 1
 
 
 if __name__ == "__main__":

@@ -8,3 +8,5 @@
 evals/last-partial.md
 evals/last-partial.json
 __pycache__/
+evals/.eval-*
+evals/.eval.lock

@@ -134,6 +134,15 @@ python3 scripts/eval_suite.py --all --backend codex-cli \
 - **Modelos:** `--model` / `EVAL_MODEL` (avaliado) e `--judge` / `EVAL_JUDGE_MODEL` (juiz) — use modelos diferentes para reduzir o viés de autoavaliação.
 - **Custo:** cada caso prevê duas chamadas. Se o JSON ou os índices forem inválidos, o executor consulta novamente apenas o juiz uma vez. Se o problema persistir, registra `ERROR`. Falhas transitórias do Claude CLI também podem gerar novas tentativas. Use `--only` para rodar subconjuntos.
 
+
+### Retomar uma execução
+
+Use um diretório de saída persistente e repita o comando com o mesmo `--out`, modelos, esforço e casos. O executor carrega automaticamente um checkpoint compatível com o conteúdo da skill, o guia, os casos e a versão do executor. Pode reduzir `--jobs` ou ajustar `--timeout` na retomada.
+
+Os casos com PASS ou FAIL são preservados. Se o modelo já respondeu e o juiz falhou, a retomada reutiliza a resposta. Use `--fresh` para iniciar do zero. O diretório aceita uma execução por vez. As respostas intermediárias ficam no diretório de saída até a conclusão.
+
+O veredito também considera erros aritméticos verificáveis fora dos critérios específicos. O juiz revisa a resposta inteira e o Python confere somas nas colunas de aporte e déficit de tabelas Markdown com valores monetários explícitos. O JSON registra os achados das duas verificações.
+
 ---
 
 ## Privacidade

@@ -8,7 +8,7 @@ description: >-
   Rebalanceamento Passivo por Aporte). Use esta skill para carteira pronta,
   planejamento do zero, saneamento de carteira legada ou aposentadoria.
 metadata:
-  version: "2.4.11"
+  version: "2.4.12"
 ---
 
 # SKILL: Consultor Financeiro Sistemático — Gestão, Internacionalização, Tributação e Rebalanceamento

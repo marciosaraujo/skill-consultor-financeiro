@@ -1,4 +1,5 @@
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -20,7 +21,7 @@ class JudgeTests(unittest.TestCase):
     @staticmethod
     def rating(*values, triggered=False):
         return json.dumps(dict(pass_checks=[dict(index=0, met=v) for v in values],
-                               fail_checks=[dict(index=0, triggered=triggered)], reason="ok"))
+                               fail_checks=[dict(index=0, triggered=triggered)], reason="ok", math_errors=[]))
 
     def test_conflict_retries_only_judge(self):
         self.assertEqual(self.evaluate(self.rating(True, False), self.rating(False)), "FAIL")
@@ -59,3 +60,48 @@ class CodexTests(unittest.TestCase):
         with patch.object(suite.subprocess, "run", return_value=proc):
             with self.assertRaisesRegex(RuntimeError, "command_execution"):
                 suite.ask_codex("sol", "skill", "pergunta", "medium")
+
+
+class ArithmeticTests(unittest.TestCase):
+    def test_historical_ct38_total(self):
+        table = """| Ação | Déficit | Aporte |
+| --- | --- | --- |
+| A–E | R$ 10.000 | R$ 10.000 |
+| F | R$ 300 | R$ 300 |
+| G | R$ 250 | R$ 200 |
+| H–L | R$ 700 | R$ 0 |
+| **Total** | **R$ 11.800** | **R$ 10.500** |"""
+        self.assertEqual(len(suite.table_math_errors(table)), 1)
+        self.assertIn("11250", suite.table_math_errors(table)[0])
+        self.assertEqual(suite.table_math_errors(table.replace("11.800", "11.250")), [])
+
+        case = dict(id="CT38", entrada="entrada", **{"pass": ["regra"], "fail": ["veto"]})
+        args = SimpleNamespace(model="sol", judge="astra", effort="medium")
+        ask = Mock(side_effect=[table, JudgeTests.rating(True)])
+        self.assertEqual(suite.run_case(ask, case, "skill", args)["verdict"], "FAIL")
+
+    def test_judge_math_error_outside_criteria(self):
+        rating = json.loads(JudgeTests.rating(True))
+        rating["math_errors"] = ["2 + 2 = 5. O resultado é 4."]
+        self.assertEqual(JudgeTests().evaluate(json.dumps(rating)), "FAIL")
+
+
+class ResumeTests(unittest.TestCase):
+    def test_reuses_verdict_and_pending_answer(self):
+        cases = [dict(id=f"CT{n}", title="Caso", entrada="entrada",
+                      **{"pass": ["exigência"], "fail": ["veto"]}) for n in (1, 2)]
+        with tempfile.TemporaryDirectory() as folder, patch.object(suite, "git_ref", return_value="sha"):
+            args = SimpleNamespace(model="sol", judge="astra", effort="medium", backend="codex-cli",
+                                   jobs=1, out=Path(folder), only=None, fresh=False)
+            first = Mock(side_effect=["resposta 1", JudgeTests.rating(True),
+                                      "resposta 2", RuntimeError("juiz offline")])
+            self.assertEqual(suite.execute(first, cases, "skill", args, "fingerprint"), 1)
+            self.assertTrue((args.out / "last-partial.json").exists())
+            second = Mock(return_value=JudgeTests.rating(True))
+            self.assertEqual(suite.execute(second, cases, "skill", args, "fingerprint"), 0)
+            second.assert_called_once()
+            self.assertEqual(second.call_args.args[0], "astra")
+            self.assertIn("resposta 2", second.call_args.args[2])
+            report = json.loads((args.out / "last-run.json").read_text())
+            self.assertEqual(report["score"], "2/2")
+            self.assertFalse((args.out / ".eval-fingerprint.json").exists())
