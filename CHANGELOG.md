@@ -2,6 +2,11 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.16 — 2026-12-30
+- `SKILL.md` (robustez independente do modelo): o protocolo de verificação passa a exigir conferir cada conta exibida — resultado coerente com fatores, sinais e direções escritos, com recálculo a partir da expressão apresentada e checagem da direção de operações inversas.
+- `SKILL.md`: grupamento e *split* passam a trazer a mecânica explícita (quantidade dividida e preço unitário multiplicado no grupamento; o inverso no *split*; custo total inalterado e preço médio acompanhando o preço unitário), evitando erros de direção como `PM ÷ 10` em um grupamento 10:1.
+- Motivado por deslizes aritméticos observados no CT9 e no CT15 com `deepseek-flash` (v2.4.15), que passaram a ser cobertos por regra geral da skill, sem texto específico de modelo nem de caso.
+
 ## 2.4.15 — 2026-12-30
 - `SKILL.md`: consórcios — distingue a antecipação da taxa de administração da taxa de adesão (não a soma como custo extra, conforme `Lei 11.795/2008, art. 27` e `Res. BCB nº 285/2023`), exige as mesmas premissas entre o detalhamento de custos e a soma das parcelas e orienta pedir a proposta/contrato antes de simular.
 - `SKILL.md`: cálculos — preserva a precisão dos valores intermediários até o resultado final; na Renda Fixa sem objetivos mapeados, se não houver instrumento elegível para a subclasse deficitária, mantém o aporte temporariamente em caixa de giro até surgir uma opção adequada.
