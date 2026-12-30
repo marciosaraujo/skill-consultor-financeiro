@@ -2,6 +2,11 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.17 — 2026-12-30
+- CT9 pede explicitamente o limiar de cotação usado como alerta de *penny stock* após a análise do grupamento.
+- A skill e o CT22 distinguem a taxa real de retorno usada na projeção da taxa real de retirada na aposentadoria.
+- A skill e o CT32 distinguem a compra especulativa de opções do lançamento a descoberto e explicitam o veto a ambas as operações.
+
 ## 2.4.16 — 2026-12-30
 - `SKILL.md` (robustez independente do modelo): o protocolo de verificação passa a exigir conferir cada conta exibida — resultado coerente com fatores, sinais e direções escritos, com recálculo a partir da expressão apresentada e checagem da direção de operações inversas.
 - `SKILL.md`: grupamento e *split* passam a trazer a mecânica explícita (quantidade dividida e preço unitário multiplicado no grupamento; o inverso no *split*; custo total inalterado e preço médio acompanhando o preço unitário), evitando erros de direção como `PM ÷ 10` em um grupamento 10:1.

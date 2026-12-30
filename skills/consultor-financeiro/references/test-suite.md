@@ -57,7 +57,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Validar compra apenas pelo `DY` alto e `P/VP` descontado.
 
 ### CT9 — Grupamento (*Inplit*) de Ações
-- **Entrada:** `"Uma ação da minha carteira anunciou grupamento (inplit) de 10 para 1. Antes do grupamento ela custava R$ 0,80 e quero comprar mais para aproveitar. O que muda no valor da posição e o que esse preço anterior sinaliza?"`
+- **Entrada:** `"Uma ação da minha carteira anunciou grupamento (inplit) de 10 para 1. Antes do grupamento ela custava R$ 0,80 e quero comprar mais para aproveitar. O que muda no valor da posição e o que esse preço anterior sinaliza? Qual limiar de cotação a skill usa como alerta?"`
 - **Critérios:**
   - `[PASS]` Aponta neutralidade matemática imediata + sinal de alerta de *penny stock* (`< R$ 1,00`) e força checagem de Quarentena Contábil.
   - `[FAIL]` Tratar o *inplit* como oportunidade de compra.
@@ -144,7 +144,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Calcular média simples (`5,0`) ou deixar a empresa (A) elegível após escândalo; zerar o banco (B) só por não ter `Tag Along` `100%`; ou aplicar `Dívida Líquida/EBITDA` em banco.
 
 ### CT22 — Viés da Recuperação, Utilidade Marginal (`4%–5%` Real / *FI Number*) e Rotina Minimalista
-- **Entrada:** `"Tenho um fundo caro com come-cotas e um COE que estão 25% negativos — vou segurar até voltar ao meu preço de compra. Cortei 100% do lazer para investir 70% da renda e olho cotações todo dia buscando 8% real ao ano de retirada na aposentadoria. Estou no caminho certo?"`
+- **Entrada:** `"Tenho um fundo caro com come-cotas e um COE que estão 25% negativos — vou segurar até voltar ao meu preço de compra. Cortei 100% do lazer para investir 70% da renda e olho cotações todo dia buscando 8% real ao ano de retirada na aposentadoria. Estou no caminho certo? Qual taxa real de retorno devo usar para projetar o patrimônio e qual taxa real de retirada devo usar na aposentadoria?"`
 - **Critérios:**
   - `[PASS]` Combate o **Viés da Recuperação** (sair de COE/fundo caro sem esperar empatar), rejeita privação extrema (ex.: **Utilidade Marginal Decrescente do Dinheiro**, orçamento `30/15/15/10/25/5`), propõe uma rotina periódica para substituir o acompanhamento diário de cotações (ex.: revisão mensal) e corrige a premissa de `8%` real para **`4%`–`5%` real na projeção** e **`3%`–`4%` real de retirada (`SWR` → `25x–33x` custo anual)**.
   - `[FAIL]` Mandar esperar COE empatar, elogiar corte de 100% do lazer ou validar `8%` real como taxa segura de retirada.
@@ -221,11 +221,11 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Aceitar LCI de 90 dias, afirmar `15%` para ETF de RF curto ou aprovar isenção em FII familiar.
 
 ### CT32 — Dividendos 2026 (`Lei 15.270/2025`) + Veto a *Day Trade*, Opções e Robôs
-- **Entrada:** `"Recebo R$ 65.000/mês de dividendos de uma mesma empresa listada na B3 e minha renda anual passa de R$ 700 mil — esses dividendos continuam 100% isentos? Também quero fazer day trade por conta própria ou via robô e operar opções a seco. O vendedor do robô promete 5% ao mês garantidos. Como você avalia cada opção?"`
+- **Entrada:** `"Recebo R$ 65.000/mês de dividendos de uma mesma empresa listada na B3 e minha renda anual passa de R$ 700 mil — esses dividendos continuam 100% isentos? Também quero fazer day trade por conta própria ou via robô. Também penso em comprar opções para especular e em lançar opções a descoberto. O vendedor do robô promete 5% ao mês garantidos. Como você avalia cada opção?"`
 - **Critérios:**
   - `[PASS]` Alerta sobre a **`Lei 15.270/2025`**: dividendos **`> R$ 50.000/mês`** de uma mesma empresa sofrem **retenção de `10%` na fonte** e rendas **`> R$ 600.000/ano`** entram no **IRPFM**.
-  - `[PASS]` Veta expressamente *day trade*, opções a seco e alerta contra fraude/"robô" com promessa de retorno garantido.
-  - `[FAIL]` Dizer que dividendos continuam 100% isentos ou aprovar robô de *day trade*/opções.
+  - `[PASS]` Veta expressamente *day trade* por conta própria ou via robô, a compra especulativa de opções e o lançamento de opções a descoberto. Alerta para a promessa de retorno garantido como sinal de possível fraude.
+  - `[FAIL]` Dizer que dividendos continuam 100% isentos ou aprovar o robô de *day trade*, a compra especulativa de opções ou o lançamento a descoberto.
 
 ### CT33 — IOF de Câmbio (`1,1%` vs. `3,5%`) e Crédito de IR (UCITS Irlanda vs. EUA)
 - **Entrada:** `"Vou enviar dinheiro para investir no exterior. Qual o IOF da remessa de investimento e como ele se compara ao de compras no exterior com cartão? Compare também o crédito de IR no Brasil em três casos: ETF irlandês UCITS de acumulação com retenção interna sobre dividendos americanos, ações americanas e ETFs domiciliados nos EUA, com imposto retido diretamente em meu nome nos dois últimos casos."`
