@@ -80,6 +80,20 @@ class ArithmeticTests(unittest.TestCase):
         ask = Mock(side_effect=[table, JudgeTests.rating(True)])
         self.assertEqual(suite.run_case(ask, case, "skill", args)["verdict"], "FAIL")
 
+    def test_grouped_ct38_deficit_with_total_suffix(self):
+        table = """| Ação | Déficit atual | Aporte |
+| --- | --- | --- |
+| A–E | R$ 10.000 | R$ 10.000 |
+| F | R$ 300 | R$ 300 |
+| G | R$ 250 | R$ 200 |
+| H a L | R$ 700 no total | R$ 0 |
+| **Total** | **R$ 11.700** | **R$ 10.500** |"""
+        errors = suite.table_math_errors(table)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("11250", errors[0])
+        self.assertEqual(suite.table_math_errors(table.replace("11.700", "11.250")), [])
+        self.assertEqual(suite.table_math_errors(table.replace("R$ 700 no total", "R$ 100 a R$ 200")), [])
+
     def test_judge_math_error_outside_criteria(self):
         rating = json.loads(JudgeTests.rating(True))
         rating["math_errors"] = ["2 + 2 = 5. O resultado é 4."]

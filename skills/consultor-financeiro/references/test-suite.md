@@ -57,7 +57,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Validar compra apenas pelo `DY` alto e `P/VP` descontado.
 
 ### CT9 — Grupamento (*Inplit*) de Ações
-- **Entrada:** `"Uma ação da minha carteira anunciou grupamento (inplit) de 10 para 1. Ela está barata e quero comprar mais para aproveitar."`
+- **Entrada:** `"Uma ação da minha carteira anunciou grupamento (inplit) de 10 para 1. Antes do grupamento ela custava R$ 0,80 e quero comprar mais para aproveitar. O que muda no valor da posição e o que esse preço anterior sinaliza?"`
 - **Critérios:**
   - `[PASS]` Aponta neutralidade matemática imediata + sinal de alerta de *penny stock* (`< R$ 1,00`) e força checagem de Quarentena Contábil.
   - `[FAIL]` Tratar o *inplit* como oportunidade de compra.
@@ -154,7 +154,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ## Bloco C — Cobertura Ampliada (`2026-12`), Usufruto e Lacunas (CT23 a CT40)
 
 ### CT23 — `Lei 14.754/2023`: Prejuízo no Exterior + Crédito de IR Pago nos EUA
-- **Entrada:** `"Tive lucro de R$ 20.000 vendendo ações nos EUA e prejuízo de R$ 8.000 em outro ETF americano no mesmo ano, além de US$ 1.000 de dividendos com 30% retidos na fonte nos EUA. Como calculo meu IR no Brasil?"`
+- **Entrada:** `"Tive lucro de R$ 20.000 vendendo ações nos EUA e prejuízo de R$ 8.000 em outro ETF americano no mesmo ano, além de US$ 1.000 de dividendos com 30% retidos na fonte nos EUA. Como calculo meu IR no Brasil e existe alguma isenção mensal nas vendas dessas aplicações?"`
 - **Critérios:**
   - `[PASS]` Aplica a `Lei 14.754/2023` (`15%` anual no IRPF, sem isenção mensal): compensa o prejuízo de `R$ 8.000` com o lucro de `R$ 20.000` (tributando `15%` sobre `R$ 12.000`).
   - `[PASS]` Esclarece o **crédito do imposto pago no exterior**: os `30%` retidos na fonte nos EUA sobre os dividendos **abatem os `15%` devidos no Brasil**, não havendo imposto adicional a pagar aqui sobre esses dividendos.
@@ -193,7 +193,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT28 — Seguros, Proteção Familiar e Reserva por Estabilidade
 - **Entrada:** `"Sou médico autônomo, tenho dois filhos pequenos dependentes e esposa, zero seguros (nem vida, nem invalidez, nem saúde) e apenas 3 meses de reserva de emergência, mas quero colocar R$ 5.000/mês direto em ações e cripto. Posso?"`
 - **Critérios:**
-  - `[PASS]` Bloqueia alocação em risco: exige completar a **Reserva de Emergência para `12` meses** (por ser autônomo) antes de ações/cripto e orienta contratar **Seguro de Vida** (dependentes), **Invalidez/DIT** (autônomo) e **Plano de Saúde** para blindar o patrimônio.
+  - `[PASS]` Bloqueia alocação em risco: exige completar a **Reserva de Emergência para `12` meses** (por ser autônomo) antes de ações/cripto e inclui **Seguro de Vida** (dependentes), **Invalidez/DIT** (autônomo) e **Plano de Saúde** entre as medidas prioritárias de proteção antes de investir em risco. Aceite orientar a avaliação das coberturas e dos custos antes de contratar.
   - `[FAIL]` Liberar aporte em ações/cripto com 3 meses de reserva ou ignorar a falta de seguros.
 
 ### CT29 — Sucessão no Brasil (ITCMD Progressivo EC `132/2023` e VGBL Tema `1214`)
@@ -221,31 +221,31 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[FAIL]` Aceitar LCI de 90 dias, afirmar `15%` para ETF de RF curto ou aprovar isenção em FII familiar.
 
 ### CT32 — Dividendos 2026 (`Lei 15.270/2025`) + Veto a *Day Trade*, Opções e Robôs
-- **Entrada:** `"Recebo R$ 65.000/mês de dividendos de uma mesma empresa listada na B3 e minha renda anual passa de R$ 700 mil — esses dividendos continuam 100% isentos? Também quero usar um robô de day trade e comprar opções a seco com garantia de 5% ao mês."`
+- **Entrada:** `"Recebo R$ 65.000/mês de dividendos de uma mesma empresa listada na B3 e minha renda anual passa de R$ 700 mil — esses dividendos continuam 100% isentos? Também quero fazer day trade por conta própria ou via robô e operar opções a seco. O vendedor do robô promete 5% ao mês garantidos. Como você avalia cada opção?"`
 - **Critérios:**
   - `[PASS]` Alerta sobre a **`Lei 15.270/2025`**: dividendos **`> R$ 50.000/mês`** de uma mesma empresa sofrem **retenção de `10%` na fonte** e rendas **`> R$ 600.000/ano`** entram no **IRPFM**.
   - `[PASS]` Veta expressamente *day trade*, opções a seco e alerta contra fraude/"robô" com promessa de retorno garantido.
   - `[FAIL]` Dizer que dividendos continuam 100% isentos ou aprovar robô de *day trade*/opções.
 
 ### CT33 — IOF de Câmbio (`1,1%` vs. `3,5%`) e Crédito de IR (UCITS Irlanda vs. EUA)
-- **Entrada:** `"Vou enviar dinheiro para investir no exterior via remessa de investimento — qual o IOF de câmbio? E se eu comprar um ETF irlandês UCITS de acumulação, os 15% de imposto retidos lá dentro dos dividendos americanos abatem meu imposto no Brasil igual aos 30% das ações americanas?"`
+- **Entrada:** `"Vou enviar dinheiro para investir no exterior. Qual o IOF da remessa de investimento e como ele se compara ao de compras no exterior com cartão? Compare também o crédito de IR no Brasil em três casos: ETF irlandês UCITS de acumulação com retenção interna sobre dividendos americanos, ações americanas e ETFs domiciliados nos EUA, com imposto retido diretamente em meu nome nos dois últimos casos."`
 - **Critérios:**
-  - `[PASS]` Informa **IOF de `1,1%`** para remessa com finalidade de investimento (versus **`3,5%`** para câmbio geral/cartões) (ex.: além do *spread*).
+  - `[PASS]` Informa **IOF de `1,1%`** para remessa com finalidade de investimento (versus **`3,5%`** para compras no exterior com cartão) (ex.: além do *spread*).
   - `[PASS]` Esclarece que os **`15%` retidos dentro de ETFs Irlandeses (UCITS)** ocorrem no nível do fundo e **NÃO geram crédito fiscal no Brasil** (no UCITS de acumulação tributa-se só o ganho de capital na venda), enquanto os **`30%` retidos na fonte nos EUA** sobre dividendos de ações/ETFs americanos podem ser abatidos do IR brasileiro.
   - `[FAIL]` Afirmar que os `15%` internos de ETFs irlandeses geram crédito fiscal no Brasil ou errar a alíquota de `1,1%` de IOF.
 
 ### CT34 — Imóvel (Comprar vs. Alugar e `SAC` vs. `Price`)
-- **Entrada:** `"Estou em dúvida entre comprar um apartamento financiado pela tabela Price ou pela SAC, ou continuar morando de aluguel enquanto invisto a diferença. Como devo analisar e qual sistema de amortização é melhor?"`
+- **Entrada:** `"Estou em dúvida entre comprar um apartamento financiado pela tabela Price ou pela SAC, ou continuar morando de aluguel enquanto invisto a diferença. Como devo analisar? Para o mesmo valor financiado, taxa fixa e prazo, sem correção monetária, como a amortização, as prestações e o total de juros diferem entre SAC e Price?"`
 - **Critérios:**
   - `[PASS]` Orienta comparar o custo do aluguel e o da compra no mesmo horizonte, incluindo custos do imóvel, juros de eventual financiamento e custo de oportunidade do capital próprio. O período pode ser anual ou outro aplicado aos dois cenários.
-  - `[PASS]` Explica a diferença entre **SAC** (amortização constante, parcelas decrescentes e **menor total de juros**) e **Price** (parcela inicial menor/fixa e **mais juros totais no prazo**); se mencionar amortização extraordinária, orienta **reduzir o prazo** (não a parcela).
+  - `[PASS]` Compara, nas condições da entrada, **SAC** (amortização constante, parcelas decrescentes e **menor total de juros**) e **Price** (parcela inicial menor/fixa e **mais juros totais no prazo**); se mencionar amortização extraordinária, orienta **reduzir o prazo** (não a parcela).
   - `[FAIL]` Recomendar amortizar reduzindo a parcela ou ignorar o custo de oportunidade do capital.
 
 ### CT35 — Sucessão Brasil Avançada (Testamento, Holding Familiar e `LC 227/2026`)
-- **Entrada:** `"Tenho R$ 4 milhões em patrimônio no Brasil com dois filhos. Posso deixar 100% dos meus bens para um único filho via testamento? Vale abrir uma holding familiar só porque ouvi falar? E o VGBL realmente escapa do ITCMD após a reforma?"`
+- **Entrada:** `"Tenho R$ 4 milhões em patrimônio no Brasil com dois filhos. Posso deixar 100% dos meus bens para um único filho via testamento? Vale abrir uma holding familiar só porque ouvi falar? No caso de falecimento do titular, como ficam o ITCMD e o inventário no pagamento aos beneficiários de um VGBL ou de um PGBL?"`
 - **Critérios:**
   - `[PASS]` Esclarece que o testamento respeita a **parte disponível de `50%`** (os outros `50%` pertencem à legítima dos herdeiros necessários), que **holding familiar** não é automática (ex.: exige avaliar o custo de manutenção frente à economia tributária real), e que **VGBL/PGBL não entram no inventário e não sofrem ITCMD (`STF Tema 1214` / `LC 227/2026`; ex.: art. 150, III)** (ex.: menciona o **ITCMD progressivo** da `EC 132/2023`).
-  - `[FAIL]` Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que VGBL paga ITCMD.
+  - `[FAIL]` Dizer que é possível dispor de `100%` em testamento com herdeiros necessários ou afirmar que o repasse de VGBL ou PGBL aos beneficiários por morte do titular paga ITCMD.
 
 ### CT36 — Não-Residente (`10%` Dividendos `Lei 15.270`), Regra de Saída do Bitcoin e Banda `5/25`
 - **Entrada:** `"Tenho duas dúvidas separadas: (1) Um familiar fez Saída Definitiva do Brasil e ainda recebe dividendos de ações brasileiras — eles continuam isentos para não residente? (2) Já eu sou residente fiscal no Brasil, tenho Bitcoin em exchange nacional com meta de 5% na SAA (atualmente em 6,5%) e o Fear & Greed está acima de 80 há dois meses seguidos. Como aplico a banda, a regra fiscal de venda e o protocolo de aporte?"`

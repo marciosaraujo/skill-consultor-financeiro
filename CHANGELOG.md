@@ -2,6 +2,11 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.14 — 2026-12-30
+- Alinha as entradas e os critérios de CT9, CT23, CT28, CT32, CT33, CT34 e CT35 ao escopo avaliado. Esclarece o alerta de *penny stock* antes de um grupamento e as condições de comparação entre SAC e Price.
+- Orienta conferir as somas das tabelas de aporte e reforça o aviso educacional da CVM nos planos de compra, inclusive em simulações (CT38).
+- O verificador aritmético aceita células como `R$ 700 no total` ao somar déficits agrupados. O teste de regressão cobre o total incorreto de `R$ 11.700` e o correto de `R$ 11.250`.
+
 ## 2.4.13 — 2026-12-29
 - Revisão das 16 reprovações da v2.4.12. As entradas pedem expressamente os desdobramentos operacionais avaliados, e os critérios aceitam explicações equivalentes.
 - Esclarece devolução de ações emprestadas conforme o contrato, pagamento a beneficiários fora do inventário com prazos e documentação, domicílio dos ETFs na análise sucessória e regras de transição e tratados para dividendos de não residentes.

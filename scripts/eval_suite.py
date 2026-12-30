@@ -215,8 +215,8 @@ def check_values(checks, field, size):
 
 
 def table_math_errors(answer):
-    """Confere totais monetários em tabelas de aporte com células integralmente numéricas."""
-    money = re.compile(r"R\$\s*(-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?)")
+    """Confere colunas de aporte ou déficit com um valor monetário por célula."""
+    money = re.compile(r"R\$\s*(-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?)(?:\s+no total)?", re.I)
     errors = []
     rows = []
     for line in answer.splitlines():
