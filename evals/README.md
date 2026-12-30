@@ -3,6 +3,8 @@
 Cada linha registra uma execução completa da suíte com 40 casos para uma dupla de modelos.
 A versão e o commit identificam a skill avaliada. Os placares servem de referência para rodadas com a mesma configuração.
 
+**Codex (GPT)** registrou **37/40** na v2.4.16 (`d662d7c`), com GPT‑6.2 Sol respondendo e GPT‑6.3 Astra julgando. [Relatório Markdown](./baseline-sol-6-2-astra-6-3.md) · [JSON](./baseline-sol-6-2-astra-6-3.json)
+
 | Versão | Commit | Backend | Modelo avaliado | Juiz | Placar | Relatórios |
 | --- | --- | --- | --- | --- | ---: | --- |
 | 2.4.17 | `6110a6a` | `deepseek-api` | `deepseek-flash` | `deepseek-v4-pro` | 38/40 | [MD](./baseline-deepseek-flash-v4-pro.md) · [JSON](./baseline-deepseek-flash-v4-pro.json) |
