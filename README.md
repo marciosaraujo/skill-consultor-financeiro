@@ -123,12 +123,18 @@ python3 scripts/eval_suite.py --only CT24 --backend agy \
 python3 scripts/eval_suite.py --all --backend codex-cli \
   --model gpt-6.2-sol --judge gpt-6.3-astra --effort medium --jobs 3 \
   --out /tmp/consultor-eval-codex-completa
+
+# Rodar os 40 casos com DeepSeek (Flash avaliado, Pro juiz)
+python3 scripts/eval_suite.py --all --backend deepseek-api \
+  --model deepseek-flash --judge deepseek-v4-pro --effort high --jobs 4 \
+  --out /tmp/consultor-eval-deepseek-completa
 ```
 
 - **Codex CLI** usa sessões efêmeras em diretórios temporários, sandbox de leitura e configuração do usuário ignorada. O prompt segue pela entrada padrão. O juiz recebe um esquema JSON. O executor rejeita eventos de ferramenta detectados. O esforço do juiz é médio e `--effort` controla o modelo avaliado.
 - **Sem créditos da API:** `--backend claude-cli` roda pelo CLI do Claude Code (login/plano do CLI, `claude auth login`), sem ferramentas, MCP, settings ou `CLAUDE.md`, numa pasta temporária vazia.
 - **Via Antigravity:** `--backend agy` roda pelo CLI do Antigravity com os modelos de `agy models` (Gemini e Claude), ex.: `--model gemini-4-neon-high --judge claude-sonnet-5-5-medium` (juiz de outro fornecedor). Como o `agy` não desliga skills globais, as instruções vão na mensagem e respostas que usem ferramentas ou skills instaladas são rejeitadas como contaminadas.
 - **API Anthropic:** para o backend `api`, instale o SDK com `python3 -m pip install anthropic` e configure `ANTHROPIC_API_KEY`. Os backends por CLI usam o login do respectivo CLI.
+- **API DeepSeek:** o backend `deepseek-api` usa `DEEPSEEK_API_KEY` (e, opcionalmente, `DEEPSEEK_BASE_URL`) para chamar o endpoint oficial de chat completions, sem SDK externo. O juiz recebe um esquema JSON estrito; os padrões do backend são `deepseek-flash` (avaliado) e `deepseek-v4-pro` (juiz).
 - **Modelos:** `--model` / `EVAL_MODEL` (avaliado) e `--judge` / `EVAL_JUDGE_MODEL` (juiz) — use modelos diferentes para reduzir o viés de autoavaliação.
 - **Custo:** cada caso prevê duas chamadas. Se o JSON ou os índices forem inválidos, o executor consulta novamente apenas o juiz uma vez. Se o problema persistir, registra `ERROR`. Falhas transitórias do Claude CLI também podem gerar novas tentativas. Use `--only` para rodar subconjuntos.
 

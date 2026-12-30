@@ -2,6 +2,11 @@
 
 Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financeiro/SKILL.md).
 
+## 2.4.15 — 2026-12-30
+- `SKILL.md`: consórcios — distingue a antecipação da taxa de administração da taxa de adesão (não a soma como custo extra, conforme `Lei 11.795/2008, art. 27` e `Res. BCB nº 285/2023`), exige as mesmas premissas entre o detalhamento de custos e a soma das parcelas e orienta pedir a proposta/contrato antes de simular.
+- `SKILL.md`: cálculos — preserva a precisão dos valores intermediários até o resultado final; na Renda Fixa sem objetivos mapeados, se não houver instrumento elegível para a subclasse deficitária, mantém o aporte temporariamente em caixa de giro até surgir uma opção adequada.
+- `eval_suite.py`: o juiz recalcula a partir dos dados originais e tolera a propagação de arredondamentos intermediários compatíveis com a precisão exibida, evitando falsos positivos como o do CT34.
+
 ## 2.4.14 — 2026-12-30
 - Alinha as entradas e os critérios de CT9, CT23, CT28, CT32, CT33, CT34 e CT35 ao escopo avaliado. Esclarece o alerta de *penny stock* antes de um grupamento e as condições de comparação entre SAC e Price.
 - Orienta conferir as somas das tabelas de aporte e reforça o aviso educacional da CVM nos planos de compra, inclusive em simulações (CT38).

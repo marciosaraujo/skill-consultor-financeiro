@@ -100,6 +100,64 @@ class ArithmeticTests(unittest.TestCase):
         self.assertEqual(JudgeTests().evaluate(json.dumps(rating)), "FAIL")
 
 
+class DeepSeekTests(unittest.TestCase):
+    def call(self, schema=None, finish_reason="stop", content="resposta"):
+        captured = {}
+        body = {"choices": [{"finish_reason": finish_reason,
+                             "message": {"content": content, "reasoning_content": "interno"}}]}
+
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(body).encode()
+
+        def fake_urlopen(request, timeout=None):
+            captured["url"] = request.full_url
+            captured["headers"] = dict(request.header_items())
+            captured["body"] = json.loads(request.data)
+            captured["timeout"] = timeout
+            return Response()
+
+        env = {"DEEPSEEK_API_KEY": "sk-test", "DEEPSEEK_BASE_URL": "https://api.deepseek.com"}
+        with patch.dict(suite.os.environ, env, clear=False), \
+                patch.object(suite.urllib.request, "urlopen", fake_urlopen):
+            answer = suite.ask_deepseek("deepseek-flash", "sistema", "pergunta", "high", schema)
+        return answer, captured
+
+    def test_chat_completions_payload(self):
+        answer, captured = self.call()
+        self.assertEqual(answer, "resposta")
+        self.assertEqual(captured["url"], "https://api.deepseek.com/chat/completions")
+        self.assertEqual(captured["headers"]["Authorization"], "Bearer sk-test")
+        body = captured["body"]
+        self.assertEqual(body["model"], "deepseek-flash")
+        self.assertEqual(body["messages"], [{"role": "system", "content": "sistema"},
+                                            {"role": "user", "content": "pergunta"}])
+        self.assertEqual(body["reasoning_effort"], "high")
+        self.assertNotIn("response_format", body)
+
+    def test_judge_schema_strict(self):
+        answer, captured = self.call(schema=suite.JUDGE_SCHEMA, content='{"ok": true}')
+        self.assertEqual(answer, '{"ok": true}')
+        self.assertEqual(captured["body"]["response_format"],
+                         {"type": "json_schema", "json_schema": {
+                             "name": "avaliacao", "schema": suite.JUDGE_SCHEMA, "strict": True}})
+
+    def test_missing_key(self):
+        with patch.dict(suite.os.environ, {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "DEEPSEEK_API_KEY"):
+                suite.ask_deepseek("deepseek-flash", "s", "u", "high")
+
+    def test_non_stop_finish_reason(self):
+        with self.assertRaisesRegex(RuntimeError, "parou com length"):
+            self.call(finish_reason="length")
+
+
 class ResumeTests(unittest.TestCase):
     def test_reuses_verdict_and_pending_answer(self):
         cases = [dict(id=f"CT{n}", title="Caso", entrada="entrada",

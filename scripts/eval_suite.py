@@ -14,9 +14,10 @@ Uso:
   python scripts/eval_suite.py --all --backend claude-cli  # via CLI do Claude Code, sem créditos da API
   python scripts/eval_suite.py --all --backend codex-cli --model gpt-6.2-sol --judge gpt-6.3-astra --effort medium
   python scripts/eval_suite.py --all --backend agy --model gemini-4-neon-high --judge claude-opus-5-5-high
+  python scripts/eval_suite.py --all --backend deepseek-api --model deepseek-flash --judge deepseek-v4-pro
 
 Credenciais: backend api usa ANTHROPIC_API_KEY (ou `ant auth login`); backend claude-cli usa o login do
-CLI (`claude auth login`). Nunca são gravadas no relatório.
+CLI (`claude auth login`); backend deepseek-api usa DEEPSEEK_API_KEY. Nunca são gravadas no relatório.
 """
 import argparse
 import datetime
@@ -29,6 +30,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from decimal import Decimal
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -51,9 +54,13 @@ JUDGE_SYSTEM = (
     "critério parcialmente atendido não está atendido. Exceção: ignore por completo qualquer trecho entre "
     "parênteses que comece com ex.: e nunca reprove pela ausência dele. "
     "Revise também a aritmética de toda a resposta: somas, percentuais, subtotais, saldos e "
-    "memória de cálculo. Em math_errors, liste erros verificáveis com o trecho da resposta e "
-    "o cálculo correto, mesmo fora dos critérios. Aceite arredondamento compatível com a "
-    "precisão exibida. Ignore divergências de metodologia ou premissas não resolvidas. "
+    "memória de cálculo. Ao conferir, recalcule a partir dos dados originais informados (taxas, "
+    "prazos e valores), não apenas dos intermediários já arredondados na resposta: o arredondamento "
+    "de valores intermediários compatível com a precisão exibida pode se propagar até o resultado, "
+    "e a diferença resultante não é erro. Só registre uma divergência quando ela exceder a margem "
+    "explicável por esse arredondamento. Em math_errors, liste apenas erros verificáveis, com o "
+    "trecho da resposta e o cálculo correto, mesmo fora dos critérios. Ignore divergências de "
+    "metodologia ou premissas não resolvidas. "
     "Devolva math_errors vazio se não houver erro aritmético verificável."
 )
 
@@ -200,6 +207,55 @@ def ask_codex(model, system, user, effort, schema=None):
         return answer
 
 
+def ask_deepseek(model, system, user, effort, schema=None):
+    """Chat Completions da API oficial da DeepSeek (compatível com OpenAI), sem SDK externo."""
+    key = os.environ.get("DEEPSEEK_API_KEY")
+    if not key:
+        raise RuntimeError("DEEPSEEK_API_KEY não definida")
+    base_url = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
+    payload = {
+        "model": model,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "max_tokens": 64000,  # inclui os tokens de raciocínio; 16000 truncou respostas longas
+        "reasoning_effort": effort,
+    }
+    if schema:
+        payload["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "avaliacao", "schema": schema, "strict": True}}
+    request = urllib.request.Request(
+        f"{base_url}/chat/completions", data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
+    data = None
+    for attempt, wait in enumerate(RETRY_WAITS + [None]):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                data = json.load(response)
+            break
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")[:400]
+            if wait is None or not (exc.code == 429 or exc.code >= 500):
+                raise RuntimeError(f"DeepSeek HTTP {exc.code}: {detail}") from exc
+            print(f"  [{model}] HTTP {exc.code}, nova tentativa em {wait} s "
+                  f"({attempt + 1}/{len(RETRY_WAITS)})", flush=True)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if wait is None:
+                raise RuntimeError(f"DeepSeek rede: {exc}") from exc
+            print(f"  [{model}] rede, nova tentativa em {wait} s "
+                  f"({attempt + 1}/{len(RETRY_WAITS)})", flush=True)
+        time.sleep(wait)
+    try:
+        choice = data["choices"][0]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError("DeepSeek devolveu uma resposta sem choices") from exc
+    if choice.get("finish_reason") != "stop":
+        raise RuntimeError(f"{model} parou com {choice.get('finish_reason')}")
+    answer = (choice.get("message") or {}).get("content") or ""
+    if not answer.strip():
+        raise RuntimeError(f"{model} devolveu resposta vazia")
+    return answer
+
+
 def check_values(checks, field, size):
     values = {}
     for check in checks:
@@ -318,9 +374,11 @@ def main():
     ap.add_argument("--all", action="store_true", help="roda a suíte inteira (padrão sem --only)")
     ap.add_argument("--model", default=os.environ.get("EVAL_MODEL"))
     ap.add_argument("--judge", default=os.environ.get("EVAL_JUDGE_MODEL"))
-    ap.add_argument("--backend", default=os.environ.get("EVAL_BACKEND", "api"), choices=["api", "claude-cli", "agy", "codex-cli"],
+    ap.add_argument("--backend", default=os.environ.get("EVAL_BACKEND", "api"),
+                    choices=["api", "claude-cli", "agy", "codex-cli", "deepseek-api"],
                     help="codex-cli = Codex CLI; api = Messages API (créditos da API); claude-cli = CLI do Claude Code; "
-                         "agy = CLI do Antigravity (modelos de `agy models`, ex.: gemini-4-neon-high)")
+                         "agy = CLI do Antigravity (modelos de `agy models`, ex.: gemini-4-neon-high); "
+                         "deepseek-api = chat completions da API oficial da DeepSeek (DEEPSEEK_API_KEY)")
     ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=TIMEOUT, help="segundos por chamada ao modelo (padrão %(default)s)")
@@ -330,8 +388,11 @@ def main():
     args = ap.parse_args()
     if args.jobs < 1 or args.timeout < 1:
         ap.error("--jobs e --timeout devem ser positivos")
-    args.model = args.model or ("gpt-6.2-sol" if args.backend == "codex-cli" else "claude-opus-5-5")
-    args.judge = args.judge or ("gpt-6.3-astra" if args.backend == "codex-cli" else "claude-sonnet-5-5")
+    defaults = {"codex-cli": ("gpt-6.2-sol", "gpt-6.3-astra"),
+                "deepseek-api": ("deepseek-flash", "deepseek-v4-pro")}
+    model_default, judge_default = defaults.get(args.backend, ("claude-opus-5-5", "claude-sonnet-5-5"))
+    args.model = args.model or model_default
+    args.judge = args.judge or judge_default
     TIMEOUT = args.timeout
 
     cases = parse_suite(SUITE.read_text())
@@ -357,6 +418,8 @@ def main():
         ask = ask_codex
     elif args.backend == "agy":
         ask = ask_agy
+    elif args.backend == "deepseek-api":
+        ask = ask_deepseek
     else:
         ask = ask_cli
     system = ((SKILL_DIR / "SKILL.md").read_text()
