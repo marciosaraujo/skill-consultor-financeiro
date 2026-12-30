@@ -16,5 +16,3 @@ A versão e o commit identificam a skill avaliada. Os placares servem de referê
 | 2.4.2 | `879a8f3` | `claude-cli` | `claude-haiku-5-5` | `claude-sonnet-5-5` | 34/40 | [MD](./baseline-haiku-5-5-sonnet-5-5.md) · [JSON](./baseline-haiku-5-5-sonnet-5-5.json) |
 
 O executor gera `last-run.*` para rodadas completas e `last-partial.*` para retestes ou execuções incompletas. Esses nomes são reservados para saídas locais. Para atualizar uma referência, copie os dois relatórios completos para o par de arquivos da dupla e atualize este índice.
-
-[Auditoria da v2.4.12](../docs/auditoria-v2.4.12.md)
