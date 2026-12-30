@@ -5,7 +5,7 @@ A versão e o commit identificam a skill avaliada. Os placares servem de referê
 
 | Versão | Commit | Backend | Modelo avaliado | Juiz | Placar | Relatórios |
 | --- | --- | --- | --- | --- | ---: | --- |
-| 2.4.15 | `8f0bbf3` | `deepseek-api` | `deepseek-flash` | `deepseek-v4-pro` | 38/40 | [MD](./baseline-deepseek-flash-v4-pro.md) · [JSON](./baseline-deepseek-flash-v4-pro.json) |
+| 2.4.17 | `6110a6a` | `deepseek-api` | `deepseek-flash` | `deepseek-v4-pro` | 38/40 | [MD](./baseline-deepseek-flash-v4-pro.md) · [JSON](./baseline-deepseek-flash-v4-pro.json) |
 | 2.4.13 | `ff9d75a` | `agy` | `gemini-helium-medium` | `gemini-4-carbon-high` | 40/40 | [MD](./baseline-gemini-helium-carbon.md) · [JSON](./baseline-gemini-helium-carbon.json) |
 | 2.4.3 | `f5295b5` | `agy` | `gemini-4-hydrogen-medium` | `gemini-4-neon-high` | 40/40 | [MD](./baseline-gemini-hydrogen-neon.md) · [JSON](./baseline-gemini-hydrogen-neon.json) |
 | 2.4.9 | `567063d` | `claude-cli` | `claude-haiku-5-5` | `claude-opus-5-5` | 39/40 | [MD](./baseline-haiku-5-5-opus-5-5.md) · [JSON](./baseline-haiku-5-5-opus-5-5.json) |
