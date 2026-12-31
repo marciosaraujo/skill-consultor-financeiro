@@ -141,7 +141,7 @@ python3 scripts/eval_suite.py --all --backend deepseek-api \
 
 ### Ler e comparar resultados
 
-As rodadas completas registradas estão no [índice de referências](./evals/README.md), com uma execução por dupla de modelos.
+As rodadas completas registradas estão no [índice de referências](./evals/README.md), limitadas às cinco execuções completas mais recentes.
 
 - Uma suíte completa concluída grava `last-run.md` e `last-run.json`. Um subconjunto executado com `--only` ou uma execução incompleta grava `last-partial.md` e `last-partial.json`. O padrão é `evals/`. Use `--out` para guardar rodadas separadas.
 - `FAIL` indica reprovação na avaliação. `ERROR` indica que o executor não conseguiu concluir ou validar a avaliação daquele caso.

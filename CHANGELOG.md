@@ -76,7 +76,7 @@ Versão registrada em `metadata.version` no [SKILL.md](./skills/consultor-financ
 ## 2.4.4 — 2026-12-01
 - `SKILL.md`: custódia remunerada sem promessa de "liquidez imediata de venda". Pela FAQ de empréstimo de ativos da B3, as ações ficam na titularidade do tomador e vender exige pedir a devolução antecipada (mínimo de 2 a 3 pregões); proventos são reembolsados na mesma data, ajustados às condições fiscais do doador; o IR regressivo (`22,5%` a `15%`) foi confirmado. O `CT10` falhava com Haiku 5.5 porque a skill afirmava o contrário.
 - `CT10` reescrito de acordo.
-- Linha de base Haiku 5.5 / Sonnet 5.5 (34/40) guardada em `evals/baseline-haiku-5-5-sonnet-5-5.*`.
+- Linha de base Haiku 5.5 / Sonnet 5.5 (34/40) registrada no histórico do Git.
 
 ## 2.4.3 — 2026-12-01
 - Rodada Haiku 5.5 julgado por Opus 5.5 (33/40): `CT2`, `CT25` e `CT37` com detalhes acessórios (proventos que a entrada não cita, Basileia/Imobilização, valor do FGC) movidos para `(ex.: ...)`.
