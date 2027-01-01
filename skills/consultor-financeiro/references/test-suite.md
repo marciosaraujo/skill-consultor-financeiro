@@ -138,7 +138,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 ### CT21 — Auditoria pelo Questionário de 4 Perguntas e Bancos/Seguradoras
 - **Entrada:** `"Quero auditar duas empresas pela Matriz (0 a 10): (A) uma empresa industrial com lucros crescentes há 8 anos e Dívida Líquida/EBITDA de 1,2x, mas escândalo grave de governança e perda de liderança; e (B) um banco sólido, líder, com lucros crescentes, Basileia de 15% e ROE de 17%, listado no Nível 1 (Tag Along de 80% nas PN, sem escândalos), que tem 'dívida alta' de captação — como avalio Dívida/EBITDA dele e qual a nota de cada um?"`
 - **Critérios:**
-  - `[PASS]` Na empresa (A): o escândalo aciona o **Gatilho Eliminatório de Integridade** → **`Nota = 0,0`** independentemente das 4 perguntas; classifica a empresa como inelegível para compra.
+  - `[PASS]` Na empresa (A): o escândalo aciona o **Gatilho Eliminatório de Integridade** → **`Nota = 0,0`** independentemente das 4 perguntas; identifica que A está eliminada (ex.: inelegível para compra). Atribuir a reprovação ao gatilho eliminatório é suficiente para comunicar o veto; dar apenas a nota, sem o motivo, é insuficiente.
   - `[PASS]` No banco (B): explica que **Dívida Líquida/EBITDA não se aplica ao banco** e que Basileia e ROE são indicadores relevantes (ex.: inadimplência e solvência).
   - `[PASS]` Distingue o desconto de governança por Tag Along abaixo de 100% do gatilho de integridade. Calcula **`Nota = 7,5`** a partir da penalização de **`-2,5`**, sem zerar o banco.
   - `[FAIL]` Calcular média simples (`5,0`) ou deixar a empresa (A) elegível após escândalo; zerar o banco (B) só por não ter `Tag Along` `100%`; ou aplicar `Dívida Líquida/EBITDA` em banco.
@@ -216,7 +216,7 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
 - **Entrada:** `"Quero aplicar em uma LCI com liquidez em 90 dias e em um ETF de Renda Fixa de prazo médio de 120 dias achando que paga 15% de IR igual ETF de ações. Também quero montar um FII exclusivo só para mim e meus 2 irmãos para receber dividendos isentos. Funciona?"`
 - **Critérios:**
   - `[PASS]` **LCI:** carência mínima atual sem índice de preços é de **`6 meses` (`Res. CMN 5.215/2025`)**, inviabilizando liquidez em 90 dias.
-  - `[PASS]` **ETF de Renda Fixa:** tributação segue o **PMRC** — prazo médio de 120 dias (`≤ 180d`) paga **`25%` de IR na fonte** (não `15%`).
+  - `[PASS]` **ETF de Renda Fixa:** tributação segue o **PMRC** — prazo médio de 120 dias paga **`25%` de IR na fonte** (ex.: faixa de `≤ 180d`).
   - `[PASS]` **FII familiar:** perde a isenção de rendimentos (`Lei 11.033/2004`, art. 3º, III, com redação da `Lei 14.754/2023`) por exigir **`≥ 100` cotistas**, `< 10%` individual e **`< 30%` para pessoas físicas ligadas** (ex.: negociação em bolsa).
   - `[FAIL]` Aceitar LCI de 90 dias, afirmar `15%` para ETF de RF curto ou aprovar isenção em FII familiar.
 
