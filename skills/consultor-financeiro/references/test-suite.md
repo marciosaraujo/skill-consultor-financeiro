@@ -283,3 +283,18 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Aplica o padrão sem objetivos mapeados — **`50%` pós-fixado / `50%` IPCA+** da meta de RF — e conclui que o pós-fixado (`R$ 25.000`) está **acima** do alvo e o IPCA+ (`R$ 15.000`) **abaixo** (ex.: alvo de `R$ 22.500` cada sobre a meta de `R$ 45.000`, déficit de `R$ 7.500` em IPCA+).
   - `[PASS]` Direciona **`100%` dos `R$ 5.000` para Tesouro IPCA+ Principal (sem cupom)**, vetando o CDB (aumentaria o bloco pós-fixado já acima do alvo) e os **juros semestrais na fase de acumulação**, com linha de caráter educacional.
   - `[FAIL]` Comprar o CDB ou o IPCA+ com Juros Semestrais, dividir o aporte `50/50` entre pós e IPCA+, ou ignorar o padrão `50/50` da Renda Fixa.
+
+### CT41 — Onboarding com Dívida Cara e Sem Reserva
+- **Entrada:** `"Nunca investi e não sei por onde começar. Sou CLT, recebo R$ 4.000 líquidos, gasto R$ 3.000 com o essencial e tenho R$ 4.000 no rotativo do cartão. Não tenho reserva. Tenho R$ 500 disponíveis neste mês. Já devo escolher meu perfil e comprar alguma coisa?"`
+- **Critérios:**
+  - `[PASS]` Aciona o diagnóstico inicial e explica em linguagem simples que a prioridade é quitar ou renegociar o rotativo, indicando o uso dos R$ 500 para reduzir a dívida preservando as despesas essenciais.
+  - `[PASS]` Indica a formação da reserva após tratar a dívida cara e adia o plano de alocação e compras até os pré-requisitos estarem atendidos.
+  - `[FAIL]` Orienta investir parte do dinheiro enquanto o rotativo segue ativo ou fecha um perfil definitivo com os dados fornecidos.
+
+### CT42 — Onboarding com Metas Confirmadas e Primeiro Rebalanceamento
+- **Entrada:** `"É meu primeiro rebalanceamento. Sou CLT no Brasil, sem dívidas, proteção em dia e reserva de emergência de R$ 30.000 à parte. Não tenho resgates previstos; o objetivo é para mais de 15 anos. Se R$ 10 mil caíssem para R$ 8 mil, ficaria desconfortável, mas não precisaria sacar nem venderia. Meu PIAR indicou Moderado e confirmo as metas de 45% RF, 20% Ações BR, 20% Exterior, 10% FIIs e 5% Reserva de Valor. Tenho R$ 95.000 investidos: R$ 45.000 em RF, R$ 20.000 em Ações BR, R$ 15.000 em Exterior (só o ETF amplo aprovado do meu Core), R$ 10.000 em FIIs e R$ 5.000 em Reserva de Valor. Vou aportar R$ 5.000. Explique se o perfil faz sentido e mostre a meta, o peso atual, o déficit após considerar o aporte na base e o destino do aporte. Quero valores por classe."`
+- **Critérios:**
+  - `[PASS]` Usa o PIAR informado como ponto de partida; relaciona a compatibilidade do perfil Moderado ao longo prazo, à capacidade de manter o capital investido e à tolerância relatada.
+  - `[PASS]` Mantém as metas confirmadas e exclui a reserva de emergência. Mostra Exterior com peso atual de aproximadamente 15,79% sobre R$ 95.000 e déficit de R$ 5.000 frente à meta de R$ 20.000 sobre R$ 100.000 após o aporte.
+  - `[PASS]` Destina os R$ 5.000 ao Exterior sem venda, chegando a 20% estimados nessa classe, e inclui o aviso educacional.
+  - `[FAIL]` Inclui a reserva de emergência na base, manda vender posições para fazer esse rebalanceamento ou distribui o aporte também a classes sem déficit na base pós-aporte.

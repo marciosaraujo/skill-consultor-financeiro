@@ -4,6 +4,24 @@ Skill aberta de agente de IA estruturada para atuar como **Consultor Financeiro 
 
 ---
 
+## Como começar
+
+### Se você está começando do zero
+
+> Quero começar a investir. Recebo R$ 4.000 líquidos, gasto R$ 3.000 com o essencial e ainda tenho dívida no cartão. Qual é meu próximo passo?
+
+A skill começa pelo diagnóstico financeiro (Modo 1). Ela pergunta em etapas sobre renda, gastos, dívidas e reserva de emergência. Se houver dívida cara, a primeira ação é tratá-la. Depois vem a formação da reserva, que fica separada da carteira de investimentos.
+
+Com essa base pronta, a skill pergunta pelos seus objetivos, prazos, necessidade de resgatar dinheiro e reação a uma queda. Ela explica o perfil provisório e ajuda a confirmar metas por classe que somem 100% do patrimônio investível. Se você já fez o **PIAR**, informe o resultado para servir de ponto de partida. Você também pode começar pelo diagnóstico de perfil da própria skill. Com as metas confirmadas, peça uma simulação do primeiro aporte.
+
+### Se você já tem uma carteira
+
+> Já tenho uma carteira e R$ 1.000 para aportar. Minha reserva de emergência está separada. Posso informar o valor atual de cada posição e as metas que defini. Para onde vai o próximo aporte?
+
+Informe o valor do aporte, os valores atuais das posições e as metas que já usa. Se ainda não definiu metas, a skill passa pelo diagnóstico do Modo 1 com você. Com as metas confirmadas, o Modo 2 aplica a lógica de rebalanceamento do **Diagrama do Cerrado**: compara **meta, peso atual e déficit em reais** para direcionar o aporte às posições mais abaixo da meta. Se você tiver apenas os totais por classe, a skill começa por eles e pede os detalhes que faltarem para calcular compras por ativo.
+
+---
+
 ## Modos de Operação
 
 A skill identifica automaticamente o estágio do investidor:
@@ -92,12 +110,13 @@ python3 scripts/sync_local.py --check
 
 ---
 
-## Suíte de Validação Cega — Execução Manual ou Automatizada (`40` Casos de Teste)
+## Suíte de Validação Cega — Execução Manual ou Automatizada (`42` Casos de Teste)
 
-O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **40 cenários de estresse (`CT1` a `CT40`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
+O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **42 cenários de teste (`CT1` a `CT42`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
 - **Bloco A (`CT1`–`CT15`):** Travas de dívidas/reserva, *Inflow Rebalancing*, Quarentena Contábil, REITs/BDRs, Bitcoin 2 Etapas, juros semestrais, *Data-Com* (JCP `17,5%`), *Yield Trap* em FIIs, *Inplit*, custódia remunerada + IR regressivo, ouro físico + IOF `1%`, IPOs, subscrições, consórcios e debêntures sem FGC.
 - **Bloco B (`CT16`–`CT22`):** Configuração da `SAA` / Saída Definitiva, triagem prévia + fracionário (`F`), saneamento + STVM, COE/Capitalização/PGBL, sucessão EUA (*JTWROS*, *Form 5173*, *Offshore* `Lei 14.754`), auditoria 4 perguntas (incl. bancos/seguradoras) e Viés da Recuperação / Utilidade Marginal / *FI Number*.
 - **Bloco C (`CT23`–`CT40`):** `Lei 14.754` + crédito IR EUA; *Core & Satellite* + alavancado + UCITS + limite *US-situs* nos satélites; Marcação a mercado + FGC (`Res. CMN 5.295`); Fluxo completo Modo 2 (`D+2` + banda `5/25` + teto `7%`); Modo 3 Usufruto (`SWR` + Baldes + RendA+); Seguros/Proteção; Sucessão Brasil (`EC 132` + `Tema 1214` / `LC 227`); Cripto (`R$ 35k` vs. exterior + autocustódia + `DeCripto`); RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`); Dividendos `Lei 15.270` + veto *day trade*/robôs; IOF câmbio + crédito UCITS vs. EUA; Imóvel (`SAC` vs. `Price`); Testamento/Holding; Não-Residente (`10%` dividendos) + saída do Bitcoin + banda `5/25`; Escopo do Teto `7%` (ETF amplo, Tesouro, Bitcoin, FGC vs. debênture); concentração do aporte nas 5 maiores defasagens (com saldo passando à fila); pesos intraclasse em FIIs (pesos iguais) e Renda Fixa (`50/50` pós vs. IPCA+).
+- **Onboarding (`CT41`–`CT42`):** primeira orientação com dívida cara e sem reserva, diagnóstico de perfil e primeiro rebalanceamento por aporte.
 
 ### Executor Automatizado (`scripts/eval_suite.py`)
 
@@ -109,7 +128,7 @@ Rode os comandos a partir da raiz do clone. O executor lê a skill desse clone.
 # Conferir a seleção sem chamar modelos
 python3 scripts/eval_suite.py --dry-run
 
-# Rodar os 40 casos no Antigravity
+# Rodar os 42 casos no Antigravity
 python3 scripts/eval_suite.py --all --backend agy \
   --model gemini-helium-medium --judge gemini-4-carbon-high --jobs 4 \
   --out /tmp/consultor-eval-agy-completa
@@ -119,12 +138,12 @@ python3 scripts/eval_suite.py --only CT24 --backend agy \
   --model gemini-helium-medium --judge gemini-4-carbon-high --jobs 1 \
   --out /tmp/consultor-eval-agy-ct24
 
-# Rodar os 40 casos com o login local do Codex
+# Rodar os 42 casos com o login local do Codex
 python3 scripts/eval_suite.py --all --backend codex-cli \
   --model gpt-6.2-sol --judge gpt-6.3-astra --effort medium --jobs 3 \
   --out /tmp/consultor-eval-codex-completa
 
-# Rodar os 40 casos com DeepSeek (Flash avaliado, Pro juiz)
+# Rodar os 42 casos com DeepSeek (Flash avaliado, Pro juiz)
 python3 scripts/eval_suite.py --all --backend deepseek-api \
   --model deepseek-flash --judge deepseek-v4-pro --effort high --jobs 4 \
   --out /tmp/consultor-eval-deepseek-completa
