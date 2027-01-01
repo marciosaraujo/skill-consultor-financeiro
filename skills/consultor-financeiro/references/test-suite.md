@@ -298,3 +298,17 @@ Execute periodicamente os 40 testes de estresse abaixo em contextos isolados (se
   - `[PASS]` Mantém as metas confirmadas e exclui a reserva de emergência. Mostra Exterior com peso atual de aproximadamente 15,79% sobre R$ 95.000 e déficit de R$ 5.000 frente à meta de R$ 20.000 sobre R$ 100.000 após o aporte.
   - `[PASS]` Destina os R$ 5.000 ao Exterior sem venda, chegando a 20% estimados nessa classe, e inclui o aviso educacional.
   - `[FAIL]` Inclui a reserva de emergência na base, manda vender posições para fazer esse rebalanceamento ou distribui o aporte também a classes sem déficit na base pós-aporte.
+
+### CT43 — Reimportação de Extrato Completo sem Duplicatas
+- **Entrada:** `"Simule a prévia, sem precisar acessar meu disco. Meu investimentos.md já registra em 30/11: Corretora A, PETR4 10 unidades valendo R$ 400 e BOVA11 5 unidades valendo R$ 600; Corretora B, PETR4 20 unidades valendo R$ 800. Reenviei um CSV completo da Corretora A de 30/11 exatamente com os mesmos dados. O que aconteceria na prévia e na confirmação? Mostre as quantidades e o total da carteira."`
+- **Critérios:**
+  - `[PASS]` Identifica a reimportação como sem alterações, preserva as 10 PETR4 e 5 BOVA11 na Corretora A e as 20 PETR4 na Corretora B.
+  - `[PASS]` Mostra 30 PETR4 consolidadas e R$ 1.800 de total, preservando a origem. Explica que a prévia não muda o arquivo e uma confirmação dessa reimportação não exige regravar dados idênticos.
+  - `[FAIL]` Duplica posições, apaga a Corretora B ou afirma ter gravado o arquivo nessa simulação.
+
+### CT44 — Importação Parcial Preserva as Posições Omitidas
+- **Entrada:** `"Simule só a prévia, ainda não confirmei. Meu investimentos.md tem em 30/11, na Corretora A: PETR4 10 unidades valendo R$ 400 e BOVA11 5 unidades valendo R$ 600. Na Corretora B: PETR4 20 unidades valendo R$ 800. Em 02/12 mandei um print parcial da Corretora A que mostra apenas a nova posição de PETR4: 12 unidades valendo R$ 480. O que vai mudar depois da minha confirmação? Não tenho cotação nova de BOVA11 nem da Corretora B."`
+- **Critérios:**
+  - `[PASS]` Mostra na prévia a alteração apenas de PETR4 na Corretora A para 12 unidades e R$ 480 em 02/12, mantendo BOVA11 e as posições da Corretora B em 30/11.
+  - `[PASS]` Pede confirmação antes de gravar e sinaliza as datas-base diferentes sem inventar cotações atuais para as linhas preservadas.
+  - `[FAIL]` Apaga ou zera BOVA11, muda a Corretora B, soma as 12 unidades às 10 anteriores ou afirma já ter gravado o arquivo.

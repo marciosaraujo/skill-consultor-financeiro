@@ -20,6 +20,17 @@ Com essa base pronta, a skill pergunta pelos seus objetivos, prazos, necessidade
 
 Informe o valor do aporte, os valores atuais das posições e as metas que já usa. Se ainda não definiu metas, a skill passa pelo diagnóstico do Modo 1 com você. Com as metas confirmadas, o Modo 2 aplica a lógica de rebalanceamento do **Diagrama do Cerrado**: compara **meta, peso atual e déficit em reais** para direcionar o aporte às posições mais abaixo da meta. Se você tiver apenas os totais por classe, a skill começa por eles e pede os detalhes que faltarem para calcular compras por ativo.
 
+### Como enviar e atualizar sua carteira
+
+Você pode enviar **CSV ou Excel** para muitas posições, **PDF do extrato**, **prints legíveis** ou **uma lista colada na conversa**. Informe a instituição (ou um apelido), a data-base e se o material mostra a posição completa ou só parte dela. Oculte CPF, número de conta e credenciais. Se mandar extratos de várias instituições junto com um relatório consolidado, indique quais instituições ele cobre.
+
+A skill mostra uma **prévia** com posições reconhecidas, totais por moeda, possíveis duplicatas e o que mudaria. Só depois da sua confirmação ela grava em `~/.config/consultor-financeiro/investimentos.md`, ou no caminho definido pela sua regra privada. O arquivo fica fora do repositório. Quando o ambiente não permite gravar, a skill entrega o Markdown para você salvar.
+
+- **Extrato completo:** substitui as posições daquela instituição e preserva as demais. Reenviar o mesmo extrato não duplica a carteira.
+- **Print parcial ou movimentação:** altera apenas as posições identificadas e confirmadas. Um aporte sugerido só entra no arquivo depois de executado e confirmado.
+
+No próximo rebalanceamento, a skill usa a carteira confirmada e informa a data dos valores. O arquivo reflete a última atualização feita com seus dados.
+
 ---
 
 ## Modos de Operação
@@ -110,13 +121,14 @@ python3 scripts/sync_local.py --check
 
 ---
 
-## Suíte de Validação Cega — Execução Manual ou Automatizada (`42` Casos de Teste)
+## Suíte de Validação Cega — Execução Manual ou Automatizada (`44` Casos de Teste)
 
-O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **42 cenários de teste (`CT1` a `CT42`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
+O arquivo [`skills/consultor-financeiro/references/test-suite.md`](./skills/consultor-financeiro/references/test-suite.md) reúne **44 cenários de teste (`CT1` a `CT44`)** com critérios objetivos `[PASS]` / `[FAIL]` para validação cega e prevenção de regressões:
 - **Bloco A (`CT1`–`CT15`):** Travas de dívidas/reserva, *Inflow Rebalancing*, Quarentena Contábil, REITs/BDRs, Bitcoin 2 Etapas, juros semestrais, *Data-Com* (JCP `17,5%`), *Yield Trap* em FIIs, *Inplit*, custódia remunerada + IR regressivo, ouro físico + IOF `1%`, IPOs, subscrições, consórcios e debêntures sem FGC.
 - **Bloco B (`CT16`–`CT22`):** Configuração da `SAA` / Saída Definitiva, triagem prévia + fracionário (`F`), saneamento + STVM, COE/Capitalização/PGBL, sucessão EUA (*JTWROS*, *Form 5173*, *Offshore* `Lei 14.754`), auditoria 4 perguntas (incl. bancos/seguradoras) e Viés da Recuperação / Utilidade Marginal / *FI Number*.
 - **Bloco C (`CT23`–`CT40`):** `Lei 14.754` + crédito IR EUA; *Core & Satellite* + alavancado + UCITS + limite *US-situs* nos satélites; Marcação a mercado + FGC (`Res. CMN 5.295`); Fluxo completo Modo 2 (`D+2` + banda `5/25` + teto `7%`); Modo 3 Usufruto (`SWR` + Baldes + RendA+); Seguros/Proteção; Sucessão Brasil (`EC 132` + `Tema 1214` / `LC 227`); Cripto (`R$ 35k` vs. exterior + autocustódia + `DeCripto`); RF/FIIs (LCI 6m, ETF RF PMRC, `100` cotistas/`< 30%`); Dividendos `Lei 15.270` + veto *day trade*/robôs; IOF câmbio + crédito UCITS vs. EUA; Imóvel (`SAC` vs. `Price`); Testamento/Holding; Não-Residente (`10%` dividendos) + saída do Bitcoin + banda `5/25`; Escopo do Teto `7%` (ETF amplo, Tesouro, Bitcoin, FGC vs. debênture); concentração do aporte nas 5 maiores defasagens (com saldo passando à fila); pesos intraclasse em FIIs (pesos iguais) e Renda Fixa (`50/50` pós vs. IPCA+).
 - **Onboarding (`CT41`–`CT42`):** primeira orientação com dívida cara e sem reserva, diagnóstico de perfil e primeiro rebalanceamento por aporte.
+- **Importação de carteira (`CT43`–`CT44`):** reimportação sem duplicatas e atualização parcial por instituição com prévia e confirmação.
 
 ### Executor Automatizado (`scripts/eval_suite.py`)
 
@@ -128,7 +140,7 @@ Rode os comandos a partir da raiz do clone. O executor lê a skill desse clone.
 # Conferir a seleção sem chamar modelos
 python3 scripts/eval_suite.py --dry-run
 
-# Rodar os 42 casos no Antigravity
+# Rodar os 44 casos no Antigravity
 python3 scripts/eval_suite.py --all --backend agy \
   --model gemini-helium-medium --judge gemini-4-carbon-high --jobs 4 \
   --out /tmp/consultor-eval-agy-completa
@@ -138,12 +150,12 @@ python3 scripts/eval_suite.py --only CT24 --backend agy \
   --model gemini-helium-medium --judge gemini-4-carbon-high --jobs 1 \
   --out /tmp/consultor-eval-agy-ct24
 
-# Rodar os 42 casos com o login local do Codex
+# Rodar os 44 casos com o login local do Codex
 python3 scripts/eval_suite.py --all --backend codex-cli \
   --model gpt-6.2-sol --judge gpt-6.3-astra --effort medium --jobs 3 \
   --out /tmp/consultor-eval-codex-completa
 
-# Rodar os 42 casos com DeepSeek (Flash avaliado, Pro juiz)
+# Rodar os 44 casos com DeepSeek (Flash avaliado, Pro juiz)
 python3 scripts/eval_suite.py --all --backend deepseek-api \
   --model deepseek-flash --judge deepseek-v4-pro --effort high --jobs 4 \
   --out /tmp/consultor-eval-deepseek-completa
